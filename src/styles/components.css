@@ -81,7 +81,7 @@ button.danger-btn { border-color: var(--bad); color: var(--bad); }
 .answer { background: var(--ok-soft); padding: 10px 12px; border-radius: 10px; display: flex; gap: 6px; }
 .answer .md p { margin: 0; }
 
-.md { line-height: 1.6; overflow-wrap: anywhere; }
+.md { line-height: 1.6; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
 .md table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; display: block; overflow-x: auto; }
 .md th, .md td, .table th, .table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
 .md th, .table th { background: var(--surface-2); }
@@ -186,7 +186,7 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 @media (max-width: 640px) { .user-name { display: none; } .user-chip { padding-right: 8px; } }
 
 /* ---- programs ---- */
-.program { display: grid; gap: 12px; }
+.program { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .program-head { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--text); font-size: 15px; }
 .tag.ok { color: var(--ok); }
 
