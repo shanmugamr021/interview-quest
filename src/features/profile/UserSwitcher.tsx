@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { signOut, useUser } from '../../auth/auth'
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 
 /** Account chip in the top bar: shows the Google account and offers Sign out. */
 export function UserSwitcher() {
   const user = useUser()
   const [open, setOpen] = useState(false)
+  const [confirming, setConfirming] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -28,8 +30,17 @@ export function UserSwitcher() {
         <div className="user-pop" role="menu">
           <p><b>{user.name}</b></p>
           <p className="muted small">{user.email}</p>
-          <button role="menuitem" onClick={signOut}>Sign out</button>
+          <button role="menuitem" onClick={() => { setOpen(false); setConfirming(true) }}>Sign out</button>
         </div>
+      )}
+      {confirming && (
+        <ConfirmDialog
+          title="Sign out?"
+          message="Your progress stays saved on this device and in Google Drive if sync is on. You'll need to sign in again to continue."
+          confirmLabel="Sign out"
+          onConfirm={signOut}
+          onCancel={() => setConfirming(false)}
+        />
       )}
     </div>
   )

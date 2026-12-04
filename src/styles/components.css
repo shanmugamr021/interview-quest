@@ -188,3 +188,5 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 .user-pop p { margin: 0; }
 .user-pop > button { text-align: left; background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; color: var(--text); }
 img.avatar { object-fit: cover; }
+.confirm-card { max-width: 380px; }
+.confirm-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
