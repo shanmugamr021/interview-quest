@@ -54,3 +54,20 @@ The new track appears automatically in Tracks, Play, Flashcards, Notes, Progress
 - DSA and SQL problems from the Scaler course (new `dsa` track)
 - AI-200 exam topics (extend `azure`)
 - Code-output and "spot the bug" puzzles: write the code in the question and put the outputs in the options
+
+## Flashcards (short cards)
+
+Quick one-line cards live in `src/cards/*.md`. They appear in the Flashcards view only (no quiz, no XP beyond "I know this").
+
+```
+# Topic name
+track: dotnet
+source: where the idea came from (optional)
+
+Question text? :: Answer in one or two sentences.
+```
+
+- One card per line, question and answer separated by ` :: `.
+- `track` must be one of the track ids (dotnet, react, azure, angular, sql, system-design).
+- Card ids are `<filename>-001`, `-002`...: don't reorder lines in a file once you have progress, or add new cards at the end.
+- Write answers in your own words. Don't paste text from books or PDFs.
