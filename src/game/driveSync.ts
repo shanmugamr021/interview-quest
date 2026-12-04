@@ -109,10 +109,10 @@ export async function startSync() {
   }
 }
 
-/** Get a fresh token without the consent screen, then start syncing again. Must follow a click or key press. */
-export async function resumeSync() {
+/** Get a fresh token, then start syncing again. Must follow a click or key press. `askAgain` shows Google's permission screen even if it was approved before (use it for the Retry button). */
+export async function resumeSync(askAgain = false) {
   try {
-    if (!currentToken()) await requestToken(true)
+    if (!currentToken()) await requestToken(!askAgain)
     await startSync()
   } catch (e) {
     set({ syncing: false, error: (e as Error).message })
