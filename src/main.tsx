@@ -4,6 +4,16 @@ import './styles/tokens.css'
 import './styles/components.css'
 import App from './app/App'
 
+// After a new deploy, a tab (or a cached index.html) may ask for old chunk names that no longer exist.
+// Reload once to pick up the new build instead of crashing; the session flag stops a reload loop.
+window.addEventListener('vite:preloadError', e => {
+  if (sessionStorage.getItem('iq-reloaded-for-deploy')) return
+  e.preventDefault()
+  sessionStorage.setItem('iq-reloaded-for-deploy', '1')
+  location.reload()
+})
+window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem('iq-reloaded-for-deploy'), 10000))
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

@@ -1,11 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazySafe } from '../../lib/lazySafe'
 import { AnswerBox } from '../../components/AnswerBox'
 import { Markdown } from '../../components/Markdown'
 import { useProgress } from '../../game/store'
 import { plain } from '../../lib/text'
 import type { FinishedQuiz } from './QuizContext'
 
-const WinBurst = lazy(() => import('../three/WinBurst'))
+const WinBurst = lazySafe(() => import('../three/WinBurst'))
 
 const headline = (pct: number, boss: boolean) =>
   boss && pct >= 80 ? '🐉 Boss defeated!' : pct >= 80 ? '🎉 Excellent!' : pct >= 50 ? '👍 Good effort' : '💪 Keep going'

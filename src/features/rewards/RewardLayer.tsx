@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
+import { lazySafe } from '../../lib/lazySafe'
 import { onGame } from '../../game/events'
 import { LevelUpDialog } from './LevelUpDialog'
 import { Popups, type Popup } from './Popups'
 
-const WinBurst = lazy(() => import('../three/WinBurst'))
+const WinBurst = lazySafe(() => import('../three/WinBurst'))
 
 let nextId = 1
 

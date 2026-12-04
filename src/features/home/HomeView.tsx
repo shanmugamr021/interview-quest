@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazySafe } from '../../lib/lazySafe'
 import { Bar } from '../../components/ui/Bar'
 import { Ring } from '../../components/ui/Ring'
 import { PROFILE } from '../../content/profile'
@@ -9,7 +10,7 @@ import { RecentBadges } from './RecentBadges'
 import { TrackSummary } from './TrackSummary'
 
 // three.js is heavy: load the 3D scene only when Home is shown.
-const ProgressOrbs = lazy(() => import('../three/ProgressOrbs'))
+const ProgressOrbs = lazySafe(() => import('../three/ProgressOrbs'))
 
 export function HomeView() {
   const p = useProgress()
