@@ -17,7 +17,7 @@ export function Flashcard({ q, onRate }: { q: Question; onRate: (known: boolean)
         <button className="primary" onClick={() => setFlipped(true)}>Reveal answer</button>
       ) : (
         <>
-          <AnswerBox q={q} />
+          {q.options.length > 0 && <AnswerBox q={q} />}
           <Markdown>{q.explanation}</Markdown>
           <div className="btns sticky">
             <button onClick={() => onRate(false)}>😕 Still learning</button>

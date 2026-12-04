@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
 import { TrackFilter } from '../../components/ui/TrackFilter'
+import { CARDS } from '../../content/cards'
 import { QUESTIONS } from '../../content/loader'
+
+const ALL = [...QUESTIONS, ...CARDS]
 import { markKnown, useProgress } from '../../game/store'
 import { shuffle } from '../../lib/random'
 import { Flashcard } from './Flashcard'
@@ -12,7 +15,7 @@ export function FlashcardsView() {
   const [i, setI] = useState(0)
   // The deck is reshuffled only when the filters change, not when a card is marked known.
   const deck = useMemo(
-    () => shuffle(QUESTIONS.filter(q => (track === 'all' || q.track === track) && (!hideKnown || !p.known.includes(q.id)))),
+    () => shuffle(ALL.filter(q => (track === 'all' || q.track === track) && (!hideKnown || !p.known.includes(q.id)))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [track, hideKnown],
   )
