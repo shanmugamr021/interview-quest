@@ -90,3 +90,9 @@ Code in fenced blocks (```csharp, ```sql) plus a short explanation and complexit
 ## Order of items
 
 Study order is: track, then cards in book order (easy to advanced), then advanced quiz questions. For card and program files add an `order: N` line under the header (lower numbers come first, e.g. 10, 11, 12). Lines inside a file keep their order. Programs are also sorted easy, medium, hard inside each topic. Flashcards follow this order by default, and the Shuffle chip randomises them. Practice mode also follows it.
+
+## Notes columns: topic and subtopic
+
+- **Topic** is the `# heading` of the Markdown file (a book chapter or section).
+- **Subtopic** is worked out in `src/lib/subtopic.ts` from keyword rules per track (question text, tags, then the start of the answer). Add or tweak a rule there to move items between subtopics. Items that match nothing get a per-track default such as ".NET platform".
+- **Level** shows advanced/expert for quiz questions and easy/medium/hard for programs. Cards have no level.

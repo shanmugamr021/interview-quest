@@ -190,3 +190,27 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 img.avatar { object-fit: cover; }
 .confirm-card { max-width: 380px; }
 .confirm-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+
+/* Notes table and filters */
+.filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.select-field { display: flex; flex-direction: column; gap: 3px; flex: 1 1 150px; min-width: 0; max-width: 100%; }
+.select-field select { width: 100%; min-width: 0; text-overflow: ellipsis; padding: 7px 10px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; font-size: 13px; }
+.link-btn { background: none; border: 0; padding: 0 4px; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
+.notes-table-wrap { padding: 0; overflow: hidden; }
+.notes-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.notes-table th { text-align: left; padding: 10px 12px; font-size: 12px; color: var(--muted); background: var(--surface-2); position: sticky; top: 0; }
+.notes-table td { padding: 9px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+.notes-table tbody tr { cursor: pointer; }
+.notes-table tbody tr:hover { background: var(--surface-2); }
+.th-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; font-weight: 600; }
+.th-btn:hover { color: var(--accent); }
+.c-status { width: 36px; } .c-type, .c-level, .c-sub .tag { white-space: nowrap; }
+.c-question { width: 42%; }
+@media (max-width: 760px) {
+  .notes-table thead { display: none; }
+  .notes-table, .notes-table tbody, .notes-table tr, .notes-table td { display: block; }
+  .notes-table tr { padding: 10px 12px; border-top: 1px solid var(--border); }
+  .notes-table td { border: 0; padding: 2px 0; }
+  .notes-table td.c-status, .notes-table td.c-type, .notes-table td.c-level, .notes-table td.c-sub { display: inline-block; width: auto; margin-right: 6px; }
+  .c-question { width: auto; }
+}
