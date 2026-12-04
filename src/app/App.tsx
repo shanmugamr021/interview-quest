@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { FlashcardsView } from '../features/flashcards/FlashcardsView'
+import { HomeView } from '../features/home/HomeView'
+import { NotesView } from '../features/notes/NotesView'
+import { PlayView } from '../features/play/PlayView'
+import { ProfileView } from '../features/profile/ProfileView'
+import { ProgressView } from '../features/progress/ProgressView'
+import { RewardLayer } from '../features/rewards/RewardLayer'
+import { QuizProvider, useQuiz } from '../features/quiz/QuizContext'
+import { QuizRunner } from '../features/quiz/QuizRunner'
+import { ResultView } from '../features/quiz/ResultView'
+import { TracksView } from '../features/tracks/TracksView'
+import { SpaceBackground } from '../features/three/SpaceBackground'
+import { Shell } from './Shell'
+import type { View } from './views'
+
+const PAGES: Record<View, () => React.JSX.Element> = {
+  home: HomeView,
+  tracks: TracksView,
+  play: PlayView,
+  flash: FlashcardsView,
+  notes: NotesView,
+  progress: ProgressView,
+  profile: ProfileView,
+}
+
+export default function App() {
+  return (
+    <QuizProvider>
+      <SpaceBackground />
+      <Router />
+      <RewardLayer />
+    </QuizProvider>
+  )
+}
+
+/** Chooses what fills the page: an active quiz, a result screen, or the selected view. */
+function Router() {
+  const [view, setView] = useState<View>('home')
+  const quiz = useQuiz()
+  const Page = PAGES[view]
+
+  function navigate(v: View) {
+    quiz.exit()
+    quiz.clearResult()
+    setView(v)
+  }
+
+  return (
+    <Shell view={view} onNavigate={navigate}>
+      {quiz.active ? (
+        <QuizRunner key={quiz.active.title + quiz.active.questions[0]?.id} {...quiz.active} onFinish={quiz.finish} onExit={quiz.exit} />
+      ) : quiz.result ? (
+        <ResultView result={quiz.result} onAgain={() => quiz.start(quiz.result!.quiz.mode, quiz.result!.quiz.track)} onDone={quiz.clearResult} />
+      ) : (
+        <Page />
+      )}
+    </Shell>
+  )
+}

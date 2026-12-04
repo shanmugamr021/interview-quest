@@ -1,0 +1,30 @@
+import { useState } from 'react'
+import { AnswerBox } from '../../components/AnswerBox'
+import { Markdown } from '../../components/Markdown'
+import { LevelTag, TrackTag } from '../../components/ui/Tags'
+import { TiltCard } from '../../components/ui/TiltCard'
+import type { Question } from '../../content/loader'
+import { XP } from '../../game/store'
+
+/** Question on the front; answer and explanation after reveal; self-rating at the bottom. */
+export function Flashcard({ q, onRate }: { q: Question; onRate: (known: boolean) => void }) {
+  const [flipped, setFlipped] = useState(false)
+  return (
+    <TiltCard className="flash card">
+      <div className="q-meta"><TrackTag q={q} withTopic /><LevelTag level={q.level} /></div>
+      <h2><Markdown>{q.question}</Markdown></h2>
+      {!flipped ? (
+        <button className="primary" onClick={() => setFlipped(true)}>Reveal answer</button>
+      ) : (
+        <>
+          <AnswerBox q={q} />
+          <Markdown>{q.explanation}</Markdown>
+          <div className="btns sticky">
+            <button onClick={() => onRate(false)}>😕 Still learning</button>
+            <button className="primary" onClick={() => onRate(true)}>😎 I know this (+{XP.flashKnown} XP)</button>
+          </div>
+        </>
+      )}
+    </TiltCard>
+  )
+}

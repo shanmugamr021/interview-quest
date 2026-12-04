@@ -1,0 +1,32 @@
+import type { ReactNode } from 'react'
+import { Bar } from '../components/ui/Bar'
+import { UserSwitcher } from '../features/profile/UserSwitcher'
+import { levelInfo, useProgress } from '../game/store'
+import { NAV, type View } from './views'
+
+/** Top bar (streak, level, XP) + navigation + page container. */
+export function Shell({ view, onNavigate, children }: { view: View; onNavigate: (v: View) => void; children: ReactNode }) {
+  const p = useProgress()
+  const lvl = levelInfo(p.xp)
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <button className="brand" onClick={() => onNavigate('home')}>🎯 Interview Quest</button>
+        <UserSwitcher />
+        <div className="hud">
+          <span className="pill" title="Day streak">🔥 {p.streak.count}</span>
+          <span className="pill">Lv {lvl.level} · {lvl.title}</span>
+          <Bar variant="xpbar" pct={lvl.pct} title={`${lvl.into} / ${lvl.span} XP`} />
+        </div>
+      </header>
+      <nav className="nav">
+        {NAV.map(n => (
+          <button key={n.id} className={view === n.id ? 'active' : ''} aria-current={view === n.id ? 'page' : undefined} onClick={() => onNavigate(n.id)}>
+            <span>{n.icon}</span> {n.label}
+          </button>
+        ))}
+      </nav>
+      <main className="main">{children}</main>
+    </div>
+  )
+}

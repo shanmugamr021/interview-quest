@@ -1,17 +1,18 @@
 // Progress store: lives only in this browser (localStorage). No server, no database.
 import { useSyncExternalStore } from 'react'
 import { QUESTIONS, QUESTION_BY_ID, TRACKS, type Question } from '../content/loader'
+import { emitGame } from './events'
+import { activeProfileId, progressKey } from './profiles'
 
 export interface QuestionProgress {
   attempts: number
   correct: number
   lastResult: 'correct' | 'wrong'
-  lastAt: string
-  firstCorrectAt?: string
+  lastAt: string // date only (YYYY-MM-DD) to keep the record small
 }
 
 export interface SessionLog {
-  at: string
+  at: string // date only
   mode: string
   track: string
   score: number
@@ -30,9 +31,8 @@ export interface Progress {
   sessions: SessionLog[]
   bossWins: string[] // track ids
   dailyDone: string | null
+  questsClaimed: string[] // `${date}:${questId}`
 }
-
-const KEY = 'interview-quest-progress-v1'
 
 const empty = (): Progress => ({
   schemaVersion: 1,
@@ -45,11 +45,14 @@ const empty = (): Progress => ({
   sessions: [],
   bossWins: [],
   dailyDone: null,
+  questsClaimed: [],
 })
+
+const keyOf = () => progressKey(activeProfileId())
 
 function load(): Progress {
   try {
-    const raw = localStorage.getItem(KEY)
+    const raw = localStorage.getItem(keyOf())
     if (!raw) return empty()
     return { ...empty(), ...(JSON.parse(raw) as Progress) }
   } catch {
@@ -58,16 +61,46 @@ function load(): Progress {
 }
 
 let state: Progress = load()
+let loadedFor = activeProfileId()
 const listeners = new Set<() => void>()
 
+/** Call after the active profile changes: loads that user's record. */
+export function reloadForProfile() {
+  if (loadedFor === activeProfileId()) return
+  loadedFor = activeProfileId()
+  state = load()
+  listeners.forEach(l => l())
+}
+
 function save(next: Progress) {
+  announce(state, next)
   state = next
   try {
-    localStorage.setItem(KEY, JSON.stringify(next))
+    localStorage.setItem(keyOf(), JSON.stringify(trim(next)))
   } catch {
     /* storage unavailable: progress stays in memory for this session */
   }
   listeners.forEach(l => l())
+}
+
+/** Keep only what progress needs: capped history, only recent quest claims. */
+function trim(p: Progress): Progress {
+  return { ...p, sessions: p.sessions.slice(0, 30), questsClaimed: p.questsClaimed.filter(k => k.startsWith(today().slice(0, 7))).slice(-30) }
+}
+
+/** Tell the UI about level-ups and new badges caused by this change. */
+function announce(prev: Progress, next: Progress) {
+  if (prev === next) return
+  const before = levelInfo(prev.xp).level
+  const after = levelInfo(next.xp)
+  if (next.xp > prev.xp) emitGame('xp', { amount: next.xp - prev.xp })
+  if (after.level > before) emitGame('levelup', { level: after.level, title: after.title })
+  for (const id of Object.keys(next.badges)) {
+    if (!prev.badges[id]) {
+      const b = BADGES.find(x => x.id === id)
+      if (b) emitGame('badge', { id, name: b.name, icon: b.icon })
+    }
+  }
 }
 
 export function useProgress(): Progress {
@@ -123,14 +156,15 @@ function touchStreak(p: Progress): Progress['streak'] {
   return { count, best: Math.max(s.best, count), lastDay: t }
 }
 
-/** Record an answer. Returns XP gained. */
-export function recordAnswer(q: Question, chosen: number): number {
+/** Record an answer. `combo` = correct answers in a row before this one (adds up to +10 XP). Returns XP gained. */
+export function recordAnswer(q: Question, chosen: number, combo = 0): number {
   const isCorrect = chosen === q.answer
   const prev = state.questions[q.id]
-  const now = new Date().toISOString()
+  const now = today()
   const streak = touchStreak(state)
   let gained = isCorrect ? XP.correct[q.level] : XP.wrong
   if (isCorrect && !prev) gained += XP.firstTryBonus
+  if (isCorrect) gained += Math.min(combo, 5) * 2
   gained = Math.round(gained * streakMultiplier(streak.count))
 
   const qp: QuestionProgress = {
@@ -138,7 +172,6 @@ export function recordAnswer(q: Question, chosen: number): number {
     correct: (prev?.correct ?? 0) + (isCorrect ? 1 : 0),
     lastResult: isCorrect ? 'correct' : 'wrong',
     lastAt: now,
-    firstCorrectAt: prev?.firstCorrectAt ?? (isCorrect ? now : undefined),
   }
   const next = { ...state, xp: state.xp + gained, streak, questions: { ...state.questions, [q.id]: qp } }
   save(withBadges(next))
@@ -150,7 +183,7 @@ export function addXp(amount: number, patch: Partial<Progress> = {}) {
 }
 
 export function logSession(log: Omit<SessionLog, 'at'>) {
-  save({ ...state, sessions: [{ ...log, at: new Date().toISOString() }, ...state.sessions].slice(0, 200) })
+  save({ ...state, sessions: [{ ...log, at: today() }, ...state.sessions].slice(0, 30) })
 }
 
 export function toggleBookmark(id: string) {
@@ -168,6 +201,12 @@ export function markKnown(id: string, known: boolean) {
 export function winBoss(trackId: string) {
   if (state.bossWins.includes(trackId)) return addXp(XP.bossWin / 4)
   addXp(XP.bossWin, { bossWins: [...state.bossWins, trackId] })
+}
+
+export function claimQuest(id: string, reward: number) {
+  const key = `${today()}:${id}`
+  if (state.questsClaimed.includes(key)) return
+  save(withBadges({ ...state, xp: state.xp + reward, questsClaimed: [...state.questsClaimed, key].slice(-60) }))
 }
 
 // ---------- Completion ----------
@@ -260,7 +299,7 @@ export async function importProgress(file: File) {
       bookmarks: [...new Set([...state.bookmarks, ...(incoming.bookmarks ?? [])])],
       known: [...new Set([...state.known, ...(incoming.known ?? [])])],
       bossWins: [...new Set([...state.bossWins, ...(incoming.bossWins ?? [])])],
-      sessions: [...(incoming.sessions ?? []), ...state.sessions].slice(0, 200),
+      sessions: [...(incoming.sessions ?? []), ...state.sessions].slice(0, 30),
       streak: incoming.streak?.best > state.streak.best ? incoming.streak : state.streak,
       badges: { ...incoming.badges, ...state.badges },
     }),
