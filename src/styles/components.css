@@ -227,3 +227,5 @@ img.avatar { object-fit: cover; }
 .footer { text-align: center; padding: 24px 0 32px; }
 a.chip { text-decoration: none; color: var(--text); }
 .filter-row .helptip-pop, .stat .helptip-pop { left: auto; right: 0; }
+.sync-banner { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.sync-banner h2 { margin-top: 0; }

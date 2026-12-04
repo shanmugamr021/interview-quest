@@ -15,6 +15,7 @@ import { QuizRunner } from '../features/quiz/QuizRunner'
 import { ResultView } from '../features/quiz/ResultView'
 import { TracksView } from '../features/tracks/TracksView'
 import { SpaceBackground } from '../features/three/SpaceBackground'
+import { useAutoResume } from '../features/sync/useAutoResume'
 import { Shell } from './Shell'
 import type { View } from './views'
 
@@ -45,6 +46,7 @@ export default function App() {
 
 /** Chooses what fills the page: an active quiz, a result screen, or the selected view. */
 function Router() {
+  useAutoResume()
   const [view, setView] = useState<View>('home')
   const quiz = useQuiz()
   const Page = PAGES[view]

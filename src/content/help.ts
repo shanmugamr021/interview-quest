@@ -84,7 +84,7 @@ export const HELP_SECTIONS: HelpSection[] = [
 export const FAQ: { q: string; a: string }[] = [
   { q: 'Why do I have to sign in?', a: 'Progress is kept per Google account so it follows you across devices and stays separate if someone else uses the same computer.' },
   { q: 'Google says the app is not verified. Is that safe?', a: 'The app is in testing mode, so Google shows that notice for every new app. Only accounts the owner added as test users can sign in. Press Continue.' },
-  { q: 'I signed in on another device and my progress is empty.', a: 'Progress is saved in each browser first. Turn on Google Drive sync on the Progress page on both devices, or use Export on one and Import on the other.' },
+  { q: 'My points are different on another device or address, or show 0.', a: 'Progress is saved in each browser first. Progress is stored per web address, so localhost and the live site are separate places. Press "Turn on sync" on Home (or use Google Drive sync on the Progress page) on each one. They merge and keep the higher values. Export and Import also work.' },
   { q: 'The page showed an error after an update.', a: 'The site was updated while an old copy was open. Refresh the page (Ctrl+Shift+R). The app also reloads itself once after an update.' },
   { q: 'Why is Boss Round greyed out?', a: 'Boss rounds are for one track. Pick a track chip first.' },
   { q: 'Why does Fix My Mistakes say there is nothing to fix?', a: 'It lists questions whose last answer was wrong. Answer some quiz questions and come back.' },

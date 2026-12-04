@@ -1,5 +1,6 @@
 // Sync progress to Google Drive's hidden app-data folder. Browser only: Google Identity Services + Drive REST.
 // Needs a public OAuth client ID (pasted once in the app). Scope is drive.appdata: the app cannot see other files.
+import { useSyncExternalStore } from 'react'
 import { getClientId } from '../auth/auth'
 import { activeProfileId } from './profiles'
 import { mergeProgress, onProgressChange, progressSnapshot } from './store'
@@ -12,6 +13,13 @@ const API = 'https://www.googleapis.com'
 let token: { value: string; expires: number } | null = null
 let stop: (() => void) | null = null
 let timer: ReturnType<typeof setTimeout> | undefined
+
+// Whether Drive sync is running in this tab, so the UI can show it.
+const listeners = new Set<() => void>()
+const emit = () => listeners.forEach(l => l())
+export const isSyncing = () => stop !== null
+/** React hook: true while Drive sync is active in this tab. */
+export const useSyncing = () => useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb) }, isSyncing)
 
 function loadGis(): Promise<void> {
   if (window.google) return Promise.resolve()
@@ -40,7 +48,7 @@ async function signIn(): Promise<string> {
       },
       error_callback: e => reject(new Error(e.type === 'popup_closed' ? 'Sign-in window closed' : `Sign-in failed (${e.type})`)),
     })
-    client.requestAccessToken({ prompt: token ? '' : 'consent' })
+    client.requestAccessToken({ prompt: token || wasConnected() ? '' : 'consent' })
   })
 }
 
@@ -86,6 +94,7 @@ export async function connectDrive() {
   try { localStorage.setItem('interview-quest-drive-on', '1') } catch { /* ignore */ }
   stop?.()
   stop = onProgressChange(() => { clearTimeout(timer); timer = setTimeout(() => { push().catch(() => {}) }, 1500) })
+  emit()
 }
 
 export const wasConnected = () => { try { return localStorage.getItem('interview-quest-drive-on') === '1' } catch { return false } }
@@ -93,4 +102,5 @@ export const wasConnected = () => { try { return localStorage.getItem('interview
 export function disconnectDrive() {
   stop?.(); stop = null; token = null
   try { localStorage.removeItem('interview-quest-drive-on') } catch { /* ignore */ }
+  emit()
 }
