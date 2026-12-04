@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FlashcardsView } from '../features/flashcards/FlashcardsView'
+import { ProgramsView } from '../features/programs/ProgramsView'
 import { HomeView } from '../features/home/HomeView'
 import { NotesView } from '../features/notes/NotesView'
 import { PlayView } from '../features/play/PlayView'
@@ -19,6 +20,7 @@ const PAGES: Record<View, () => React.JSX.Element> = {
   tracks: TracksView,
   play: PlayView,
   flash: FlashcardsView,
+  code: ProgramsView,
   notes: NotesView,
   progress: ProgressView,
   profile: ProfileView,

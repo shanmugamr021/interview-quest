@@ -1,0 +1,52 @@
+// Coding problems loaded from src/programs/*.md. See CONTENT_GUIDE.md.
+// Each file: "# Topic" line, then problems:  "## P: Title", "level: easy|medium|hard", "tags: a, b",
+// the problem statement, then "### Solution" followed by code and explanation (Markdown).
+import type { Question } from './loader'
+
+export interface Program extends Question {
+  statement: string
+  solution: string
+  difficulty: 'easy' | 'medium' | 'hard'
+}
+
+const files = import.meta.glob('../programs/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+
+function parseProgram(path: string, raw: string): Program[] {
+  const slug = path.split('/').pop()!.replace(/\.md$/, '')
+  const text = raw.replace(/\r\n/g, '\n')
+  const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'Programs'
+  return text.split(/^## P: /m).slice(1).map((block, i) => {
+    const [head, ...rest] = block.split(/^### Solution\s*$/m)
+    const solution = rest.join('### Solution').trim()
+    const lines = head.split('\n')
+    const title = lines[0].trim()
+    const meta: Record<string, string> = {}
+    const body: string[] = []
+    for (const line of lines.slice(1)) {
+      const kv = /^(level|tags):\s*(.+)$/.exec(line)
+      if (kv) meta[kv[1]] = kv[2].trim()
+      else body.push(line)
+    }
+    const statement = body.join('\n').trim()
+    const difficulty = (['easy', 'medium', 'hard'].includes(meta.level) ? meta.level : 'medium') as Program['difficulty']
+    return {
+      id: `${slug}-${String(i + 1).padStart(2, '0')}`,
+      track: 'coding',
+      topic,
+      level: difficulty === 'hard' ? 'expert' : 'advanced',
+      question: title,
+      options: [],
+      answer: -1,
+      explanation: `**Problem:** ${statement}\n\n### Solution\n\n${solution}`,
+      tags: ['program', ...(meta.tags ? meta.tags.split(',').map(t => t.trim()).filter(Boolean) : [])],
+      hasDiagram: false,
+      statement,
+      solution,
+      difficulty,
+    }
+  })
+}
+
+export const PROGRAMS: Program[] = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .flatMap(([path, raw]) => parseProgram(path, raw))

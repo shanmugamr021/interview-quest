@@ -1,6 +1,7 @@
 // Loads every Markdown question pack under src/content/<track>/*.md at build time.
 // See CONTENT_GUIDE.md for the authoring format.
 import { CARDS } from './cards'
+import { PROGRAMS } from './programs'
 
 export type Level = 'advanced' | 'expert'
 
@@ -32,6 +33,7 @@ export const TRACK_META: Record<string, { title: string; icon: string; order: nu
   angular: { title: 'Angular', icon: '🅰️', order: 4 },
   sql: { title: 'SQL Server', icon: '🗄️', order: 5 },
   'system-design': { title: 'System Design & Lead', icon: '🏗️', order: 6 },
+  coding: { title: 'Coding Programs', icon: '💻', order: 7 },
 }
 
 const files = import.meta.glob('./**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -82,8 +84,8 @@ export const QUESTIONS: Question[] = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b))
   .flatMap(([path, raw]) => parseFile(path, raw))
 
-/** Quiz questions plus one-line study cards: everything that counts toward completion. */
-export const ITEMS: Question[] = [...QUESTIONS, ...CARDS]
+/** Quiz questions plus study cards and coding programs: everything that counts toward completion. */
+export const ITEMS: Question[] = [...QUESTIONS, ...CARDS, ...PROGRAMS]
 
 export const QUESTION_BY_ID = new Map(ITEMS.map(q => [q.id, q]))
 

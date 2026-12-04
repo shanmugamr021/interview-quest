@@ -71,3 +71,18 @@ Question text? :: Answer in one or two sentences.
 - `track` must be one of the track ids (dotnet, react, azure, angular, sql, system-design).
 - Card ids are `<filename>-001`, `-002`...: don't reorder lines in a file once you have progress, or add new cards at the end.
 - Write answers in your own words. Don't paste text from books or PDFs.
+
+## Programs (coding problems)
+
+Coding problems live in `src/programs/*.md` and show on the Programs page (also counted in Tracks, Notes and Flashcards under "Coding Programs").
+
+```
+# Topic name
+
+## P: Problem title
+level: easy | medium | hard
+tags: tag1, tag2
+Problem statement (Markdown, may include a code block).
+### Solution
+Code in fenced blocks (```csharp, ```sql) plus a short explanation and complexity.
+```
