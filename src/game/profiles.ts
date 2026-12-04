@@ -60,3 +60,15 @@ export function removeProfile(id: string) {
   const list = registry.list.filter(p => p.id !== id)
   persist({ active: registry.active === id ? list[0].id : registry.active, list })
 }
+
+/** Make the signed-in Google account the only profile. The first sign-in on a browser adopts older local progress. */
+export function adoptUser(sub: string, name: string) {
+  const id = `g-${sub}`
+  try {
+    if (!localStorage.getItem(progressKey(id))) {
+      const old = localStorage.getItem(progressKey('shan'))
+      if (old) localStorage.setItem(progressKey(id), old)
+    }
+  } catch { /* storage unavailable */ }
+  persist({ active: id, list: [{ id, name }] })
+}

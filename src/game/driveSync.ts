@@ -1,20 +1,13 @@
 // Sync progress to Google Drive's hidden app-data folder. Browser only: Google Identity Services + Drive REST.
 // Needs a public OAuth client ID (pasted once in the app). Scope is drive.appdata: the app cannot see other files.
+import { getClientId } from '../auth/auth'
 import { activeProfileId } from './profiles'
 import { mergeProgress, onProgressChange, progressSnapshot } from './store'
 
-const CLIENT_KEY = 'interview-quest-google-client-id'
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata'
 const API = 'https://www.googleapis.com'
 
-interface TokenResponse { access_token?: string; expires_in?: number; error?: string }
-interface TokenClient { requestAccessToken(o?: { prompt?: string }): void }
-declare global {
-  interface Window { google?: { accounts: { oauth2: { initTokenClient(c: { client_id: string; scope: string; callback: (r: TokenResponse) => void; error_callback?: (e: { type: string }) => void }): TokenClient } } } }
-}
 
-export const getClientId = () => { try { return localStorage.getItem(CLIENT_KEY) ?? '' } catch { return '' } }
-export const setClientId = (id: string) => { try { localStorage.setItem(CLIENT_KEY, id.trim()) } catch { /* ignore */ } }
 
 let token: { value: string; expires: number } | null = null
 let stop: (() => void) | null = null

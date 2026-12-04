@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { LoginGate } from '../auth/LoginGate'
 import { FlashcardsView } from '../features/flashcards/FlashcardsView'
 import { ProgramsView } from '../features/programs/ProgramsView'
 import { HomeView } from '../features/home/HomeView'
@@ -28,11 +29,13 @@ const PAGES: Record<View, () => React.JSX.Element> = {
 
 export default function App() {
   return (
+    <LoginGate>
     <QuizProvider>
       <SpaceBackground />
       <Router />
       <RewardLayer />
     </QuizProvider>
+    </LoginGate>
   )
 }
 
