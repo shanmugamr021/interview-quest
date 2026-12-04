@@ -5,13 +5,13 @@ import { isSyncing, resumeSync } from '../../game/driveSync'
 export function useAutoResume() {
   useEffect(() => {
     if (isSyncing()) return
-    const cleanup = () => { window.removeEventListener('pointerdown', resume); window.removeEventListener('keydown', resume) }
+    const cleanup = () => { window.removeEventListener('pointerdown', resume, true); window.removeEventListener('keydown', resume, true) }
     function resume() {
       cleanup()
       if (!isSyncing()) resumeSync().catch(() => { /* status and Retry are shown on the Progress page */ })
     }
-    window.addEventListener('pointerdown', resume)
-    window.addEventListener('keydown', resume)
+    window.addEventListener('pointerdown', resume, true)
+    window.addEventListener('keydown', resume, true)
     return cleanup
   }, [])
 }

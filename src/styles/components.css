@@ -255,3 +255,5 @@ a.chip { text-decoration: none; color: var(--text); }
 .login-btn { width: 100%; max-width: 280px; }
 .drive-files { list-style: none; margin: 6px 0 0; padding: 0; }
 .drive-files li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.sync-notice { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 8px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--border); font-size: 13px; }
+.sync-notice-err { color: var(--bad); }

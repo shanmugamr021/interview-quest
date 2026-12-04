@@ -11,14 +11,14 @@ const PROGRESS_FILE = 'progress.json'
 const APP_PROP = { app: 'interview-quest' }
 
 export interface DriveFileInfo { name: string; modified: string; size: number }
-export interface SyncState { syncing: boolean; lastAt: number | null; error: string; folderId: string; files: DriveFileInfo[] }
+export interface SyncState { syncing: boolean; connecting: boolean; lastAt: number | null; error: string; folderId: string; files: DriveFileInfo[] }
 
 let stop: (() => void) | null = null
 let timer: ReturnType<typeof setTimeout> | undefined
 let folderId = ''
 let backupsId = ''
 let backedUpDay = ''
-let state: SyncState = { syncing: false, lastAt: null, error: '', folderId: '', files: [] }
+let state: SyncState = { syncing: false, connecting: false, lastAt: null, error: '', folderId: '', files: [] }
 const listeners = new Set<() => void>()
 const set = (patch: Partial<SyncState>) => { state = { ...state, ...patch }; listeners.forEach(l => l()) }
 
@@ -110,12 +110,20 @@ export async function startSync() {
 }
 
 /** Get a fresh token, then start syncing again. Must follow a click or key press. `askAgain` shows Google's permission screen even if it was approved before (use it for the Retry button). */
-export async function resumeSync(askAgain = false) {
+let inflight: Promise<void> | null = null
+export function resumeSync(askAgain = false): Promise<void> {
+  inflight ??= doResume(askAgain).finally(() => { inflight = null })
+  return inflight
+}
+
+async function doResume(askAgain: boolean) {
+  set({ connecting: true, error: '' })
   try {
     if (!currentToken()) await requestToken(!askAgain)
     await startSync()
+    set({ connecting: false })
   } catch (e) {
-    set({ syncing: false, error: (e as Error).message })
+    set({ syncing: false, connecting: false, error: (e as Error).message })
     throw e
   }
 }
@@ -126,5 +134,5 @@ export function stopSync() {
   document.removeEventListener('visibilitychange', onHide)
   clearToken()
   folderId = ''; backupsId = ''; backedUpDay = ''
-  set({ syncing: false, lastAt: null, error: '', folderId: '', files: [] })
+  set({ syncing: false, connecting: false, lastAt: null, error: '', folderId: '', files: [] })
 }

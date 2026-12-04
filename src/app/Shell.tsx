@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Bar } from '../components/ui/Bar'
+import { SyncNotice } from '../features/sync/SyncNotice'
 import { UserSwitcher } from '../features/profile/UserSwitcher'
 import { levelInfo, useProgress } from '../game/store'
 import { NAV, type View } from './views'
@@ -26,6 +27,7 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
           </button>
         ))}
       </nav>
+      <SyncNotice />
       <main className="main">{children}</main>
       <footer className="footer muted small">
         <button className="link-btn" onClick={() => onNavigate('help')}>Help</button> ·
