@@ -151,9 +151,23 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 .quest { display: flex; align-items: center; gap: 12px; }
 .quest.done b { color: var(--ok); }
 .grow { flex: 1; display: grid; gap: 4px; }
-.user-switcher { display: flex; gap: 6px; align-items: center; }
-.user-switcher input { width: 100px; }
 
 @keyframes float-up { from { opacity: 1; transform: translateY(8px); } to { opacity: 0; transform: translateY(-24px); } }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .popup, .levelup-card, .pill.combo { animation: none; } .tilt { transition: none; } }
+
+/* ---- user menu ---- */
+.user-menu { position: relative; }
+.user-chip { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; color: var(--text); font-size: 13px; }
+.user-chip:hover { border-color: var(--accent); }
+.avatar { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--surface); font-weight: 700; font-size: 13px; }
+.avatar.sm { width: 22px; height: 22px; font-size: 11px; }
+.user-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 240px; padding: 10px; display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); }
+.user-row { display: flex; align-items: center; gap: 4px; border-radius: 8px; }
+.user-row > button:first-child { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; background: transparent; border: 0; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--text); }
+.user-row > button:first-child:hover, .user-row.on > button:first-child { background: var(--accent-soft); }
+.user-add { display: flex; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+.user-add input { flex: 1; width: 0; min-width: 0; box-sizing: border-box; }
+.user-add button { flex-shrink: 0; }
+.user-pop { box-sizing: border-box; }
+@media (max-width: 640px) { .user-name { display: none; } .user-chip { padding-right: 8px; } }

@@ -12,11 +12,11 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
     <div className="shell">
       <header className="topbar">
         <button className="brand" onClick={() => onNavigate('home')}>🎯 Interview Quest</button>
-        <UserSwitcher />
         <div className="hud">
           <span className="pill" title="Day streak">🔥 {p.streak.count}</span>
           <span className="pill">Lv {lvl.level} · {lvl.title}</span>
           <Bar variant="xpbar" pct={lvl.pct} title={`${lvl.into} / ${lvl.span} XP`} />
+          <UserSwitcher />
         </div>
       </header>
       <nav className="nav">
