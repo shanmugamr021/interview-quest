@@ -4,7 +4,6 @@ import { Bar } from '../../components/ui/Bar'
 import { Ring } from '../../components/ui/Ring'
 import { PROFILE } from '../../content/profile'
 import { levelInfo, overallCompletion, useProgress } from '../../game/store'
-import { SyncBanner } from '../sync/SyncBanner'
 import { DailyQuests } from './DailyQuests'
 import { QuickActions } from './QuickActions'
 import { RecentBadges } from './RecentBadges'
@@ -34,7 +33,6 @@ export function HomeView() {
         </div>
       </section>
       <QuickActions />
-      <SyncBanner />
       <DailyQuests />
       <TrackSummary />
       <RecentBadges />

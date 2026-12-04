@@ -1,0 +1,59 @@
+// Google sign-in for the whole app: one popup gives identity (name, email, picture) and Drive app-data access.
+import { getClientId } from './auth'
+
+/** Identity plus the hidden Drive app folder. The app cannot see any other Drive file. */
+export const SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.appdata'
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata'
+
+let token: { value: string; expires: number } | null = null
+
+export const currentToken = () => (token && token.expires > Date.now() ? token.value : null)
+export const clearToken = () => { token = null }
+
+function loadGis(): Promise<void> {
+  if (window.google?.accounts?.oauth2) return Promise.resolve()
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script')
+    s.src = 'https://accounts.google.com/gsi/client'
+    s.async = true
+    s.onload = () => resolve()
+    s.onerror = () => reject(new Error('Could not load Google sign-in. Check your connection.'))
+    document.head.appendChild(s)
+  })
+}
+
+/** Opens the Google window (must follow a click or key press). `silent` skips the consent screen for returning users. */
+export async function requestToken(silent = false): Promise<string> {
+  const clientId = getClientId()
+  if (!clientId) throw new Error('Google sign-in is not set up yet')
+  await loadGis()
+  return new Promise((resolve, reject) => {
+    const giveUp = setTimeout(() => reject(new Error('Google did not answer. Allow pop-ups for this site, finish the Google window (Continue, then tick Google Drive and Continue), and try again.')), 120000)
+    const client = window.google!.accounts.oauth2.initTokenClient({
+      client_id: clientId,
+      scope: SCOPES,
+      callback: r => {
+        clearTimeout(giveUp)
+        if (!r.access_token) return reject(new Error(r.error ? `Sign-in failed (${r.error})` : 'Sign-in failed'))
+        if (!window.google!.accounts.oauth2.hasGrantedAllScopes(r, DRIVE_SCOPE)) {
+          return reject(new Error('The Google Drive box was not ticked. Sign in again and tick it so your progress can be saved.'))
+        }
+        token = { value: r.access_token, expires: Date.now() + (r.expires_in ?? 3600) * 1000 - 60000 }
+        resolve(r.access_token)
+      },
+      error_callback: e => {
+        clearTimeout(giveUp)
+        reject(new Error(e.type === 'popup_closed' ? 'The Google window was closed before finishing.' : e.type === 'popup_failed_to_open' ? 'The Google window was blocked. Allow pop-ups for this site and try again.' : `Sign-in failed (${e.type})`))
+      },
+    })
+    client.requestAccessToken({ prompt: silent ? '' : 'consent' })
+  })
+}
+
+export interface GoogleProfile { sub: string; name?: string; email?: string; picture?: string }
+
+export async function fetchProfile(accessToken: string): Promise<GoogleProfile> {
+  const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${accessToken}` } })
+  if (!res.ok) throw new Error(`Could not read your Google profile (${res.status})`)
+  return res.json() as Promise<GoogleProfile>
+}

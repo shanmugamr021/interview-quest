@@ -1,15 +1,15 @@
 import { useEffect } from 'react'
-import { connectDrive, isSyncing, wasConnected } from '../../game/driveSync'
+import { isSyncing, resumeSync } from '../../game/driveSync'
 
-/** If Drive sync was on before, resume it on the first click or key press (Google only allows its sign-in popup from a user action). */
+/** After a page reload the Drive token is gone. Get a new one on the first click or key press (Google only opens its window from a user action). */
 export function useAutoResume() {
   useEffect(() => {
-    if (!wasConnected() || isSyncing()) return
-    const resume = () => {
-      cleanup()
-      if (!isSyncing()) connectDrive().catch(() => { /* the banner on Home lets the user retry */ })
-    }
+    if (isSyncing()) return
     const cleanup = () => { window.removeEventListener('pointerdown', resume); window.removeEventListener('keydown', resume) }
+    function resume() {
+      cleanup()
+      if (!isSyncing()) resumeSync().catch(() => { /* status and Retry are shown on the Progress page */ })
+    }
     window.addEventListener('pointerdown', resume)
     window.addEventListener('keydown', resume)
     return cleanup

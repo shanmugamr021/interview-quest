@@ -245,3 +245,11 @@ a.chip { text-decoration: none; color: var(--text); }
 .sort-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .mobile-sort { display: none; gap: 6px; flex-wrap: wrap; align-items: center; }
 @media (max-width: 760px) { .mobile-sort { display: flex; } }
+
+/* Saved data */
+.sync-ok { color: var(--ok); font-weight: 600; }
+.sync-warn { color: var(--gold); font-weight: 600; }
+.saved-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 20px; margin: 8px 0 0; }
+.saved-list div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.saved-list dd { margin: 0; font-weight: 600; text-align: right; }
+.login-btn { width: 100%; max-width: 280px; }

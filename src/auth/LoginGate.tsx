@@ -1,17 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { clientIdIsBuiltIn, getClientId, handleCredential, setClientId, useUser } from './auth'
-
-function loadGoogle(): Promise<void> {
-  if (window.google?.accounts?.id) return Promise.resolve()
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = 'https://accounts.google.com/gsi/client'
-    s.async = true
-    s.onload = () => resolve()
-    s.onerror = () => reject(new Error('Could not load Google sign-in. Check your connection.'))
-    document.head.appendChild(s)
-  })
-}
+import { useState, type ReactNode } from 'react'
+import { clientIdIsBuiltIn, getClientId, setClientId, signInWithGoogle, useUser } from './auth'
 
 /** Shows the app only after a Google sign-in. */
 export function LoginGate({ children }: { children: ReactNode }) {
@@ -21,30 +9,28 @@ export function LoginGate({ children }: { children: ReactNode }) {
 }
 
 function LoginScreen() {
-  const btn = useRef<HTMLDivElement>(null)
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const [draft, setDraft] = useState('')
   const clientId = getClientId()
 
-  useEffect(() => {
-    if (!clientId || !btn.current) return
-    let cancelled = false
-    loadGoogle().then(() => {
-      if (cancelled || !btn.current) return
-      window.google!.accounts.id!.initialize({ client_id: clientId, callback: r => handleCredential(r.credential), auto_select: true })
-      window.google!.accounts.id!.renderButton(btn.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', width: 280 })
-    }).catch(e => setError((e as Error).message))
-    return () => { cancelled = true }
-  }, [clientId])
+  async function signIn() {
+    setBusy(true); setError('')
+    try { await signInWithGoogle() } catch (e) { setError((e as Error).message) }
+    setBusy(false)
+  }
 
   return (
     <div className="login">
       <div className="card login-card">
         <div className="big-icon">🎯</div>
         <h1>Interview Quest</h1>
-        <p className="muted">Sign in with Google to continue. Your progress is saved per Google account.</p>
+        <p className="muted">Sign in with Google to continue. Your progress is saved to your Google account, so it follows you to every device.</p>
         {clientId ? (
-          <div ref={btn} className="login-btn" />
+          <>
+            <button className="primary login-btn" disabled={busy} onClick={signIn}>{busy ? 'Waiting for Google…' : 'Sign in with Google'}</button>
+            <p className="muted small">In the Google window, press Continue, then <b>tick the Google Drive box</b> and press Continue again.</p>
+          </>
         ) : (
           <div className="stack">
             <p className="small">Google sign-in is not set up yet. Paste your Google OAuth client ID (public, from Google Cloud Console → Credentials).</p>

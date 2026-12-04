@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { exportProgress, importProgress, resetProgress } from '../../game/store'
 
-/** Export / import / reset. Progress lives only in this browser, so backups matter. */
+/** Export / import / reset: a manual safety net next to automatic Drive saving. */
 export function BackupPanel() {
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
@@ -17,7 +17,7 @@ export function BackupPanel() {
   return (
     <section className="card">
       <h2>Backup</h2>
-      <p className="muted">Progress is saved only in this browser. Export a backup now and then, and import it on another device.</p>
+      <p className="muted">A manual backup file, in case you ever need one. Import merges it with your current progress.</p>
       <div className="btns">
         <button className="primary" onClick={exportProgress}>⬇ Export progress</button>
         <button onClick={() => fileRef.current?.click()}>⬆ Import progress</button>
