@@ -43,7 +43,9 @@ async function signIn(): Promise<string> {
       scope: SCOPE,
       callback: r => {
         clearTimeout(giveUp)
-        if (r.access_token) {
+        if (r.access_token && !window.google!.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) {
+          reject(new Error('The Google Drive box was not ticked. Press sync again and tick the Drive permission before Continue.'))
+        } else if (r.access_token) {
           token = { value: r.access_token, expires: Date.now() + (r.expires_in ?? 3600) * 1000 - 60000 }
           resolve(r.access_token)
         } else reject(new Error(r.error ?? 'Sign-in failed'))
