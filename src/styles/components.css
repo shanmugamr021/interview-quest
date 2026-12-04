@@ -308,3 +308,7 @@ a.chip { text-decoration: none; color: var(--text); }
 .swipe-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
 @media (max-width: 640px) { .swipe-bar .small { display: none; } .modal-backdrop { padding: 12px 8px; } }
 @media (prefers-reduced-motion: reduce) { .swipe-card { animation: none !important; transition: none !important; } }
+
+.review-schedule { display: flex; flex-wrap: wrap; gap: 6px; }
+.review-card { animation: card-in-right 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .review-card { animation: none; } }

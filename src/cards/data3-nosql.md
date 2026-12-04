@@ -6,6 +6,9 @@ source: written for senior full-stack interviews
 SQL versus NoSQL? :: SQL: fixed schema, joins, strong ACID transactions, great for relational data. NoSQL: flexible schema, horizontal scale, models built around access patterns (document, key-value, column, graph).
 What is the CAP theorem? :: During a network partition a distributed store must choose between consistency and availability. Partition tolerance is not optional in practice.
 What is eventual consistency? :: Replicas may briefly disagree after a write but converge if no new writes arrive. Faster and more available than strong consistency.
+  > Simple: Copies of the data may differ for a short while, but they all agree if no new writes arrive.
+  > Example: You post a photo and a friend's phone shows it a few seconds later.
+  > Remember: Not instantly the same, but the same in the end.
 ACID versus BASE? :: ACID: atomic, consistent, isolated, durable transactions. BASE: basically available, soft state, eventually consistent, typical of distributed NoSQL.
 What is MongoDB? :: A document database storing JSON-like BSON documents in collections, with rich queries, indexes, aggregation and replication.
 Embed versus reference in MongoDB? :: Embed data read together and bounded in size (order lines in an order). Reference when data is shared, large or grows without limit.

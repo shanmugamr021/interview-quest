@@ -6,15 +6,30 @@ source: React Top 200 Interview Questions (reworded)
 What are React hooks? :: Functions that let function components use state and lifecycle features.
 Top hooks? :: useState, useEffect, useContext, useReducer, useRef, useMemo and useCallback.
 What does useState do? :: Returns the current state and a setter that triggers a re-render when called.
+  > Simple: It gives a component a value that survives re-renders, and a setter that updates it and redraws the screen.
+  > Example: A whiteboard on the wall: you change what is written and everyone sees the new version.
+  > Remember: Change state with the setter, never edit it directly.
 What does useEffect do? :: Runs side effects after render, such as fetching data, subscriptions or timers.
+  > Simple: It runs code after the screen has been drawn, such as fetching data or starting a timer, and can clean up afterwards.
+  > Example: Things you do after moving into a house: connect the internet, set the alarm. And switch them off when you leave.
+  > Remember: Render first, side effects after, clean up on exit.
 What is the dependency array? :: The list of values that decides when the effect runs again.
+  > Simple: The list of values an effect watches. The effect runs again only when one of them changes.
+  > Example: A smoke alarm that only rings when the listed things change.
+  > Remember: [] once, [a] when a changes, nothing = every render.
 What does an empty [] mean? :: The effect runs only once, after the first render.
 What does useContext do? :: Reads the nearest value from a context without prop drilling.
+  > Simple: It lets any component read a shared value without passing it down through every level of props.
+  > Example: A notice board in the lobby that anyone in the building can read, instead of passing a note floor by floor.
+  > Remember: Skip prop drilling, read from the nearest provider.
 createContext, Provider and Consumer? :: createContext makes a context. Provider supplies a value to its tree. Consumer reads it (useContext is the modern way).
 When useContext over props? :: For data many components need, like theme, user or language.
 useState and useReducer similarities? :: Both hold state and trigger re-renders when it changes.
 What is useReducer and when to use it? :: State managed by a reducer function. Use it for complex or related state, and useState for simple values.
 useState versus useReducer? :: useState sets values directly. useReducer sends actions through a pure reducer, which is better for complex transitions and testing.
+  > Simple: useState is fine for one simple value. useReducer is better when several values change together by clear named actions.
+  > Example: A light switch versus a control panel with labelled buttons.
+  > Remember: Simple value: useState. Many rules: useReducer.
 What are dispatch and reducer? :: dispatch sends an action. The reducer takes the current state and the action and returns the new state.
 Why an object as initial reducer state? :: It groups related fields so one reducer can update them together.
 What does useCallback do? :: Remembers a function between renders so child components don't re-render needlessly.

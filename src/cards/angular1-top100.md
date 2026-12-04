@@ -12,7 +12,13 @@ What is TypeScript and its advantages? :: A typed superset of JavaScript. It cat
 Where do static files go? :: In the assets folder (or public in newer versions).
 Role of angular.json? :: Holds project, build, serve and test configuration for the workspace.
 JIT versus AOT? :: JIT compiles in the browser at runtime. AOT compiles at build time, giving faster startup and smaller bundles.
+  > Simple: JIT compiles Angular in the browser when the page loads. AOT compiles it during the build so the browser gets ready code.
+  > Example: Cooking at the table versus serving food cooked in the kitchen beforehand.
+  > Remember: AOT = faster start, smaller bundle. Default today.
 What is a component? :: The basic building block: a class with a template and styles that controls a part of the UI.
+  > Simple: A building block of an Angular screen: a TypeScript class, an HTML template and its styles together.
+  > Example: A Lego brick: a button, a menu or a whole page, reused wherever needed.
+  > Remember: Class + template + style = one piece of screen.
 What are selector and template? :: The selector is the HTML tag name of the component. The template is the HTML it renders.
 What is a module and app.module.ts? :: An NgModule groups related components, directives and services. app.module.ts is the root module.
 How does an Angular app start? :: index.html contains <app-root>. main.ts bootstraps the root module, which renders the root component into that tag.

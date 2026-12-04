@@ -1,5 +1,6 @@
 // Short flashcards (one line each) loaded from src/cards/*.md. See CONTENT_GUIDE.md.
 // File format:  "# Topic" line, "track: dotnet" line, then one card per line:  Question :: Answer
+// Optional lines right under a card, starting with "  > ": Simple: / Example: / Remember: (shown after the answer).
 import type { Question } from './loader'
 
 const files = import.meta.glob('../cards/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -10,26 +11,32 @@ function parseCards(path: string, raw: string): Question[] {
   const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
   const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'General'
   const track = text.match(/^track:\s*(.+)$/m)?.[1].trim() ?? 'dotnet'
-  return text
-    .split('\n')
-    .filter(l => l.includes(' :: '))
-    .map((line, i) => {
+  const cards: { front: string; back: string; extra: string[] }[] = []
+  for (const line of text.split('\n')) {
+    const note = line.match(/^\s+>\s*(.+)$/)
+    if (note && cards.length) cards[cards.length - 1].extra.push(decorate(note[1].trim()))
+    else if (line.includes(' :: ')) {
       const [front, ...back] = line.split(' :: ')
-      return {
-        id: `${slug}-${String(i + 1).padStart(3, '0')}`,
-        track,
-        topic,
-        level: 'advanced' as const,
-        question: front.replace(/^[-*]\s*/, '').trim(),
-        options: [],
-        answer: -1,
-        explanation: back.join(' :: ').trim(),
-        tags: ['flashcard'],
-        hasDiagram: false,
-        order,
-      }
-    })
+      cards.push({ front: front.replace(/^[-*]\s*/, '').trim(), back: back.join(' :: ').trim(), extra: [] })
+    }
+  }
+  return cards.map((c, i) => ({
+    id: `${slug}-${String(i + 1).padStart(3, '0')}`,
+    track,
+    topic,
+    level: 'advanced' as const,
+    question: c.front,
+    options: [],
+    answer: -1,
+    explanation: [c.back, ...c.extra].join('\n\n'),
+    tags: ['flashcard'],
+    hasDiagram: false,
+    order,
+  }))
 }
+
+const LABELS: Record<string, string> = { simple: '🗣️ **In simple words:**', example: '🧩 **Example:**', remember: '💡 **Remember it like this:**' }
+const decorate = (t: string) => t.replace(/^(simple|example|remember):\s*/i, (_, k: string) => `${LABELS[k.toLowerCase()]} `)
 
 export const CARDS: Question[] = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b))

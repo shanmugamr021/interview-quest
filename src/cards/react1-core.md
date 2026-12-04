@@ -7,12 +7,18 @@ What is React and its role? :: A JavaScript library from Meta for building user 
 Key features of React? :: Components, virtual DOM, JSX, one-way data flow, hooks and a large ecosystem.
 What is the DOM, and HTML versus DOM? :: The DOM is the browser's live object tree of the page. HTML is the text source it is built from.
 Virtual DOM versus real DOM? :: The virtual DOM is a light in-memory copy. React compares it to the previous copy and updates only the real DOM parts that changed.
+  > Simple: React keeps a light copy of the page in memory, compares old and new copies, and updates only the parts that changed in the real page.
+  > Example: Editing a draft on paper first and then changing only the lines that differ in the final document.
+  > Remember: Compare small, update only the difference.
 What are React components? :: Reusable functions or classes that take props and return UI, with their own state.
 What is a single page application? :: An app that loads one page and updates content with JavaScript without full reloads.
 Advantages of React? :: Reusable components, fast updates, a big community, SEO-capable with SSR and easy to learn.
 Disadvantages of React? :: Only the view layer, fast-changing ecosystem, JSX learning curve and extra setup for routing and state.
 Role of JSX? :: Lets you write markup-like syntax inside JavaScript, which compiles to React.createElement calls.
 Declarative versus imperative? :: Declarative says what the UI should look like. Imperative lists the steps to change it.
+  > Simple: Declarative says what you want. Imperative says how to do it step by step.
+  > Example: Ordering 'a pizza please' versus giving the chef every cooking step.
+  > Remember: React describes the UI, it does not move the pieces by hand.
 What is an arrow function in JSX? :: A short function often used for event handlers, such as onClick={() => save()}.
 How to set up a React project? :: With Vite (npm create vite) or a framework like Next.js. Create React App is deprecated.
 Main files in a React project? :: index.html, main/index.js entry, App.js, package.json and the src folder.

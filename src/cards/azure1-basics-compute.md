@@ -6,8 +6,14 @@ source: Azure Top 200 Interview Questions (reworded)
 What is cloud computing and Azure? :: Cloud computing is renting computing resources over the internet on demand. Azure is Microsoft's cloud platform offering those services.
 Advantages of Azure over on-premises servers? :: No upfront hardware cost, pay as you use, fast scaling, global reach, built-in backup and security, and less maintenance.
 IaaS, PaaS and SaaS? :: IaaS rents raw infrastructure (VMs). PaaS gives a managed platform to run code. SaaS is a ready-made application.
+  > Simple: IaaS gives you raw machines. PaaS gives you a platform to run code. SaaS gives you a finished app.
+  > Example: Renting a plot of land (IaaS), renting a furnished flat (PaaS), staying in a hotel (SaaS).
+  > Remember: The higher up, the less you manage.
 What is the Azure Portal? :: The web console for creating and managing Azure resources.
 What is a hybrid cloud? :: A mix of on-premises systems and public cloud that work together.
+  > Simple: Some of your systems stay in your own data centre and some run in the cloud, connected together.
+  > Example: Living in your own house but renting a warehouse for extra storage.
+  > Remember: On-premises + cloud, working as one.
 New app, no servers to buy? :: Use PaaS or IaaS in Azure instead of buying hardware.
 Client wants to keep on-prem servers and use Azure? :: A hybrid cloud, connected through VPN, ExpressRoute or Azure Arc.
 Who patches the OS in IaaS, PaaS, SaaS? :: You in IaaS. Microsoft in PaaS and SaaS.

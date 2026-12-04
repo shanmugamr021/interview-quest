@@ -5,9 +5,15 @@ source: .NET Interview Questions Part I (reworded)
 
 C# versus .NET? :: C# is a programming language. .NET is the platform (runtime, base libraries, tools) that runs C# and other languages.
 What are the four pillars of OOP? :: Encapsulation, abstraction, inheritance and polymorphism.
+  > Simple: Encapsulation hides data. Abstraction shows only what matters. Inheritance reuses a parent. Polymorphism lets one call behave differently per type.
+  > Example: A car: you use the pedals (abstraction), the engine is sealed (encapsulation), a taxi is a kind of car (inheritance), and every car brakes in its own way (polymorphism).
+  > Remember: A-P-I-E: Abstraction, Polymorphism, Inheritance, Encapsulation.
 Advantages of OOP? :: Reuse through inheritance, easier maintenance, modular code, and models that match real-world things.
 Limitations of OOP? :: More design effort up front, larger memory and CPU overhead, and a steeper learning curve for small problems.
 Class versus object? :: A class is the blueprint. An object is one instance of it created at runtime with its own data.
+  > Simple: A class is the plan. An object is one real thing built from that plan.
+  > Example: A house blueprint versus the actual houses on the street.
+  > Remember: Class = recipe, object = the cake.
 Kinds of classes in C#? :: Concrete, abstract, sealed, static, partial, and nested classes (plus records for value-like data).
 How do you stop a class from being instantiated? :: Make it abstract or static, or give it only private constructors.
 What is a property? :: A member that exposes a field through get and set accessors, so you can validate or compute on access.

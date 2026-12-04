@@ -96,3 +96,16 @@ Study order is: track, then cards in book order (easy to advanced), then advance
 - **Topic** is the `# heading` of the Markdown file (a book chapter or section).
 - **Subtopic** is worked out in `src/lib/subtopic.ts` from keyword rules per track (question text, tags, then the start of the answer). Add or tweak a rule there to move items between subtopics. Items that match nothing get a per-track default such as ".NET platform".
 - **Level** shows advanced/expert for quiz questions and easy/medium/hard for programs. Cards have no level.
+
+## Simple explanations on cards
+
+A card line can be followed by indented lines that explain it in plain words. They are shown after the answer:
+
+```
+What is a captive dependency? :: A longer-lived service holding a shorter-lived one.
+  > Simple: A singleton that quietly keeps using a scoped service, so the "per request" object lives forever.
+  > Example: A cache (singleton) holding a DbContext (scoped) keeps one stale connection for every request.
+  > Remember: Long-lived things must not hold short-lived things.
+```
+
+Labels are `Simple:`, `Example:` and `Remember:` (all optional). Write them in your own words, short and concrete.

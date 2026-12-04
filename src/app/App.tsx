@@ -9,6 +9,7 @@ import { NotesView } from '../features/notes/NotesView'
 import { PlayView } from '../features/play/PlayView'
 import { ProfileView } from '../features/profile/ProfileView'
 import { ProgressView } from '../features/progress/ProgressView'
+import { ReviewView } from '../features/review/ReviewView'
 import { RewardLayer } from '../features/rewards/RewardLayer'
 import { QuizProvider, useQuiz } from '../features/quiz/QuizContext'
 import { QuizRunner } from '../features/quiz/QuizRunner'
@@ -24,6 +25,7 @@ const PAGES: Record<View, () => React.JSX.Element> = {
   tracks: TracksView,
   play: PlayView,
   flash: FlashcardsView,
+  review: ReviewView,
   code: ProgramsView,
   notes: NotesView,
   progress: ProgressView,

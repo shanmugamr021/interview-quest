@@ -1,10 +1,11 @@
-export type View = 'home' | 'tracks' | 'play' | 'flash' | 'code' | 'notes' | 'progress' | 'profile' | 'help' | 'about'
+export type View = 'home' | 'tracks' | 'play' | 'flash' | 'review' | 'code' | 'notes' | 'progress' | 'profile' | 'help' | 'about'
 
 export const NAV: { id: View; label: string; icon: string }[] = [
   { id: 'home', label: 'Home', icon: '🏠' },
   { id: 'tracks', label: 'Tracks', icon: '🗺️' },
   { id: 'play', label: 'Play', icon: '🎮' },
   { id: 'flash', label: 'Flashcards', icon: '🃏' },
+  { id: 'review', label: 'Review', icon: '🔁' },
   { id: 'code', label: 'Programs', icon: '💻' },
   { id: 'notes', label: 'Notes', icon: '📚' },
   { id: 'progress', label: 'Progress', icon: '📈' },

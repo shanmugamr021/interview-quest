@@ -4,11 +4,17 @@ order: 12
 source: Azure Top 200 Interview Questions (reworded)
 
 What is a VNet? :: A private network in Azure where resources communicate securely and can be connected to others.
+  > Simple: Your own private network inside Azure where your resources can talk to each other safely.
+  > Example: A gated colony. Houses inside talk freely, outsiders need the gate to be opened.
+  > Remember: VNet = your private network in the cloud.
 How do VM apps in a VNet reach the outside? :: Through a public IP, load balancer or application gateway, with NSG rules allowing it.
 Private versus public IP? :: Private IPs work inside the VNet. Public IPs are reachable from the internet.
 What does Azure Load Balancer do? :: Spreads layer-4 (TCP/UDP) traffic across healthy instances.
 What does Application Gateway do? :: A layer-7 web load balancer with URL routing, SSL termination and an optional WAF.
 Load Balancer versus Application Gateway? :: Load Balancer for any TCP/UDP traffic. Application Gateway for HTTP(S) with path and host-based routing.
+  > Simple: Load Balancer spreads raw network traffic (layer 4). Application Gateway reads the web request (layer 7) and can route by URL, handle HTTPS and add a firewall.
+  > Example: A traffic constable sending cars to any open lane, versus a receptionist who reads your visit card and sends you to the right floor.
+  > Remember: LB = lanes, App Gateway = smart receptionist.
 Use both together? :: Application Gateway for web routing in front, and an internal Load Balancer for non-HTTP tiers behind it.
 Can VMs in different VNets talk? :: Yes with VNet peering or a VPN gateway.
 Internet-facing web app on a VM? :: Give it a public IP (or put it behind a load balancer) and open the port in the NSG.

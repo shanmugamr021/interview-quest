@@ -5,14 +5,29 @@ source: written for this app
 
 What is an execution plan? :: The steps SQL Server chooses to run a query. Read it to spot scans, key lookups and costly operators.
 Index seek versus index scan? :: A seek jumps to matching rows using the index tree. A scan reads many or all rows.
+  > Simple: A seek jumps straight to the matching rows. A scan reads the whole index from start to end.
+  > Example: Looking up a name in a phone book by letter versus reading every page.
+  > Remember: Seek is usually what you want on a big table.
 What is a key lookup? :: A per-row trip to the clustered index to fetch columns missing from a nonclustered index. Fix it with INCLUDE columns.
+  > Simple: After using an index the engine goes back to the main table for the missing columns, one row at a time.
+  > Example: Finding a book in the index and then walking to the shelf for every single book.
+  > Remember: Many lookups are slow. Cover the query or trim the columns.
 What is a covering index? :: An index that holds every column a query needs, so no lookup is required.
+  > Simple: An index that already contains every column the query needs, so the database never visits the table.
+  > Example: A book index that lists the answer itself, so you never open the page.
+  > Remember: INCLUDE the extra columns, avoid key lookups.
 What is a filtered index? :: An index over only the rows that match a WHERE condition, small and fast for skewed data.
 What is index fragmentation? :: Pages out of order or half empty, from inserts and updates. Fix with REORGANIZE or REBUILD.
 REORGANIZE versus REBUILD? :: Reorganize is online and light for low fragmentation. Rebuild recreates the index and suits heavy fragmentation.
 What are statistics? :: Data distribution summaries the optimiser uses to estimate row counts and choose plans.
 What is parameter sniffing? :: A plan compiled for the first parameter values is reused for others and may be slow. Fix with OPTION (RECOMPILE), OPTIMIZE FOR or plan guides.
+  > Simple: SQL Server builds a plan using the first parameter value it sees and reuses it, even when later values need a different plan.
+  > Example: Packing for a trip using the first day's weather and keeping that bag for every trip.
+  > Remember: Fast for one value, slow for another: check plans, use OPTIMIZE FOR or RECOMPILE.
 What is SARGable? :: A predicate that can use an index seek. Wrapping the column in a function (WHERE YEAR(d)=2024) breaks it.
+  > Simple: A condition written so an index can be used. Wrapping the column in a function usually breaks that.
+  > Example: `WHERE YEAR(date) = 2024` is like reading every page. `WHERE date >= '2024-01-01'` uses the index.
+  > Remember: Keep the column bare on the left side.
 Why avoid SELECT *? :: It reads unneeded columns, blocks covering indexes and breaks when the table changes.
 What is a temp table versus a table variable? :: Temp tables have statistics and suit larger sets. Table variables are lighter but had poor estimates for big data.
 What is a CTE versus a temp table? :: A CTE is just a named query for one statement. A temp table stores results you can reuse and index.

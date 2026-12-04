@@ -6,16 +6,34 @@ source: written for this app
 How do you start a system design interview? :: Clarify requirements, estimate scale, define APIs and data, sketch a simple design, then dig into bottlenecks.
 Functional versus non-functional requirements? :: Functional ones say what the system does. Non-functional ones cover speed, scale, availability, security and cost.
 What is horizontal scaling? :: Adding more machines. It needs stateless services and a load balancer.
+  > Simple: Adding more machines to share the work.
+  > Example: Opening more billing counters in the shop.
+  > Remember: Scale out: more boxes. Needs stateless services and a load balancer.
 What is vertical scaling? :: Giving one machine more CPU or memory. Simple but has a ceiling and is a single point of failure.
+  > Simple: Making one machine bigger: more CPU, more RAM.
+  > Example: Giving the same cashier a faster computer.
+  > Remember: Scale up: simple, but there is a ceiling and one point of failure.
 What does a load balancer do? :: Spreads requests across servers and removes unhealthy ones using health checks.
+  > Simple: Spreads incoming requests across several servers and skips the ones that are down.
+  > Example: A queue manager at a bank sending each customer to a free counter.
+  > Remember: One front door, many workers behind it.
 Load balancing algorithms? :: Round robin, least connections, weighted and consistent hashing.
 What is caching and where can you cache? :: Keeping results close for reuse: browser, CDN, API gateway, application (Redis) and database.
 Cache strategies? :: Cache-aside, read-through, write-through, write-behind and refresh-ahead.
 Cache invalidation approaches? :: TTL expiry, explicit delete on write, versioned keys and event-driven invalidation.
 What is a cache stampede? :: Many requests hit the database when a hot key expires. Prevent with locking, jitter and early refresh.
+  > Simple: A popular cached item expires and hundreds of requests all hit the database at the same moment to rebuild it.
+  > Example: A shop's last bottle sells out and 500 customers all rush to the warehouse together.
+  > Remember: Fix: lock so one rebuilds, add jitter to expiry, or refresh early.
 What is a CDN? :: Edge servers that cache static and some dynamic content near users.
+  > Simple: A network of servers around the world that keeps copies of your files close to users.
+  > Example: Local warehouses in every city instead of shipping everything from one factory.
+  > Remember: Static files from the nearest edge, not your server.
 SQL versus NoSQL choice? :: SQL for relations, transactions and ad hoc queries. NoSQL for flexible schema, huge scale and simple access patterns.
 What is CAP theorem? :: In a network partition a distributed system must choose consistency or availability.
+  > Simple: When the network splits, a distributed system must choose between staying consistent and staying available.
+  > Example: Two bank branches lose their phone line: either refuse customers until it is back (consistent) or keep serving and fix the books later (available).
+  > Remember: Partitions happen, so pick C or A.
 What is eventual consistency? :: Replicas may differ briefly but converge if no new writes arrive.
 What is strong consistency? :: Every read sees the latest committed write, at the cost of latency or availability.
 What is database replication? :: Copying data to other nodes for availability and read scaling, as leader-follower or multi-leader.
