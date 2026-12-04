@@ -2,9 +2,10 @@ import type { Program } from '../content/programs'
 import type { Question } from '../content/loader'
 import { isComplete, type Progress } from '../game/store'
 import { kindOf } from './kind'
+import { subtopicOf } from './subtopic'
 
 export type Status = 'new' | 'tried' | 'done'
-export type SortKey = 'order' | 'question' | 'topic' | 'level' | 'status'
+export type SortKey = 'order' | 'question' | 'topic' | 'subtopic' | 'type' | 'level' | 'status'
 
 export const KIND_LABEL = { quiz: 'Quiz', card: 'Card', program: 'Program' } as const
 
@@ -27,6 +28,8 @@ export function compareBy(key: SortKey, p: Progress): (a: Question, b: Question)
   switch (key) {
     case 'question': return (a, b) => a.question.localeCompare(b.question)
     case 'topic': return (a, b) => a.track.localeCompare(b.track) || a.topic.localeCompare(b.topic)
+    case 'subtopic': return (a, b) => subtopicOf(a).localeCompare(subtopicOf(b))
+    case 'type': return (a, b) => kindOf(a).localeCompare(kindOf(b))
     case 'level': return (a, b) => LEVEL_RANK[levelOf(a)] - LEVEL_RANK[levelOf(b)]
     case 'status': return (a, b) => STATUS_RANK[statusOf(p, a.id)] - STATUS_RANK[statusOf(p, b.id)]
     default: return () => 0

@@ -18,8 +18,8 @@ const HEADS: { key: SortKey | null; label: string; cls: string }[] = [
   { key: 'status', label: '', cls: 'c-status' },
   { key: 'question', label: 'Question', cls: 'c-question' },
   { key: 'topic', label: 'Topic', cls: 'c-topic' },
-  { key: null, label: 'Subtopic', cls: 'c-sub' },
-  { key: null, label: 'Type', cls: 'c-type' },
+  { key: 'subtopic', label: 'Subtopic', cls: 'c-sub' },
+  { key: 'type', label: 'Type', cls: 'c-type' },
   { key: 'level', label: 'Level', cls: 'c-level' },
 ]
 
@@ -27,17 +27,29 @@ const HEADS: { key: SortKey | null; label: string; cls: string }[] = [
 export function NotesTable({ rows, sort, desc, onSort, onOpen }: Props) {
   const p = useProgress()
   return (
+    <>
+    <div className="mobile-sort" role="group" aria-label="Sort">
+      <span className="muted small">Sort:</span>
+      {HEADS.filter(h => h.key && h.label).map(h => (
+        <button key={h.key} className={h.key === sort ? 'chip on' : 'chip'} onClick={() => onSort(h.key!)}>
+          {h.label} {h.key === sort ? (desc ? '↓' : '↑') : '↕'}
+        </button>
+      ))}
+    </div>
     <div className="card notes-table-wrap">
       <table className="notes-table">
         <thead>
           <tr>
             {HEADS.map(h => (
               <th key={h.cls} className={h.cls} aria-sort={h.key && h.key === sort ? (desc ? 'descending' : 'ascending') : undefined}>
-                {h.key ? (
-                  <button className="th-btn" onClick={() => onSort(h.key!)} aria-label={`Sort by ${h.label || 'status'}`}>
-                    {h.label}{h.key === sort ? (desc ? ' ↓' : ' ↑') : ''}
-                  </button>
-                ) : h.label}
+                <span className="th-inner">
+                  {h.label}
+                  {h.key && (
+                    <button className={h.key === sort ? 'sort-btn on' : 'sort-btn'} onClick={() => onSort(h.key!)} aria-label={`Sort by ${h.label || 'status'}`} title="Sort by this column">
+                      {h.key === sort ? (desc ? '↓' : '↑') : '↕'}
+                    </button>
+                  )}
+                </span>
               </th>
             ))}
           </tr>
@@ -68,5 +80,6 @@ export function NotesTable({ rows, sort, desc, onSort, onOpen }: Props) {
       </table>
       {!rows.length && <p className="muted center">Nothing matches these filters.</p>}
     </div>
+    </>
   )
 }

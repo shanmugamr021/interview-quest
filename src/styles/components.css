@@ -229,3 +229,19 @@ a.chip { text-decoration: none; color: var(--text); }
 .filter-row .helptip-pop, .stat .helptip-pop { left: auto; right: 0; }
 .sync-banner { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .sync-banner h2 { margin-top: 0; }
+
+/* Filter menus and column sort buttons */
+.fmenu { position: relative; }
+.fmenu-btn { display: inline-flex; align-items: center; gap: 4px; }
+.fmenu-label { color: var(--muted); }
+.chip.on .fmenu-label { color: inherit; opacity: 0.85; }
+.fmenu-pop { position: absolute; z-index: 25; top: calc(100% + 6px); left: 0; min-width: 190px; max-width: min(320px, 80vw); max-height: 280px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.35); }
+.fmenu-pop button { display: block; width: 100%; text-align: left; padding: 7px 10px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.fmenu-pop button:hover { background: var(--surface-2); }
+.fmenu-pop button.on { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+.th-inner { display: inline-flex; align-items: center; gap: 6px; }
+.sort-btn { width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1; cursor: pointer; }
+.sort-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sort-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mobile-sort { display: none; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 760px) { .mobile-sort { display: flex; } }
