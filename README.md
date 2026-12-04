@@ -1,6 +1,6 @@
 # Interview Quest
 
-A private, gamified interview-prep app for advanced .NET 8, React, Azure, Angular, SQL Server and system design interviews. It's React only: no backend and no database.
+A gamified interview-prep app for advanced .NET 8, React, Azure, Angular, SQL Server and system design interviews. It's React only: no backend and no database.
 
 - **200 advanced and expert questions**, each with a full explanation, code samples and 33 diagrams (Mermaid).
 - **Game modes:** Practice, Sprint (10 questions in 5 minutes), Survival (3 lives), Boss Round (80% to pass), Interview Simulation, Daily Challenge and Fix My Mistakes.
@@ -33,4 +33,6 @@ To add questions, notes or a new track, see [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
 
 ## Privacy
 
-Personal use only. Questions are written for this app in my own words and inspired by third-party question books. Don't publish or deploy this app publicly, and keep the repository private.
+Live site: https://shanmugamr021.github.io/interview-quest/ (GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`).
+
+All questions, cards and programs are written for this app in my own words. Progress is stored only in your browser. Don't add contact details, employer or client names, tokens or copied book text to the repo.
