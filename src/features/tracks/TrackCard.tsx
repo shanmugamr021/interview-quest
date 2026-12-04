@@ -11,18 +11,23 @@ export function TrackCard({ track, open, onToggle, onRead }: Props) {
   const p = useProgress()
   const { start } = useQuiz()
   const c = trackCompletion(p, track.id)
+  const quizCount = track.questions.filter(q => q.options.length > 0).length
   return (
     <section className="card">
       <div className="track-head" onClick={onToggle}>
         <Ring pct={c.pct} />
         <div className="grow">
           <h2>{track.icon} {track.title} {p.bossWins.includes(track.id) && <span title="Boss defeated">🐉✓</span>}</h2>
-          <p className="muted">{c.done} complete · {c.seen} attempted · {c.total} questions · {track.topics.join(' · ')}</p>
+          <p className="muted">{c.done} complete · {c.seen} attempted · {c.total} items{quizCount ? ` (${quizCount} quiz)` : ''} · {track.topics.join(' · ')}</p>
         </div>
-        <div className="btns">
-          <button className="primary" onClick={e => { e.stopPropagation(); start('practice', track.id) }}>Practice</button>
-          <button onClick={e => { e.stopPropagation(); start('boss', track.id) }}>🐉 Boss</button>
-        </div>
+        {quizCount > 0 ? (
+          <div className="btns">
+            <button className="primary" onClick={e => { e.stopPropagation(); start('practice', track.id) }}>Practice</button>
+            <button onClick={e => { e.stopPropagation(); start('boss', track.id) }}>🐉 Boss</button>
+          </div>
+        ) : (
+          <span className="tag" title="This track has programs to study, not multiple-choice questions">Study only</span>
+        )}
       </div>
       {open && <QuestionList questions={track.questions} onOpen={onRead} />}
     </section>
