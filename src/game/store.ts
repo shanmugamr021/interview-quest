@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react'
 import { ITEMS, QUESTIONS, QUESTION_BY_ID, TRACKS, type Question } from '../content/loader'
 import { emitGame } from './events'
 import { activeProfileId, progressKey } from './profiles'
+import { afterReview, firstReview, newer, type ReviewState } from '../lib/srs'
 
 export interface QuestionProgress {
   attempts: number
@@ -32,6 +33,8 @@ export interface Progress {
   bossWins: string[] // track ids
   dailyDone: string | null
   questsClaimed: string[] // `${date}:${questId}`
+  review: Record<string, ReviewState> // spaced-repetition schedule per item
+  resetAt: Record<string, string> // track id -> when that section was last reset (ISO time)
 }
 
 const empty = (): Progress => ({
@@ -46,6 +49,8 @@ const empty = (): Progress => ({
   bossWins: [],
   dailyDone: null,
   questsClaimed: [],
+  review: {},
+  resetAt: {},
 })
 
 const keyOf = () => progressKey(activeProfileId())
@@ -140,6 +145,7 @@ export const XP = {
   firstTryBonus: 10,
   wrong: 3,
   flashKnown: 5,
+  review: 2,
   bossWin: 400,
   daily: 50,
   sprintPerfect: 100,
@@ -175,7 +181,8 @@ export function recordAnswer(q: Question, chosen: number, combo = 0): number {
     lastResult: isCorrect ? 'correct' : 'wrong',
     lastAt: now,
   }
-  const next = { ...state, xp: state.xp + gained, streak, questions: { ...state.questions, [q.id]: qp } }
+  const review = isCorrect && !state.review[q.id] ? { ...state.review, [q.id]: firstReview(now) } : state.review
+  const next = { ...state, xp: state.xp + gained, streak, review, questions: { ...state.questions, [q.id]: qp } }
   save(withBadges(next))
   return gained
 }
@@ -197,7 +204,29 @@ export function markKnown(id: string, known: boolean) {
   const has = state.known.includes(id)
   if (known === has) return
   const nextKnown = known ? [...state.known, id] : state.known.filter(k => k !== id)
-  save(withBadges({ ...state, known: nextKnown, xp: state.xp + (known ? XP.flashKnown : 0), streak: touchStreak(state) }))
+  const review = known && !state.review[id] ? { ...state.review, [id]: firstReview(today()) } : state.review
+  save(withBadges({ ...state, known: nextKnown, review, xp: state.xp + (known ? XP.flashKnown : 0), streak: touchStreak(state) }))
+}
+
+/** Record a spaced-repetition answer for an item that was already read. */
+export function recordReview(id: string, remembered: boolean) {
+  const cur = state.review[id] ?? { box: 0, due: today(), last: '' }
+  save(withBadges({ ...state, review: { ...state.review, [id]: afterReview(cur, remembered, today()) }, xp: state.xp + (remembered ? XP.review : 0), streak: touchStreak(state) }))
+}
+
+/** Start one section (track) again: clears its scores, known cards, review schedule and boss win. XP and other sections stay. */
+export function resetSection(trackId: string) {
+  const ids = new Set(ITEMS.filter(q => q.track === trackId).map(q => q.id))
+  const without = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([id]) => !ids.has(id)))
+  save({
+    ...state,
+    questions: without(state.questions),
+    review: without(state.review),
+    known: state.known.filter(id => !ids.has(id)),
+    bookmarks: state.bookmarks,
+    bossWins: state.bossWins.filter(t => t !== trackId),
+    resetAt: { ...state.resetAt, [trackId]: new Date().toISOString() },
+  })
 }
 
 export function winBoss(trackId: string) {
@@ -310,20 +339,32 @@ function mergeSessions(a: SessionLog[], b: SessionLog[]): SessionLog[] {
 export function mergeProgress(text: string) {
   const incoming = JSON.parse(text) as Progress
   if (incoming.schemaVersion !== 1) throw new Error('Unknown progress file version')
-  // merge: keep the record with more attempts per question
-  const questions = { ...state.questions }
-  for (const [id, qp] of Object.entries(incoming.questions ?? {})) {
-    if (!QUESTION_BY_ID.has(id)) continue
-    if (!questions[id] || qp.attempts > questions[id].attempts) questions[id] = qp
+  // A section reset on either device wins over older data from the other one.
+  const resetAt: Record<string, string> = { ...incoming.resetAt }
+  for (const [t, at] of Object.entries(state.resetAt ?? {})) if (!resetAt[t] || at > resetAt[t]) resetAt[t] = at
+  const staleFor = (side: Record<string, string> | undefined) => (id: string) => {
+    const t = QUESTION_BY_ID.get(id)?.track
+    return !!t && (side?.[t] ?? '') < (resetAt[t] ?? '')
   }
+  const mineStale = staleFor(state.resetAt)
+  const theirsStale = staleFor(incoming.resetAt)
+  const keep = <T,>(o: Record<string, T> | undefined, stale: (id: string) => boolean) => Object.entries(o ?? {}).filter(([id]) => QUESTION_BY_ID.has(id) && !stale(id))
+
+  // merge: keep the record with more attempts per question
+  const questions: Record<string, QuestionProgress> = Object.fromEntries(keep(state.questions, mineStale))
+  for (const [id, qp] of keep(incoming.questions, theirsStale)) if (!questions[id] || qp.attempts > questions[id].attempts) questions[id] = qp
+  const review: Record<string, ReviewState> = Object.fromEntries(keep(state.review, mineStale))
+  for (const [id, r] of keep(incoming.review, theirsStale)) review[id] = review[id] ? newer(review[id], r) : r
   save(
     withBadges({
       ...state,
       xp: Math.max(state.xp, incoming.xp ?? 0),
       questions,
+      review,
+      resetAt,
       bookmarks: [...new Set([...state.bookmarks, ...(incoming.bookmarks ?? [])])],
-      known: [...new Set([...state.known, ...(incoming.known ?? [])])],
-      bossWins: [...new Set([...state.bossWins, ...(incoming.bossWins ?? [])])],
+      known: [...new Set([...state.known.filter(id => !mineStale(id)), ...(incoming.known ?? []).filter(id => !theirsStale(id))])],
+      bossWins: [...new Set([...state.bossWins, ...(incoming.bossWins ?? [])])].filter(t => (state.resetAt?.[t] ?? '') >= (resetAt[t] ?? '') || (incoming.resetAt?.[t] ?? '') >= (resetAt[t] ?? '')),
       sessions: mergeSessions(incoming.sessions ?? [], state.sessions),
       questsClaimed: [...new Set([...state.questsClaimed, ...(incoming.questsClaimed ?? [])])],
       dailyDone: [state.dailyDone, incoming.dailyDone ?? null].filter(Boolean).sort().pop() ?? null,
