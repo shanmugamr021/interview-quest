@@ -8,6 +8,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // After a deploy a cached index.html may point at a script that no longer exists, which leaves a blank page.
+      // Reload once with a fresh URL so the browser fetches the new index.html.
+      (function () {
+        var KEY = 'iq-reloaded'
+        function retry() {
+          try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1') } catch (e) { return }
+          var u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.toString())
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target
+          if (t && t.tagName === 'SCRIPT' && /\/assets\//.test(t.src || '')) retry()
+        }, true)
+        window.addEventListener('load', function () {
+          setTimeout(function () { var r = document.getElementById('root'); if (r && !r.firstChild) retry() }, 6000)
+        })
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
