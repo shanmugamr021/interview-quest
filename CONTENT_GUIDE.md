@@ -86,3 +86,7 @@ Problem statement (Markdown, may include a code block).
 ### Solution
 Code in fenced blocks (```csharp, ```sql) plus a short explanation and complexity.
 ```
+
+## Order of items
+
+Study order is: track, then cards in book order (easy to advanced), then advanced quiz questions. For card and program files add an `order: N` line under the header (lower numbers come first, e.g. 10, 11, 12). Lines inside a file keep their order. Programs are also sorted easy, medium, hard inside each topic. Flashcards follow this order by default, and the Shuffle chip randomises them. Practice mode also follows it.

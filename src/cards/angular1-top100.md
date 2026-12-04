@@ -1,5 +1,6 @@
 # Angular top 100
 track: angular
+order: 10
 source: Angular Top 100 Interview Questions (reworded)
 
 What is Angular? :: A TypeScript-based framework from Google for building single-page web apps with components, DI and a rich toolset.

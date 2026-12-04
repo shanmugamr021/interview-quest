@@ -1,5 +1,6 @@
 # React advanced topics and Redux
 track: react
+order: 12
 source: React Top 200 Interview Questions (reworded)
 
 What is code splitting? :: Splitting the bundle into chunks that load on demand.

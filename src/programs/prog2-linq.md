@@ -1,4 +1,5 @@
 # LINQ programs
+order: 11
 
 ## P: Group employees by department and count them
 level: easy

@@ -41,8 +41,9 @@ export function buildQuiz(mode: Mode, track: string, p: Progress): QuizConfig {
     case 'review':
       return { mode, track, title: `Fix My Mistakes · ${name}`, questions: shuffle(weakQuestions(p).filter(q => track === 'all' || q.track === track)) }
     default: {
-      const fresh = shuffle(pool.filter(q => !isComplete(p, q.id)))
-      const done = shuffle(pool.filter(q => isComplete(p, q.id)))
+      // Practice follows the study order (file order), so topics build up gradually.
+      const fresh = pool.filter(q => !isComplete(p, q.id))
+      const done = pool.filter(q => isComplete(p, q.id))
       return { mode, track, title: `Practice · ${name}`, questions: [...fresh, ...done].slice(0, 10) }
     }
   }

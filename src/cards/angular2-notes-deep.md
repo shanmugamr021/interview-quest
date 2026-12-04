@@ -1,5 +1,6 @@
 # Angular notes: DI, routing, forms, signals, SSR and testing
 track: angular
+order: 20
 source: Angular Notes (reworded)
 
 How do you create a new Angular project and run it? :: Install the CLI with npm, run ng new, then ng serve to start the dev server.

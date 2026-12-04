@@ -1,5 +1,6 @@
 # More design patterns, Web API and WCF
 track: dotnet
+order: 26
 source: .NET Interview Questions Part II (reworded)
 
 What is the Prototype pattern? :: Create new objects by cloning an existing one instead of building from scratch.

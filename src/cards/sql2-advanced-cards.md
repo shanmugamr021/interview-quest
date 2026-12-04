@@ -1,5 +1,6 @@
 # SQL Server advanced cards
 track: sql
+order: 20
 source: written for this app
 
 What is an execution plan? :: The steps SQL Server chooses to run a query. Read it to spot scans, key lookups and costly operators.

@@ -1,5 +1,6 @@
 # SOLID and design patterns
 track: system-design
+order: 15
 source: .NET Interview Questions Part I (reworded)
 
 What are SOLID principles? :: Five design rules: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion.

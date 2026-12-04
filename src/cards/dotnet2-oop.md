@@ -1,5 +1,6 @@
 # C# language, deeper
 track: dotnet
+order: 20
 source: .NET Interview Questions Part II (reworded)
 
 Class versus struct? :: A class is a reference type on the heap, supports inheritance and can be null. A struct is a value type, copied on assignment and suited to small data.

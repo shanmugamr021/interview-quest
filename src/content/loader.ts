@@ -16,6 +16,8 @@ export interface Question {
   explanation: string
   tags: string[]
   hasDiagram: boolean
+  /** Position of the source file in the book order (lower = earlier). Quiz questions have none. */
+  order?: number
 }
 
 export interface Track {
@@ -85,7 +87,18 @@ export const QUESTIONS: Question[] = Object.entries(files)
   .flatMap(([path, raw]) => parseFile(path, raw))
 
 /** Quiz questions plus study cards and coding programs: everything that counts toward completion. */
-export const ITEMS: Question[] = [...QUESTIONS, ...CARDS, ...PROGRAMS]
+const kindRank = (q: Question) => (q.options.length ? 1 : q.tags.includes('program') ? 2 : 0)
+const unsorted: Question[] = [...QUESTIONS, ...CARDS, ...PROGRAMS]
+
+/** Study order: by track, then study cards (book order, easy to hard), then advanced quiz questions. Stable within a file. */
+export const ITEMS: Question[] = unsorted
+  .map((q, i) => ({ q, i }))
+  .sort((a, b) =>
+    (TRACK_META[a.q.track]?.order ?? 99) - (TRACK_META[b.q.track]?.order ?? 99) ||
+    kindRank(a.q) - kindRank(b.q) ||
+    (a.q.order ?? 0) - (b.q.order ?? 0) ||
+    a.i - b.i)
+  .map(x => x.q)
 
 export const QUESTION_BY_ID = new Map(ITEMS.map(q => [q.id, q]))
 

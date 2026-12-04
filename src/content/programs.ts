@@ -14,6 +14,7 @@ const files = import.meta.glob('../programs/*.md', { query: '?raw', import: 'def
 function parseProgram(path: string, raw: string): Program[] {
   const slug = path.split('/').pop()!.replace(/\.md$/, '')
   const text = raw.replace(/\r\n/g, '\n')
+  const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
   const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'Programs'
   return text.split(/^## P: /m).slice(1).map((block, i) => {
     const [head, ...rest] = block.split(/^### Solution\s*$/m)
@@ -40,6 +41,7 @@ function parseProgram(path: string, raw: string): Program[] {
       explanation: `**Problem:** ${statement}\n\n### Solution\n\n${solution}`,
       tags: ['program', ...(meta.tags ? meta.tags.split(',').map(t => t.trim()).filter(Boolean) : [])],
       hasDiagram: false,
+      order,
       statement,
       solution,
       difficulty,

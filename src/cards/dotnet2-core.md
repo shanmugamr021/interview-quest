@@ -1,5 +1,6 @@
 # ASP.NET Core, deeper
 track: dotnet
+order: 25
 source: .NET Interview Questions Part II (reworded)
 
 What is a host in ASP.NET Core? :: The object that owns the app's lifetime, configuration, DI, logging and server.

@@ -1,5 +1,6 @@
 # JavaScript fundamentals for React and Angular
 track: react
+order: 13
 source: React Top 200 Interview Questions (reworded)
 
 var, let and const? :: var is function-scoped and hoisted. let is block-scoped and reassignable. const is block-scoped and cannot be reassigned.

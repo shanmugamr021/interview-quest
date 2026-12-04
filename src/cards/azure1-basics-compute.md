@@ -1,5 +1,6 @@
 # Azure basics, resources and compute
 track: azure
+order: 10
 source: Azure Top 200 Interview Questions (reworded)
 
 What is cloud computing and Azure? :: Cloud computing is renting computing resources over the internet on demand. Azure is Microsoft's cloud platform offering those services.

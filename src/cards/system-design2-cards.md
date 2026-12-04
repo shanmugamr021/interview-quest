@@ -1,5 +1,6 @@
 # System design and tech lead cards
 track: system-design
+order: 20
 source: written for this app
 
 How do you start a system design interview? :: Clarify requirements, estimate scale, define APIs and data, sketch a simple design, then dig into bottlenecks.

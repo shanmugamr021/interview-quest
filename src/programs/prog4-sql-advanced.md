@@ -1,4 +1,5 @@
 # Advanced SQL and performance
+order: 13
 
 ## P: How do you avoid parallel execution for a query?
 level: hard

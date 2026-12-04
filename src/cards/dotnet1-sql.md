@@ -1,5 +1,6 @@
 # SQL Server fundamentals
 track: sql
+order: 12
 source: .NET Interview Questions Part I (reworded)
 
 DBMS versus RDBMS? :: An RDBMS stores data in related tables with keys and constraints. A plain DBMS may not enforce relations.

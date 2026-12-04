@@ -7,6 +7,7 @@ const files = import.meta.glob('../cards/*.md', { query: '?raw', import: 'defaul
 function parseCards(path: string, raw: string): Question[] {
   const slug = path.split('/').pop()!.replace(/\.md$/, '')
   const text = raw.replace(/\r\n/g, '\n')
+  const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
   const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'General'
   const track = text.match(/^track:\s*(.+)$/m)?.[1].trim() ?? 'dotnet'
   return text
@@ -25,6 +26,7 @@ function parseCards(path: string, raw: string): Question[] {
         explanation: back.join(' :: ').trim(),
         tags: ['flashcard'],
         hasDiagram: false,
+        order,
       }
     })
 }

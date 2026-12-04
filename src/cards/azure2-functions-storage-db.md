@@ -1,5 +1,6 @@
 # Azure Functions, Storage and Databases
 track: azure
+order: 11
 source: Azure Top 200 Interview Questions (reworded)
 
 What are Azure Functions? :: Small pieces of code that run in response to events without you managing servers.

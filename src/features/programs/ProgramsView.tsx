@@ -3,6 +3,9 @@ import { PROGRAMS } from '../../content/programs'
 import { useProgress } from '../../game/store'
 import { ProgramCard } from './ProgramCard'
 
+const RANK = { easy: 0, medium: 1, hard: 2 } as const
+// Within a topic: easy first, then medium, then hard (stable, so book order is kept inside each level).
+const ORDERED = PROGRAMS.map((p, i) => ({ p, i })).sort((a, b) => RANK[a.p.difficulty] - RANK[b.p.difficulty] || a.i - b.i).map(x => x.p)
 const TOPICS = [...new Set(PROGRAMS.map(p => p.topic))]
 
 /** Coding problems grouped by topic: C# basics, LINQ, SQL queries, advanced SQL. */
@@ -12,7 +15,7 @@ export function ProgramsView() {
   const [query, setQuery] = useState('')
   const list = useMemo(() => {
     const s = query.trim().toLowerCase()
-    return PROGRAMS.filter(p => (s ? p.question.toLowerCase().includes(s) || p.tags.some(t => t.includes(s)) : p.topic === topic))
+    return ORDERED.filter(p => (s ? p.question.toLowerCase().includes(s) || p.tags.some(t => t.includes(s)) : p.topic === topic))
   }, [topic, query])
   const solved = PROGRAMS.filter(p => known.includes(p.id)).length
 
