@@ -9,6 +9,7 @@ import { compareBy, levelOf, statusOf, type SortKey } from '../../lib/notesMeta'
 import { subtopicOf } from '../../lib/subtopic'
 import { NotesFilters, type NotesFilterState } from './NotesFilters'
 import { NotesTable } from './NotesTable'
+import { PageTitle } from '../../components/ui/PageTitle'
 
 const INITIAL: NotesFilterState = { topic: 'all', subtopic: 'all', level: 'all', status: 'all', sort: 'order', desc: false }
 const unique = (xs: string[]) => [...new Set(xs)]
@@ -50,7 +51,7 @@ export function NotesView() {
 
   return (
     <div className="stack">
-      <h1>Notes & search</h1>
+      <PageTitle tip="notes">Notes & search</PageTitle>
       <input className="search" placeholder="Search questions, tags or explanations… (e.g. outbox, signals, RCSI)" value={query} onChange={e => setQuery(e.target.value)} />
       <KindFilter value={kind} onChange={changeKind} />
       <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && (kind === 'all' || kindOf(q) === kind))} value={track} onChange={changeTrack}>

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { PROGRAMS } from '../../content/programs'
 import { useProgress } from '../../game/store'
 import { ProgramCard } from './ProgramCard'
+import { PageTitle } from '../../components/ui/PageTitle'
 
 const RANK = { easy: 0, medium: 1, hard: 2 } as const
 // Within a topic: easy first, then medium, then hard (stable, so book order is kept inside each level).
@@ -21,7 +22,7 @@ export function ProgramsView() {
 
   return (
     <div className="stack">
-      <h1>Programs</h1>
+      <PageTitle tip="programs">Programs</PageTitle>
       <p className="muted small">{solved} of {PROGRAMS.length} solved. Try each one on paper first, then reveal the solution.</p>
       <input className="search" placeholder="Search programs… (e.g. palindrome, rank, groupby)" value={query} onChange={e => setQuery(e.target.value)} />
       {!query && (

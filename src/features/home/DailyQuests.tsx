@@ -1,13 +1,14 @@
 import { Bar } from '../../components/ui/Bar'
 import { QUESTS, isClaimed } from '../../game/quests'
 import { claimQuest, useProgress } from '../../game/store'
+import { HelpTip } from '../../components/ui/HelpTip'
 
 /** Today's three quests with progress bars and a claim button when done. */
 export function DailyQuests() {
   const p = useProgress()
   return (
     <section className="card">
-      <h2>Daily quests</h2>
+      <h2>Daily quests <HelpTip id="quests" /></h2>
       <div className="quests">
         {QUESTS.map(q => {
           const value = Math.min(q.value(p), q.target)

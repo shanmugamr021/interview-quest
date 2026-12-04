@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { LoginGate } from '../auth/LoginGate'
 import { FlashcardsView } from '../features/flashcards/FlashcardsView'
 import { ProgramsView } from '../features/programs/ProgramsView'
+import { AboutView } from '../features/help/AboutView'
+import { HelpView } from '../features/help/HelpView'
 import { HomeView } from '../features/home/HomeView'
 import { NotesView } from '../features/notes/NotesView'
 import { PlayView } from '../features/play/PlayView'
@@ -25,6 +27,8 @@ const PAGES: Record<View, () => React.JSX.Element> = {
   notes: NotesView,
   progress: ProgressView,
   profile: ProfileView,
+  help: HelpView,
+  about: AboutView,
 }
 
 export default function App() {

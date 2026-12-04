@@ -1,3 +1,4 @@
+import { HelpTip } from '../../components/ui/HelpTip'
 import type { SortKey, Status } from '../../lib/notesMeta'
 
 export interface NotesFilterState {
@@ -56,6 +57,7 @@ export function NotesFilters({ value, onChange, topics, subtopics, levels }: Pro
       <button className="chip" aria-pressed={value.desc} onClick={() => onChange({ desc: !value.desc })} title="Reverse the sort order">
         {value.desc ? '↓ Descending' : '↑ Ascending'}
       </button>
+      <HelpTip id="notesFilters" />
     </div>
   )
 }

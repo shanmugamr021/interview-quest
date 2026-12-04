@@ -27,6 +27,10 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
         ))}
       </nav>
       <main className="main">{children}</main>
+      <footer className="footer muted small">
+        <button className="link-btn" onClick={() => onNavigate('help')}>Help</button> ·
+        <button className="link-btn" onClick={() => onNavigate('about')}>About</button>
+      </footer>
     </div>
   )
 }

@@ -4,6 +4,8 @@ import { TrackFilter } from '../../components/ui/TrackFilter'
 import { XP, useProgress, weakQuestions } from '../../game/store'
 import { MODES } from '../quiz/modes'
 import { useQuiz } from '../quiz/QuizContext'
+import { HelpTip } from '../../components/ui/HelpTip'
+import { PageTitle } from '../../components/ui/PageTitle'
 
 export function PlayView() {
   const [track, setTrack] = useState('all')
@@ -12,15 +14,16 @@ export function PlayView() {
   const mistakes = weakQuestions(p).filter(q => track === 'all' || q.track === track).length
   return (
     <div className="stack">
-      <h1>Play</h1>
+      <PageTitle tip="play">Play</PageTitle>
       <TrackFilter value={track} onChange={setTrack} quizOnly />
+      <p className="muted small">Game modes <HelpTip id="modes" /></p>
       <div className="grid3">
         {MODES.map(m => (
           <ActionCard key={m.id} icon={m.icon} title={m.name} desc={offHint(m.id, track, mistakes) ?? m.desc} onClick={() => start(m.id, track)}
             disabled={isOff(m.id, track, mistakes)} hint={offHint(m.id, track, mistakes)} />
         ))}
       </div>
-      <p className="muted small">XP: advanced +{XP.correct.advanced}, expert +{XP.correct.expert}, first-try bonus +{XP.firstTryBonus}, streak multiplier up to +50%.</p>
+      <p className="muted small">XP: advanced +{XP.correct.advanced}, expert +{XP.correct.expert}, first-try bonus +{XP.firstTryBonus}, streak multiplier up to +50%. <HelpTip id="xp" /></p>
     </div>
   )
 }

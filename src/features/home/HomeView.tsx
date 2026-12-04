@@ -8,6 +8,7 @@ import { DailyQuests } from './DailyQuests'
 import { QuickActions } from './QuickActions'
 import { RecentBadges } from './RecentBadges'
 import { TrackSummary } from './TrackSummary'
+import { HelpTip } from '../../components/ui/HelpTip'
 
 // three.js is heavy: load the 3D scene only when Home is shown.
 const ProgressOrbs = lazySafe(() => import('../three/ProgressOrbs'))
@@ -24,7 +25,7 @@ export function HomeView() {
         </Suspense>
         <div className="hero-overlay">
           <div>
-            <h1>Vanakkam, {PROFILE.name} 👋</h1>
+            <h1>Vanakkam, {PROFILE.name} 👋 <HelpTip id="home" /></h1>
             <p className="muted">Level {lvl.level} {lvl.title} · {p.xp} XP · {lvl.span - lvl.into} XP to next level</p>
             <Bar variant="xpbar big" pct={lvl.pct} />
           </div>

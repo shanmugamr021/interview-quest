@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { connectDrive, disconnectDrive, wasConnected } from '../../game/driveSync'
+import { HelpTip } from '../../components/ui/HelpTip'
 
 /** Sign in with Google and keep progress in the app's hidden Google Drive folder. */
 export function DrivePanel() {
@@ -15,7 +16,7 @@ export function DrivePanel() {
 
   return (
     <section className="card">
-      <h2>Google Drive sync</h2>
+      <h2>Google Drive sync <HelpTip id="sync" /></h2>
       <p className="muted">
         Keep progress in a hidden app folder in your Google Drive so every device you sign in on shares it. The app can’t see your other files.
       </p>
