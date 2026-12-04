@@ -1,4 +1,4 @@
-.shell { min-height: 100vh; display: grid; grid-template-rows: auto auto 1fr; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
 .brand { font-weight: 800; font-size: 18px; cursor: pointer; }
 .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -120,10 +120,23 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; z-index: 50; }
 
 @media (max-width: 640px) {
-  .topbar { flex-direction: column; align-items: flex-start; }
-  .xpbar { width: 100px; }
+  .topbar { flex-wrap: wrap; padding: 8px 12px; gap: 6px 10px; }
+  .brand { font-size: 15px; padding: 6px 10px; min-width: 0; flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar, .hud { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .hud > * { min-width: 0; }
+  .topbar .hud { order: 3; width: 100%; gap: 6px; font-size: 13px; }
+  .nav { display: none; }
+  .helptip-pop, .filter-row .helptip-pop, .stat .helptip-pop { position: fixed; left: 12px; right: 12px; top: auto; bottom: 16px; width: auto; max-height: 60vh; overflow-y: auto; }
+  .popups { right: 8px; top: 56px; }
+  .xpbar { width: auto; flex: 1; min-width: 36px; }
   .track-mini .mini, .mini { grid-template-columns: 1fr; gap: 4px; }
-  .track-head { flex-wrap: wrap; }
+  .track-head { flex-wrap: wrap; gap: 10px; }
+  .track-head .grow { flex: 1 1 0; min-width: 160px; }
+  .track-head .grow p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 4px 0 0; }
+  .track-head .btns { flex: 1 0 100%; display: flex; gap: 8px; }
+  .track-head .btns button { flex: 1; }
+  .track-head > button { flex: 1 0 100%; }
+  .main { max-width: 100%; overflow-x: clip; }
   .hero { flex-direction: column-reverse; align-items: flex-start; }
   .q-text { font-size: 17px; }
 }
@@ -257,3 +270,18 @@ a.chip { text-decoration: none; color: var(--text); }
 .drive-files li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
 .sync-notice { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 8px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--border); font-size: 13px; }
 .sync-notice-err { color: var(--bad); }
+
+/* ---- phone slide-in menu ---- */
+.icon-btn { background: none; border: 1px solid var(--border); border-radius: 8px; width: 38px; height: 38px; font-size: 18px; color: var(--text); align-items: center; justify-content: center; }
+.menu-btn { display: none; }
+.drawer-scrim { position: fixed; inset: 0; z-index: 59; background: rgb(0 0 0 / 0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.drawer-scrim.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 60; width: min(280px, 82vw); display: flex; flex-direction: column; gap: 4px; padding: 12px; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border); transform: translateX(-100%); visibility: hidden; transition: transform 0.22s ease-out, visibility 0.22s; }
+.drawer.open { transform: none; visibility: visible; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 10px; }
+.drawer button:not(.icon-btn) { text-align: left; background: none; border: none; padding: 12px; border-radius: 10px; font-size: 16px; color: var(--text); }
+.drawer button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.drawer hr { width: 100%; border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
+@media (min-width: 641px) { .drawer, .drawer-scrim { display: none; } }
+@media (prefers-reduced-motion: reduce) { .drawer, .drawer-scrim { transition: none; } }
+@media (max-width: 640px) { .menu-btn { display: inline-flex; } }

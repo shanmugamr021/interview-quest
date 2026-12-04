@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { SideMenu } from '../components/ui/SideMenu'
 import { Bar } from '../components/ui/Bar'
 import { SyncNotice } from '../features/sync/SyncNotice'
 import { UserSwitcher } from '../features/profile/UserSwitcher'
@@ -9,9 +10,11 @@ import { NAV, type View } from './views'
 export function Shell({ view, onNavigate, children }: { view: View; onNavigate: (v: View) => void; children: ReactNode }) {
   const p = useProgress()
   const lvl = levelInfo(p.xp)
+  const [menu, setMenu] = useState(false)
   return (
     <div className="shell">
       <header className="topbar">
+        <button className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open menu">☰</button>
         <button className="brand" onClick={() => onNavigate('home')}>🎯 Interview Quest</button>
         <div className="hud">
           <span className="pill" title="Day streak">🔥 {p.streak.count}</span>
@@ -27,6 +30,7 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
           </button>
         ))}
       </nav>
+      <SideMenu open={menu} view={view} onNavigate={onNavigate} onClose={() => setMenu(false)} />
       <SyncNotice />
       <main className="main">{children}</main>
       <footer className="footer muted small">
