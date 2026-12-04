@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { QuestionList } from '../../components/QuestionList'
 import { QuestionModal } from '../../components/QuestionModal'
 import { TrackFilter } from '../../components/ui/TrackFilter'
-import { QUESTIONS, type Question } from '../../content/loader'
+import { ITEMS, type Question } from '../../content/loader'
 import { useProgress } from '../../game/store'
 
 export function NotesView() {
@@ -14,7 +14,7 @@ export function NotesView() {
 
   const results = useMemo(() => {
     const s = query.trim().toLowerCase()
-    return QUESTIONS.filter(q =>
+    return ITEMS.filter(q =>
       (track === 'all' || q.track === track) &&
       (!onlyStarred || p.bookmarks.includes(q.id)) &&
       (!s || q.question.toLowerCase().includes(s) || q.tags.some(t => t.includes(s)) || q.explanation.toLowerCase().includes(s)))

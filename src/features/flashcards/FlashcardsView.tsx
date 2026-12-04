@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react'
 import { TrackFilter } from '../../components/ui/TrackFilter'
-import { CARDS } from '../../content/cards'
-import { QUESTIONS } from '../../content/loader'
-
-const ALL = [...QUESTIONS, ...CARDS]
+import { ITEMS as ALL } from '../../content/loader'
 import { markKnown, useProgress } from '../../game/store'
 import { shuffle } from '../../lib/random'
 import { Flashcard } from './Flashcard'

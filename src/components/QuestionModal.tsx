@@ -25,7 +25,7 @@ export function QuestionModal({ q, onClose }: { q: Question; onClose: () => void
           </div>
         </div>
         <h2><Markdown>{q.question}</Markdown></h2>
-        <AnswerBox q={q} />
+        {q.options.length > 0 && <AnswerBox q={q} />}
         <Markdown>{q.explanation}</Markdown>
       </div>
     </div>

@@ -1,5 +1,6 @@
 // Loads every Markdown question pack under src/content/<track>/*.md at build time.
 // See CONTENT_GUIDE.md for the authoring format.
+import { CARDS } from './cards'
 
 export type Level = 'advanced' | 'expert'
 
@@ -81,10 +82,13 @@ export const QUESTIONS: Question[] = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b))
   .flatMap(([path, raw]) => parseFile(path, raw))
 
-export const QUESTION_BY_ID = new Map(QUESTIONS.map(q => [q.id, q]))
+/** Quiz questions plus one-line study cards: everything that counts toward completion. */
+export const ITEMS: Question[] = [...QUESTIONS, ...CARDS]
+
+export const QUESTION_BY_ID = new Map(ITEMS.map(q => [q.id, q]))
 
 export const TRACKS: Track[] = Object.values(
-  QUESTIONS.reduce<Record<string, Track>>((acc, q) => {
+  ITEMS.reduce<Record<string, Track>>((acc, q) => {
     const meta = TRACK_META[q.track] ?? { title: q.track, icon: '📘', order: 99 }
     acc[q.track] ??= { id: q.track, title: meta.title, icon: meta.icon, topics: [], questions: [] }
     if (!acc[q.track].topics.includes(q.topic)) acc[q.track].topics.push(q.topic)

@@ -1,6 +1,6 @@
 // Progress store: lives only in this browser (localStorage). No server, no database.
 import { useSyncExternalStore } from 'react'
-import { QUESTIONS, QUESTION_BY_ID, TRACKS, type Question } from '../content/loader'
+import { ITEMS, QUESTIONS, QUESTION_BY_ID, TRACKS, type Question } from '../content/loader'
 import { emitGame } from './events'
 import { activeProfileId, progressKey } from './profiles'
 
@@ -210,18 +210,19 @@ export function claimQuest(id: string, reward: number) {
 }
 
 // ---------- Completion ----------
-export const isComplete = (p: Progress, id: string) => (p.questions[id]?.correct ?? 0) > 0
+// A quiz question is complete once answered correctly. A study card is complete once marked "I know this".
+export const isComplete = (p: Progress, id: string) => (p.questions[id]?.correct ?? 0) > 0 || p.known.includes(id)
 
 export function trackCompletion(p: Progress, trackId: string) {
-  const qs = QUESTIONS.filter(q => q.track === trackId)
+  const qs = ITEMS.filter(q => q.track === trackId)
   const done = qs.filter(q => isComplete(p, q.id)).length
-  const seen = qs.filter(q => p.questions[q.id]).length
+  const seen = qs.filter(q => p.questions[q.id] || p.known.includes(q.id)).length
   return { done, seen, total: qs.length, pct: qs.length ? (done / qs.length) * 100 : 0 }
 }
 
 export function overallCompletion(p: Progress) {
-  const done = QUESTIONS.filter(q => isComplete(p, q.id)).length
-  return { done, total: QUESTIONS.length, pct: (done / QUESTIONS.length) * 100 }
+  const done = ITEMS.filter(q => isComplete(p, q.id)).length
+  return { done, total: ITEMS.length, pct: (done / ITEMS.length) * 100 }
 }
 
 export function weakQuestions(p: Progress) {
@@ -241,10 +242,10 @@ const trackDonePct = (p: Progress, t: string) => trackCompletion(p, t).pct
 
 export const BADGES: Badge[] = [
   { id: 'first-blood', name: 'First Blood', icon: '🩸', desc: 'Answer your first question correctly', test: p => Object.values(p.questions).some(q => q.correct > 0) },
-  { id: 'ten', name: 'Warming Up', icon: '🔥', desc: 'Complete 10 questions', test: p => overallCompletion(p).done >= 10 },
-  { id: 'fifty', name: 'Half Century', icon: '🏏', desc: 'Complete 50 questions', test: p => overallCompletion(p).done >= 50 },
-  { id: 'hundred', name: 'Centurion', icon: '💯', desc: 'Complete 100 questions', test: p => overallCompletion(p).done >= 100 },
-  { id: 'all', name: 'Interview Ready', icon: '🏆', desc: 'Complete all 200 questions', test: p => overallCompletion(p).done >= QUESTIONS.length },
+  { id: 'ten', name: 'Warming Up', icon: '🔥', desc: 'Complete 10 items', test: p => overallCompletion(p).done >= 10 },
+  { id: 'fifty', name: 'Half Century', icon: '🏏', desc: 'Complete 50 items', test: p => overallCompletion(p).done >= 50 },
+  { id: 'hundred', name: 'Centurion', icon: '💯', desc: 'Complete 100 items', test: p => overallCompletion(p).done >= 100 },
+  { id: 'all', name: 'Interview Ready', icon: '🏆', desc: 'Complete every question and card', test: p => overallCompletion(p).done >= ITEMS.length },
   { id: 'async-master', name: 'Async Master', icon: '⚡', desc: '80% of the .NET track', test: p => trackDonePct(p, 'dotnet') >= 80 },
   { id: 'hooks-hero', name: 'Hooks Hero', icon: '🪝', desc: '80% of the React track', test: p => trackDonePct(p, 'react') >= 80 },
   { id: 'cloud-native', name: 'Cloud Native', icon: '☁️', desc: '80% of the Azure track', test: p => trackDonePct(p, 'azure') >= 80 },
