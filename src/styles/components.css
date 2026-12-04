@@ -187,7 +187,7 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 
 /* ---- programs ---- */
 .program { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.program-head { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--text); font-size: 15px; }
+.program-head { min-height: 40px; display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--text); font-size: 15px; }
 .tag.ok { color: var(--ok); }
 
 .chip:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -285,3 +285,6 @@ a.chip { text-decoration: none; color: var(--text); }
 @media (min-width: 641px) { .drawer, .drawer-scrim { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer-scrim { transition: none; } }
 @media (max-width: 640px) { .menu-btn { display: inline-flex; } }
+
+.program-head:hover strong { color: var(--accent); }
+.program-head > span:last-child { font-size: 18px; color: var(--accent); }

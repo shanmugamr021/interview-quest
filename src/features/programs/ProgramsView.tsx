@@ -18,6 +18,10 @@ export function ProgramsView() {
     const s = query.trim().toLowerCase()
     return ORDERED.filter(p => (s ? p.question.toLowerCase().includes(s) || p.tags.some(t => t.includes(s)) : p.topic === topic))
   }, [topic, query])
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set())
+  const toggle = (id: string) => setOpenIds(prev => { const n = new Set(prev); if (!n.delete(id)) n.add(id); return n })
+  const allOpen = list.length > 0 && list.every(p => openIds.has(p.id))
+  const setAll = (open: boolean) => setOpenIds(prev => { const n = new Set(prev); list.forEach(p => (open ? n.add(p.id) : n.delete(p.id))); return n })
   const solved = PROGRAMS.filter(p => known.includes(p.id)).length
 
   return (
@@ -34,7 +38,13 @@ export function ProgramsView() {
           ))}
         </div>
       )}
-      {list.map(p => <ProgramCard key={p.id} p={p} />)}
+      {list.length > 0 && (
+        <div className="btns">
+          <button onClick={() => setAll(!allOpen)}>{allOpen ? '▴ Collapse all' : '▾ Expand all'}</button>
+          <span className="muted small">{list.length} programs</span>
+        </div>
+      )}
+      {list.map(p => <ProgramCard key={p.id} p={p} open={openIds.has(p.id)} onToggle={() => toggle(p.id)} />)}
       {!list.length && <p className="card muted">No programs match.</p>}
     </div>
   )

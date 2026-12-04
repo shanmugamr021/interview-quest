@@ -6,13 +6,12 @@ import { markKnown, XP, useProgress } from '../../game/store'
 const COLOR = { easy: 'tag ok', medium: 'tag', hard: 'tag expert' } as const
 
 /** One coding problem: statement first, solution on request, and a "solved" button. */
-export function ProgramCard({ p, defaultOpen = false }: { p: Program; defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(defaultOpen)
+export function ProgramCard({ p, open, onToggle }: { p: Program; open: boolean; onToggle: () => void }) {
   const [show, setShow] = useState(false)
   const solved = useProgress().known.includes(p.id)
   return (
     <article className="card program">
-      <button className="program-head" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+      <button className="program-head" aria-expanded={open} onClick={onToggle}>
         <span>{solved ? '✅' : '⬜'}</span>
         <strong className="grow">{p.question}</strong>
         <span className={COLOR[p.difficulty]}>{p.difficulty}</span>
@@ -21,7 +20,8 @@ export function ProgramCard({ p, defaultOpen = false }: { p: Program; defaultOpe
       {open && (
         <div className="stack">
           <Markdown>{p.statement}</Markdown>
-          {show ? <Markdown>{p.solution}</Markdown> : <button className="primary" onClick={() => setShow(true)}>Show solution</button>}
+          <button className={show ? '' : 'primary'} aria-expanded={show} onClick={() => setShow(v => !v)}>{show ? '▾ Hide solution' : '▸ Show solution'}</button>
+          {show && <Markdown>{p.solution}</Markdown>}
           {show && (
             <div className="btns">
               <button className={solved ? '' : 'primary'} onClick={() => markKnown(p.id, !solved)}>
