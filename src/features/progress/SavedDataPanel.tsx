@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { HelpTip } from '../../components/ui/HelpTip'
 import { QUESTION_BY_ID } from '../../content/loader'
-import { resumeSync, useSyncState } from '../../game/driveSync'
+import { folderUrl, resumeSync, useSyncState } from '../../game/driveSync'
 import { levelInfo, overallCompletion, useProgress } from '../../game/store'
 import { kindOf } from '../../lib/kind'
 
@@ -24,7 +24,7 @@ export function SavedDataPanel() {
     ['Badges earned', String(Object.keys(p.badges).length)],
     ['Bookmarks', String(p.bookmarks.length)],
     ['Boss rounds won', String(p.bossWins.length)],
-    ['Recent sessions kept', String(p.sessions.length)],
+    ['Quiz sessions kept', String(p.sessions.length)],
   ]
 
   async function retry() {
@@ -43,7 +43,16 @@ export function SavedDataPanel() {
       </p>
       {sync.error && <p className="small" style={{ color: 'var(--bad)' }}>{sync.error}</p>}
       {!sync.syncing && <button className="primary" disabled={busy} onClick={retry}>{busy ? 'Waiting for Google…' : 'Retry saving to Drive'}</button>}
-      {sync.file && <p className="muted small">Drive file: {sync.file} (in the app's hidden folder)</p>}
+      {sync.folderId && (
+        <>
+          <p className="small"><a href={folderUrl(sync.folderId)} target="_blank" rel="noreferrer">Open the "Interview Quest" folder in Google Drive ↗</a></p>
+          <ul className="drive-files">
+            {sync.files.map(f => (
+              <li key={f.name}><span>📄 {f.name}</span><span className="muted small">{f.modified ? new Date(f.modified).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}</span></li>
+            ))}
+          </ul>
+        </>
+      )}
       <h3>What is saved</h3>
       <dl className="saved-list">
         {rows.map(([k, v]) => <div key={k}><dt className="muted">{k}</dt><dd>{v}</dd></div>)}

@@ -1,9 +1,9 @@
-// Google sign-in for the whole app: one popup gives identity (name, email, picture) and Drive app-data access.
+// Google sign-in for the whole app: one popup gives identity (name, email, picture) and access to files the app creates in Drive.
 import { getClientId } from './auth'
 
-/** Identity plus the hidden Drive app folder. The app cannot see any other Drive file. */
-export const SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.appdata'
-const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata'
+/** Identity plus drive.file: the app can only see files and folders it created itself, never the rest of the Drive. */
+export const SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.file'
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
 
 let token: { value: string; expires: number } | null = null
 

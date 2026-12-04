@@ -15,7 +15,7 @@ export const TIPS: Record<string, Tip> = {
   notes: { title: 'Notes & search', body: 'A searchable table of every question, card and program. Use it to revise a topic or find one idea fast. Click a row to read the full answer.' },
   notesFilters: { title: 'Filters and sort', body: 'Topic is the book chapter. Subtopic is a finer label such as LINQ or Caching. Level is advanced or expert for quizzes and easy, medium or hard for programs (cards have none). Status shows what is new, attempted or done. Click a column title, or use Sort by, to reorder.' },
   progress: { title: 'Progress', body: 'Your totals, completion by track, activity over the last 12 weeks, badges and recent sessions. At the bottom, "Saved data" shows where your progress is saved and what exactly is stored.' },
-  sync: { title: 'Saving your progress', body: 'When you sign in, you also allow the app to use its own hidden folder in your Google Drive. Your progress is saved there automatically after every change, so it follows you to every device. This list shows the last save time and what is stored. After a page reload, your first click reconnects saving.' },
+  sync: { title: 'Saving your progress', body: 'When you sign in, you also allow the app to keep files in your Google Drive. It creates a folder called "Interview Quest" and saves your complete progress there automatically after every change, so it follows you to every device. Saved data lists the files, the last save time and what is stored. After a page reload, your first click reconnects saving.' },
   xp: { title: 'XP and levels', body: 'Correct answers earn XP (more for expert), with a bonus when your very first answer to a question is right and a combo bonus for answers in a row. A daily streak raises XP by 10% for every 7 days, up to 50%. Levels need more XP each time, and your title changes every 5 levels.' },
   profile: { title: 'Me', body: 'Your resume summary and a mock interview built from it, so you can practise explaining your own experience.' },
 }
@@ -69,13 +69,14 @@ export const HELP_SECTIONS: HelpSection[] = [
     'Press the star on a question to bookmark it, then use the Bookmarks chip to see only those.',
   ] },
   { id: 'sync', icon: '☁️', title: 'Saving and backup', points: [
-    'Sign in with Google and tick the Google Drive box once. The app then saves your progress to a small file in a hidden app folder in your Drive. It can see only that file, nothing else in your Drive.',
+    'Sign in with Google and tick the Google Drive box once. The app creates an "Interview Quest" folder in your Drive and saves your complete progress there: nothing is trimmed, and every quiz session is kept. It can see only the files it created, never the rest of your Drive.',
+    'A dated copy goes into a Backups folder once a day and is never deleted, so you can always go back.',
     'Open Progress and look at Saved data to see the last save time and exactly what is stored. If saving stops, press Retry saving to Drive.',
     'Export saves a manual backup file and Import brings it back. This is a safety net, not something you need day to day.',
   ] },
   { id: 'privacy', icon: '🔒', title: 'Sign-in and privacy', points: [
     'There is no server or database. Everything runs in your browser.',
-    'Google sign-in gives the app your name, email and picture, and access to its own hidden Drive folder. Your Google password is never seen by the app.',
+    'Google sign-in gives the app your name, email and picture, and permission to create files in your Drive (only files it created itself). Your Google password is never seen by the app.',
     'Progress is kept in this browser and in your own Drive. It is not shared with anyone.',
     'Sign out from your name in the top right. Your saved progress stays so you can pick up again.',
   ] },
@@ -95,8 +96,8 @@ export const FAQ: { q: string; a: string }[] = [
 export const ABOUT = {
   purpose: 'Interview Quest is a study game for advanced interviews in .NET 8, React, Angular, Azure, SQL Server and system design. It turns revision into short quizzes, flashcards and coding problems with XP, levels, streaks and badges, so you can see steady progress.',
   content: 'Questions, cards and programs are written as plain Markdown files in the project, in original wording. Cards follow the order of the study notes they were based on, from easy to advanced. Nothing is copied word for word from any book or PDF.',
-  stack: ['React 19 and TypeScript', 'Vite for building', 'three.js for the 3D background and celebrations', 'Mermaid for diagrams', 'Markdown for all content', 'Google Identity Services and the Drive app-data folder for sign-in and saving', 'GitHub Pages and GitHub Actions for hosting'],
-  privacy: 'The app has no backend. Progress lives in your browser and in a private app folder in your own Google Drive. Sign-in gives the app your name, email and picture, plus access to that one folder.',
+  stack: ['React 19 and TypeScript', 'Vite for building', 'three.js for the 3D background and celebrations', 'Mermaid for diagrams', 'Markdown for all content', 'Google Identity Services and the Drive API for sign-in and saving', 'GitHub Pages and GitHub Actions for hosting'],
+  privacy: 'The app has no backend. Progress lives in your browser and in an "Interview Quest" folder in your own Google Drive. Sign-in gives the app your name, email and picture, plus access to that one folder.',
   issues: 'Found a wrong answer or a bug? Note the question text or the page and tell the project owner, or open an issue on the GitHub repository.',
   repo: 'https://github.com/shanmugamr021/interview-quest',
 }

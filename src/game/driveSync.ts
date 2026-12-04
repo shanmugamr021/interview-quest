@@ -1,24 +1,31 @@
-// Saves progress to Google Drive's hidden app-data folder after sign-in. Browser only: Drive REST with the token from sign-in.
+// Saves the full progress record to a visible "Interview Quest" folder in the user's Google Drive.
+// Scope is drive.file: the app can only see files and folders it created. Browser only: Drive REST with the sign-in token.
 import { useSyncExternalStore } from 'react'
 import { clearToken, currentToken, requestToken } from '../auth/googleToken'
-import { activeProfileId } from './profiles'
 import { mergeProgress, onProgressChange, progressSnapshot } from './store'
 
 const API = 'https://www.googleapis.com'
+const FOLDER_NAME = 'Interview Quest'
+const FOLDER_MIME = 'application/vnd.google-apps.folder'
+const PROGRESS_FILE = 'progress.json'
+const APP_PROP = { app: 'interview-quest' }
 
-export interface SyncState { syncing: boolean; lastAt: number | null; error: string; file: string }
+export interface DriveFileInfo { name: string; modified: string; size: number }
+export interface SyncState { syncing: boolean; lastAt: number | null; error: string; folderId: string; files: DriveFileInfo[] }
 
 let stop: (() => void) | null = null
 let timer: ReturnType<typeof setTimeout> | undefined
-let state: SyncState = { syncing: false, lastAt: null, error: '', file: '' }
+let folderId = ''
+let backupsId = ''
+let backedUpDay = ''
+let state: SyncState = { syncing: false, lastAt: null, error: '', folderId: '', files: [] }
 const listeners = new Set<() => void>()
 const set = (patch: Partial<SyncState>) => { state = { ...state, ...patch }; listeners.forEach(l => l()) }
 
 export const isSyncing = () => state.syncing
-/** React hook: current Drive sync status (running, last time saved, last error). */
+/** React hook: Drive sync status, the folder id and the files saved there. */
 export const useSyncState = (): SyncState => useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb) }, () => state)
-
-const fileName = () => `interview-quest-${activeProfileId()}.json`
+export const folderUrl = (id: string) => `https://drive.google.com/drive/folders/${id}`
 
 async function authed(path: string, init: RequestInit = {}): Promise<Response> {
   const token = currentToken()
@@ -30,42 +37,72 @@ async function authed(path: string, init: RequestInit = {}): Promise<Response> {
   return res
 }
 
-async function findId(): Promise<string | null> {
-  const q = encodeURIComponent(`name='${fileName()}'`)
-  const res = await authed(`/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id)`)
-  return ((await res.json()) as { files: { id: string }[] }).files[0]?.id ?? null
+const list = async (q: string, fields = 'files(id,name)') =>
+  ((await (await authed(`/drive/v3/files?q=${encodeURIComponent(q)}&fields=${encodeURIComponent(fields)}&pageSize=100`)).json()) as { files: { id: string; name: string; modifiedTime?: string; size?: string; mimeType?: string }[] }).files
+
+async function ensureFolder(name: string, parent?: string): Promise<string> {
+  const inParent = parent ? ` and '${parent}' in parents` : ''
+  const found = await list(`mimeType='${FOLDER_MIME}' and name='${name}' and trashed=false${inParent}`)
+  if (found[0]) return found[0].id
+  const meta = { name, mimeType: FOLDER_MIME, parents: parent ? [parent] : undefined, appProperties: APP_PROP }
+  const res = await authed('/drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) })
+  return ((await res.json()) as { id: string }).id
+}
+
+/** Create or overwrite a JSON file inside a folder. Returns the file id. */
+async function upsert(name: string, parent: string, body: string): Promise<string> {
+  const found = await list(`name='${name}' and '${parent}' in parents and trashed=false`)
+  if (found[0]) {
+    await authed(`/upload/drive/v3/files/${found[0].id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body })
+    return found[0].id
+  }
+  const boundary = 'iq' + Math.random().toString(36).slice(2)
+  const meta = JSON.stringify({ name, parents: [parent], mimeType: 'application/json', appProperties: APP_PROP })
+  const multipart = `--${boundary}\r\nContent-Type: application/json\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${boundary}--`
+  const res = await authed('/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body: multipart })
+  return ((await res.json()) as { id: string }).id
+}
+
+async function refreshFiles() {
+  const files = await list(`'${folderId}' in parents and trashed=false`, 'files(id,name,modifiedTime,size,mimeType)')
+  const info: DriveFileInfo[] = files.filter(f => f.mimeType !== FOLDER_MIME).map(f => ({ name: f.name, modified: f.modifiedTime ?? '', size: Number(f.size ?? 0) }))
+  const backups = await list(`'${backupsId}' in parents and trashed=false`)
+  if (backups.length) info.push({ name: `Backups/ (${backups.length} daily copies)`, modified: '', size: 0 })
+  set({ files: info.sort((a, b) => a.name.localeCompare(b.name)) })
 }
 
 async function push() {
-  const id = await findId()
   const body = progressSnapshot()
-  if (id) {
-    await authed(`/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body })
-  } else {
-    const boundary = 'iq' + Math.random().toString(36).slice(2)
-    const meta = JSON.stringify({ name: fileName(), parents: ['appDataFolder'], mimeType: 'application/json' })
-    const multipart = `--${boundary}\r\nContent-Type: application/json\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${boundary}--`
-    await authed('/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body: multipart })
+  await upsert(PROGRESS_FILE, folderId, body)
+  const day = new Date().toISOString().slice(0, 10)
+  if (backedUpDay !== day) { // one dated copy per day, never deleted
+    await upsert(`progress-${day}.json`, backupsId, body)
+    backedUpDay = day
   }
   set({ lastAt: Date.now(), error: '' })
+  await refreshFiles()
 }
 
 async function pull() {
-  const id = await findId()
-  if (id) mergeProgress(await (await authed(`/drive/v3/files/${id}?alt=media`)).text())
+  const found = await list(`name='${PROGRESS_FILE}' and '${folderId}' in parents and trashed=false`)
+  if (found[0]) mergeProgress(await (await authed(`/drive/v3/files/${found[0].id}?alt=media`)).text())
 }
+
+const flush = () => { clearTimeout(timer); timer = undefined; push().catch(e => set({ error: (e as Error).message })) }
+const onHide = () => { if (document.visibilityState === 'hidden' && timer) flush() }
 
 /** Merge the Drive copy, save ours, then keep saving after each change. Needs a valid token (call after sign-in). */
 export async function startSync() {
   try {
+    folderId = await ensureFolder(FOLDER_NAME)
+    backupsId = await ensureFolder('Backups', folderId)
+    set({ folderId })
     await pull()
     await push()
     stop?.()
-    stop = onProgressChange(() => {
-      clearTimeout(timer)
-      timer = setTimeout(() => { push().catch(e => set({ error: (e as Error).message })) }, 1500)
-    })
-    set({ syncing: true, error: '', file: fileName() })
+    stop = onProgressChange(() => { clearTimeout(timer); timer = setTimeout(flush, 1500) })
+    document.addEventListener('visibilitychange', onHide)
+    set({ syncing: true, error: '' })
   } catch (e) {
     set({ syncing: false, error: (e as Error).message })
     throw e
@@ -85,7 +122,9 @@ export async function resumeSync() {
 
 export function stopSync() {
   stop?.(); stop = null
-  clearTimeout(timer)
+  clearTimeout(timer); timer = undefined
+  document.removeEventListener('visibilitychange', onHide)
   clearToken()
-  set({ syncing: false, lastAt: null, error: '' })
+  folderId = ''; backupsId = ''; backedUpDay = ''
+  set({ syncing: false, lastAt: null, error: '', folderId: '', files: [] })
 }

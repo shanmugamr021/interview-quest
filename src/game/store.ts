@@ -83,9 +83,11 @@ function save(next: Progress) {
   listeners.forEach(l => l())
 }
 
-/** Keep only what progress needs: capped history, only recent quest claims. */
+/** Dates only (no timestamps). History is capped far above normal use so nothing is lost in practice. */
+const MAX_SESSIONS = 5000
+
 function trim(p: Progress): Progress {
-  return { ...p, sessions: p.sessions.slice(0, 30), questsClaimed: p.questsClaimed.filter(k => k.startsWith(today().slice(0, 7))).slice(-30) }
+  return { ...p, sessions: p.sessions.slice(0, MAX_SESSIONS) }
 }
 
 /** Tell the UI about level-ups and new badges caused by this change. */
@@ -183,7 +185,7 @@ export function addXp(amount: number, patch: Partial<Progress> = {}) {
 }
 
 export function logSession(log: Omit<SessionLog, 'at'>) {
-  save({ ...state, sessions: [{ ...log, at: today() }, ...state.sessions].slice(0, 30) })
+  save({ ...state, sessions: [{ ...log, at: today() }, ...state.sessions].slice(0, MAX_SESSIONS) })
 }
 
 export function toggleBookmark(id: string) {
@@ -295,6 +297,15 @@ export function onProgressChange(fn: () => void) {
   return () => { listeners.delete(fn) }
 }
 
+/** Union of two session lists without duplicates, newest first. */
+function mergeSessions(a: SessionLog[], b: SessionLog[]): SessionLog[] {
+  const seen = new Set<string>()
+  return [...a, ...b]
+    .filter(s => { const k = `${s.at}|${s.mode}|${s.track}|${s.score}|${s.total}|${s.xp}`; return seen.has(k) ? false : (seen.add(k), true) })
+    .sort((x, y) => y.at.localeCompare(x.at))
+    .slice(0, MAX_SESSIONS)
+}
+
 /** Merge a progress JSON (from a backup or a synced file) into the current user's record. */
 export function mergeProgress(text: string) {
   const incoming = JSON.parse(text) as Progress
@@ -313,7 +324,9 @@ export function mergeProgress(text: string) {
       bookmarks: [...new Set([...state.bookmarks, ...(incoming.bookmarks ?? [])])],
       known: [...new Set([...state.known, ...(incoming.known ?? [])])],
       bossWins: [...new Set([...state.bossWins, ...(incoming.bossWins ?? [])])],
-      sessions: [...(incoming.sessions ?? []), ...state.sessions].slice(0, 30),
+      sessions: mergeSessions(incoming.sessions ?? [], state.sessions),
+      questsClaimed: [...new Set([...state.questsClaimed, ...(incoming.questsClaimed ?? [])])],
+      dailyDone: [state.dailyDone, incoming.dailyDone ?? null].filter(Boolean).sort().pop() ?? null,
       streak: incoming.streak?.best > state.streak.best ? incoming.streak : state.streak,
       badges: { ...incoming.badges, ...state.badges },
     }),

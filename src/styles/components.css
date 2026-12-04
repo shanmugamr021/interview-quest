@@ -253,3 +253,5 @@ a.chip { text-decoration: none; color: var(--text); }
 .saved-list div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
 .saved-list dd { margin: 0; font-weight: 600; text-align: right; }
 .login-btn { width: 100%; max-width: 280px; }
+.drive-files { list-style: none; margin: 6px 0 0; padding: 0; }
+.drive-files li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
