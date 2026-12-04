@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { QuestionModal } from '../../components/QuestionModal'
 import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
@@ -10,6 +10,9 @@ import { subtopicOf } from '../../lib/subtopic'
 import { NotesFilters, type NotesFilterState } from './NotesFilters'
 import { NotesTable } from './NotesTable'
 import { PageTitle } from '../../components/ui/PageTitle'
+import { Pager } from '../../components/ui/Pager'
+
+const SIZES = [20, 50, 100]
 
 const INITIAL: NotesFilterState = { topic: 'all', subtopic: 'all', level: 'all', status: 'all', sort: 'order', desc: false }
 const unique = (xs: string[]) => [...new Set(xs)]
@@ -22,6 +25,8 @@ export function NotesView() {
   const [onlyStarred, setOnlyStarred] = useState(false)
   const [f, setF] = useState<NotesFilterState>(INITIAL)
   const [reading, setReading] = useState<Question | null>(null)
+  const [page, setPage] = useState(1)
+  const [size, setSize] = useState(20)
   const patch = (x: Partial<NotesFilterState>) => setF(s => ({ ...s, ...x }))
 
   const inScope = (q: Question) => (track === 'all' || q.track === track) && (kind === 'all' || kindOf(q) === kind)
@@ -43,6 +48,14 @@ export function NotesView() {
     return f.desc ? sorted.reverse() : sorted
   }, [scope, query, f, onlyStarred, p])
 
+  useEffect(() => { setPage(1) }, [query, track, kind, onlyStarred, f])
+  const pages = Math.max(1, Math.ceil(rows.length / size))
+  const cur = Math.min(page, pages) // stay valid when filters shrink the list
+  const pageRows = rows.slice((cur - 1) * size, cur * size)
+  const goPage = (n: number) => { setPage(n); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const at = reading ? rows.findIndex(r => r.id === reading.id) : -1
+  const step = (d: 1 | -1) => setReading(rows[at + d])
+
   const changeTrack = (t: string) => { setTrack(t); patch({ topic: 'all', subtopic: 'all', level: 'all' }) }
   const changeKind = (k: Kind) => { setKind(k); patch({ topic: 'all', subtopic: 'all', level: 'all' }) }
   const onSort = (key: SortKey) => patch(f.sort === key ? { desc: !f.desc } : { sort: key, desc: false })
@@ -61,8 +74,9 @@ export function NotesView() {
       <p className="muted small">
         {rows.length} of {ITEMS.length} results {filtered && <button className="link-btn" onClick={reset}>Clear all filters</button>}
       </p>
-      <NotesTable rows={rows} sort={f.sort} desc={f.desc} onSort={onSort} onOpen={setReading} />
-      {reading && <QuestionModal q={reading} onClose={() => setReading(null)} />}
+      <NotesTable rows={pageRows} sort={f.sort} desc={f.desc} onSort={onSort} onOpen={setReading} />
+      {rows.length > 0 && <Pager page={cur} pages={pages} onPage={goPage} size={size} sizes={SIZES} onSize={n => { setSize(n); setPage(1) }} />}
+      {reading && <QuestionModal q={reading} onClose={() => setReading(null)} nav={at >= 0 ? { index: at, total: rows.length, onStep: step } : undefined} />}
     </div>
   )
 }

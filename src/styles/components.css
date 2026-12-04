@@ -98,6 +98,7 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 .search { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; justify-content: center; align-items: flex-start; padding: 40px 16px; overflow-y: auto; z-index: 20; }
 .modal { max-width: 860px; width: 100%; }
+.modal > .swipe-card > .card { margin: 0; }
 
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .badge { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px; border-radius: 12px; border: 1px dashed var(--border); opacity: .45; filter: grayscale(1); font-size: 13px; }
@@ -288,3 +289,22 @@ a.chip { text-decoration: none; color: var(--text); }
 
 .program-head:hover strong { color: var(--accent); }
 .program-head > span:last-child { font-size: 18px; color: var(--accent); }
+
+/* ---- pagination + swipe reader ---- */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.pager-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pager-size { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; }
+.pager-size select { padding: 6px 8px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; }
+.swipe-card { position: relative; touch-action: pan-y; will-change: transform; }
+.swipe-hint { position: absolute; top: 14px; z-index: 2; padding: 6px 14px; border-radius: 999px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border: 2px solid var(--accent); pointer-events: none; }
+.swipe-hint.right { right: 14px; transform: rotate(8deg); }
+.swipe-hint.left { left: 14px; transform: rotate(-8deg); }
+.swipe-card.enter-next { animation: card-in-right 0.28s cubic-bezier(.2,.8,.2,1); }
+.swipe-card.enter-prev { animation: card-in-left 0.28s cubic-bezier(.2,.8,.2,1); }
+@keyframes card-in-right { from { opacity: 0; transform: translateX(60px) scale(0.96) rotate(3deg); } to { opacity: 1; transform: none; } }
+@keyframes card-in-left { from { opacity: 0; transform: translateX(-60px) scale(0.96) rotate(-3deg); } to { opacity: 1; transform: none; } }
+.swipe-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.swipe-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
+@media (max-width: 640px) { .swipe-bar .small { display: none; } .modal-backdrop { padding: 12px 8px; } }
+@media (prefers-reduced-motion: reduce) { .swipe-card { animation: none !important; transition: none !important; } }
