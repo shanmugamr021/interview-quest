@@ -1,26 +1,30 @@
 import { useMemo, useState } from 'react'
+import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
 import { ITEMS as ALL } from '../../content/loader'
 import { markKnown, useProgress } from '../../game/store'
+import { kindOf, type Kind } from '../../lib/kind'
 import { shuffle } from '../../lib/random'
 import { Flashcard } from './Flashcard'
 
 export function FlashcardsView() {
   const p = useProgress()
   const [track, setTrack] = useState('all')
+  const [kind, setKind] = useState<Kind>('all')
   const [hideKnown, setHideKnown] = useState(true)
   const [i, setI] = useState(0)
   // The deck is reshuffled only when the filters change, not when a card is marked known.
   const deck = useMemo(
-    () => shuffle(ALL.filter(q => (track === 'all' || q.track === track) && (!hideKnown || !p.known.includes(q.id)))),
+    () => shuffle(ALL.filter(q => (track === 'all' || q.track === track) && (kind === 'all' || kindOf(q) === kind) && (!hideKnown || !p.known.includes(q.id)))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [track, hideKnown],
+    [track, kind, hideKnown],
   )
   const q = deck.length ? deck[i % deck.length] : undefined
 
   return (
     <div className="stack">
       <h1>Flashcards</h1>
+      <KindFilter value={kind} onChange={k => { setKind(k); setI(0) }} />
       <TrackFilter value={track} onChange={t => { setTrack(t); setI(0) }}>
         <label className="chip"><input type="checkbox" checked={hideKnown} onChange={e => { setHideKnown(e.target.checked); setI(0) }} /> Hide known</label>
       </TrackFilter>

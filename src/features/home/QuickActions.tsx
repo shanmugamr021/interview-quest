@@ -1,4 +1,4 @@
-import { TRACKS } from '../../content/loader'
+import { QUESTIONS, TRACKS } from '../../content/loader'
 import { XP, today, trackCompletion, useProgress, weakQuestions } from '../../game/store'
 import { ActionCard } from '../../components/ui/ActionCard'
 import { useQuiz } from '../quiz/QuizContext'
@@ -8,7 +8,7 @@ export function QuickActions() {
   const p = useProgress()
   const { start } = useQuiz()
   const weak = weakQuestions(p).length
-  const weakest = [...TRACKS].sort((a, b) => trackCompletion(p, a.id).pct - trackCompletion(p, b.id).pct)[0]
+  const weakest = TRACKS.filter(t => QUESTIONS.some(q => q.track === t.id))  .sort((a, b) => trackCompletion(p, a.id).pct - trackCompletion(p, b.id).pct)[0]
   const dailyDone = p.dailyDone === today()
   return (
     <section className="grid3">

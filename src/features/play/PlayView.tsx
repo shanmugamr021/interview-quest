@@ -11,7 +11,7 @@ export function PlayView() {
   return (
     <div className="stack">
       <h1>Play</h1>
-      <TrackFilter value={track} onChange={setTrack} />
+      <TrackFilter value={track} onChange={setTrack} quizOnly />
       <div className="grid3">
         {MODES.map(m => (
           <ActionCard key={m.id} icon={m.icon} title={m.name} desc={m.desc} onClick={() => start(m.id, track)}
