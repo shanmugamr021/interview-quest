@@ -254,7 +254,7 @@ export const BADGES: Badge[] = [
   { id: 'architect', name: 'Architect', icon: '🏗️', desc: '80% of System Design', test: p => trackDonePct(p, 'system-design') >= 80 },
   { id: 'full-stack', name: 'Full Stack', icon: '🧩', desc: '50% in .NET, React and Azure', test: p => ['dotnet', 'react', 'azure'].every(t => trackDonePct(p, t) >= 50) },
   { id: 'boss-slayer', name: 'Boss Slayer', icon: '🐉', desc: 'Win any boss round', test: p => p.bossWins.length > 0 },
-  { id: 'boss-legend', name: 'Boss Legend', icon: '👑', desc: 'Win every boss round', test: p => TRACKS.every(t => p.bossWins.includes(t.id)) },
+  { id: 'boss-legend', name: 'Boss Legend', icon: '👑', desc: 'Win every boss round', test: p => TRACKS.filter(t => QUESTIONS.some(q => q.track === t.id)).every(t => p.bossWins.includes(t.id)) },
   { id: 'streak-7', name: 'Iron Streak', icon: '📅', desc: '7-day streak', test: p => p.streak.best >= 7 },
   { id: 'streak-30', name: 'Unbreakable', icon: '💎', desc: '30-day streak', test: p => p.streak.best >= 30 },
   { id: 'perfectionist', name: 'Perfectionist', icon: '🎯', desc: '10/10 in a Sprint', test: p => p.sessions.some(s => s.mode === 'sprint' && s.score === s.total && s.total >= 10) },

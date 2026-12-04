@@ -176,3 +176,5 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 .program { display: grid; gap: 12px; }
 .program-head { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--text); font-size: 15px; }
 .tag.ok { color: var(--ok); }
+
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }

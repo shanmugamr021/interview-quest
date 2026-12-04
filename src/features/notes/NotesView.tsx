@@ -29,7 +29,7 @@ export function NotesView() {
       <h1>Notes & search</h1>
       <input className="search" placeholder="Search questions, tags or explanations… (e.g. outbox, signals, RCSI)" value={query} onChange={e => setQuery(e.target.value)} />
       <KindFilter value={kind} onChange={setKind} />
-      <TrackFilter value={track} onChange={setTrack}>
+      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && (kind === 'all' || kindOf(q) === kind))} value={track} onChange={setTrack}>
         <button className={onlyStarred ? 'chip on' : 'chip'} onClick={() => setOnlyStarred(b => !b)}>★ Bookmarks ({p.bookmarks.length})</button>
       </TrackFilter>
       <p className="muted small">{results.length} results</p>

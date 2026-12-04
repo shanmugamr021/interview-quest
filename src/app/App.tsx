@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FlashcardsView } from '../features/flashcards/FlashcardsView'
 import { ProgramsView } from '../features/programs/ProgramsView'
 import { HomeView } from '../features/home/HomeView'
@@ -47,6 +47,12 @@ function Router() {
     quiz.clearResult()
     setView(v)
   }
+
+  useEffect(() => {
+    const h = (e: Event) => navigate((e as CustomEvent<View>).detail)
+    window.addEventListener('iq-navigate', h)
+    return () => window.removeEventListener('iq-navigate', h)
+  })
 
   return (
     <Shell view={view} onNavigate={navigate}>

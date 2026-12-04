@@ -1,6 +1,7 @@
 import { QuestionList } from '../../components/QuestionList'
 import { Ring } from '../../components/ui/Ring'
 import type { Question, Track } from '../../content/loader'
+import { goTo } from '../../lib/navigate'
 import { trackCompletion, useProgress } from '../../game/store'
 import { useQuiz } from '../quiz/QuizContext'
 
@@ -26,7 +27,7 @@ export function TrackCard({ track, open, onToggle, onRead }: Props) {
             <button onClick={e => { e.stopPropagation(); start('boss', track.id) }}>🐉 Boss</button>
           </div>
         ) : (
-          <span className="tag" title="This track has programs to study, not multiple-choice questions">Study only</span>
+          <button className="primary" onClick={e => { e.stopPropagation(); goTo('code') }}>Open Programs</button>
         )}
       </div>
       {open && <QuestionList questions={track.questions} onOpen={onRead} />}

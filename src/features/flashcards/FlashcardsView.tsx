@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
-import { ITEMS as ALL } from '../../content/loader'
+import { ITEMS as ALL, ITEMS } from '../../content/loader'
 import { markKnown, useProgress } from '../../game/store'
 import { kindOf, type Kind } from '../../lib/kind'
 import { shuffle } from '../../lib/random'
@@ -25,7 +25,7 @@ export function FlashcardsView() {
     <div className="stack">
       <h1>Flashcards</h1>
       <KindFilter value={kind} onChange={k => { setKind(k); setI(0) }} />
-      <TrackFilter value={track} onChange={t => { setTrack(t); setI(0) }}>
+      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && (kind === 'all' || kindOf(q) === kind))} value={track} onChange={t => { setTrack(t); setI(0) }}>
         <label className="chip"><input type="checkbox" checked={hideKnown} onChange={e => { setHideKnown(e.target.checked); setI(0) }} /> Hide known</label>
       </TrackFilter>
       <p className="muted small">{p.known.length} cards known · card {deck.length ? (i % deck.length) + 1 : 0} of {deck.length}</p>
