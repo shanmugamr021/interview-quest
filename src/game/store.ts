@@ -283,7 +283,20 @@ export function exportProgress() {
 }
 
 export async function importProgress(file: File) {
-  const incoming = JSON.parse(await file.text()) as Progress
+  mergeProgress(await file.text())
+}
+
+export const progressSnapshot = (): string => JSON.stringify(trim(state))
+
+/** Subscribe to every progress change (used by file sync). Returns an unsubscribe function. */
+export function onProgressChange(fn: () => void) {
+  listeners.add(fn)
+  return () => { listeners.delete(fn) }
+}
+
+/** Merge a progress JSON (from a backup or a synced file) into the current user's record. */
+export function mergeProgress(text: string) {
+  const incoming = JSON.parse(text) as Progress
   if (incoming.schemaVersion !== 1) throw new Error('Unknown progress file version')
   // merge: keep the record with more attempts per question
   const questions = { ...state.questions }

@@ -2,6 +2,7 @@ import { TrackBars } from '../../components/TrackBars'
 import { overallCompletion, useProgress } from '../../game/store'
 import { ActivityHeatmap } from './ActivityHeatmap'
 import { BackupPanel } from './BackupPanel'
+import { SyncPanel } from './SyncPanel'
 import { BadgeGrid } from './BadgeGrid'
 import { SessionTable } from './SessionTable'
 
@@ -20,6 +21,7 @@ export function ProgressView() {
       <ActivityHeatmap />
       <BadgeGrid />
       <SessionTable />
+      <SyncPanel />
       <BackupPanel />
     </div>
   )
