@@ -10,7 +10,7 @@ export function DrivePanel() {
 
   async function connect() {
     setMsg('Opening Google sign-in…')
-    try { await connectDrive(); setMsg('Connected. Progress now saves to your Google Drive.') }
+    try { await connectDrive(setMsg); setMsg('Connected. Progress now saves to your Google Drive.') }
     catch (e) { setMsg((e as Error).message) }
   }
 

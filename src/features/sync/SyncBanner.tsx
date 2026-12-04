@@ -11,7 +11,7 @@ export function SyncBanner() {
 
   async function turnOn() {
     setBusy(true); setMsg('Opening Google…')
-    try { await connectDrive(); setMsg('') } catch (e) { setMsg((e as Error).message) }
+    try { await connectDrive(setMsg); setMsg('') } catch (e) { setMsg((e as Error).message) }
     setBusy(false)
   }
 

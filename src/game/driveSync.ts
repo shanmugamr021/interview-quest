@@ -37,16 +37,21 @@ async function signIn(): Promise<string> {
   if (!clientId) throw new Error('Paste your Google client ID first')
   await loadGis()
   return new Promise((resolve, reject) => {
+    const giveUp = setTimeout(() => reject(new Error('Google did not answer. Allow pop-ups for this site, finish the Google window (Continue, then Allow), and try again.')), 90000)
     const client = window.google!.accounts.oauth2.initTokenClient({
       client_id: clientId,
       scope: SCOPE,
       callback: r => {
+        clearTimeout(giveUp)
         if (r.access_token) {
           token = { value: r.access_token, expires: Date.now() + (r.expires_in ?? 3600) * 1000 - 60000 }
           resolve(r.access_token)
         } else reject(new Error(r.error ?? 'Sign-in failed'))
       },
-      error_callback: e => reject(new Error(e.type === 'popup_closed' ? 'Sign-in window closed' : `Sign-in failed (${e.type})`)),
+      error_callback: e => {
+        clearTimeout(giveUp)
+        reject(new Error(e.type === 'popup_closed' ? 'Sign-in window closed' : e.type === 'popup_failed_to_open' ? 'The Google window was blocked. Allow pop-ups for this site and try again.' : `Sign-in failed (${e.type})`))
+      },
     })
     client.requestAccessToken({ prompt: token || wasConnected() ? '' : 'consent' })
   })
@@ -56,6 +61,7 @@ async function authed(path: string, init: RequestInit = {}, retry = true): Promi
   if (!token || token.expires < Date.now()) await signIn()
   const res = await fetch(`${API}${path}`, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token!.value}` } })
   if (res.status === 401 && retry) { token = null; return authed(path, init, false) }
+  if (res.status === 403) throw new Error('Google Drive refused access (403). Run sync again and tick the Drive permission in the Google window.')
   if (!res.ok) throw new Error(`Drive error ${res.status}`)
   return res
 }
@@ -87,9 +93,12 @@ async function pull() {
 }
 
 /** Sign in (must run from a click), merge the Drive copy, then keep it updated after each change. */
-export async function connectDrive() {
+export async function connectDrive(onStep: (text: string) => void = () => {}) {
+  onStep('Waiting for Google. Finish the window that opened: Continue, then Allow.')
   await signIn()
+  onStep('Reading your Drive copy…')
   await pull()
+  onStep('Saving to Drive…')
   await push()
   try { localStorage.setItem('interview-quest-drive-on', '1') } catch { /* ignore */ }
   stop?.()
