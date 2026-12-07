@@ -8,7 +8,7 @@ export function Mermaid({ code }: { code: string }) {
 
   useEffect(() => {
     let cancelled = false
-    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const dark = document.documentElement.dataset.theme !== 'frost'
     import('mermaid').then(async ({ default: mermaid }) => {
       mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict' })
       try {

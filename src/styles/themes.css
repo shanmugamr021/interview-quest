@@ -1,0 +1,63 @@
+/* Colour themes. Each theme sets the same tokens; components never use raw colours.
+   The active theme is the data-theme attribute on <html> (see src/theme/). */
+:root, :root[data-theme='aurora'] {
+  color-scheme: dark;
+  --bg: #0b0e1a; --surface: #131830; --surface-2: #1c2242; --border: #2a3160;
+  --text: #eef1ff; --muted: #9ba3cc;
+  --accent: #8b7bff; --accent-2: #38d6ff; --accent-soft: #232a5c; --on-accent: #0b0e1a;
+  --ok: #3ddc97; --ok-soft: #10332a; --bad: #ff6b81; --bad-soft: #3a1823;
+  --orb-1: #8b7bff; --orb-2: #38d6ff; --orb-3: #3ddc97; --orb-4: #ffc857; --orb-5: #ff6bd6; --orb-6: #ff8a4c;
+  --code-bg: #080b16; --code-text: #e6e9ff;
+  --bg-art: radial-gradient(900px 500px at 12% -10%, #3b2f9a55, transparent 60%), radial-gradient(800px 500px at 100% 0%, #0e7fa655, transparent 55%);
+}
+:root[data-theme='gold'] {
+  color-scheme: dark;
+  --bg: #0c0a07; --surface: #17130c; --surface-2: #231c10; --border: #3a2f18;
+  --text: #f6ecd6; --muted: #b3a283;
+  --accent: #e8b84a; --accent-2: #ff8f3d; --accent-soft: #33270d; --on-accent: #1a1204;
+  --ok: #7ed957; --ok-soft: #1a2d10; --bad: #ff6a5c; --bad-soft: #3a1a14;
+  --orb-1: #e8b84a; --orb-2: #ff8f3d; --orb-3: #7ed957; --orb-4: #f6e27a; --orb-5: #ff6a8a; --orb-6: #c97b2e;
+  --code-bg: #070502; --code-text: #f3e9cf;
+  --bg-art: radial-gradient(900px 520px at 85% -10%, #7a560f55, transparent 60%), radial-gradient(700px 500px at 0% 100%, #5a2a0a44, transparent 60%);
+}
+:root[data-theme='neon'] {
+  color-scheme: dark;
+  --bg: #07060f; --surface: #110d24; --surface-2: #1a1438; --border: #34246b;
+  --text: #f1ecff; --muted: #a79bd6;
+  --accent: #19d8f0; --accent-2: #ff2bd6; --accent-soft: #14204a; --on-accent: #04101a;
+  --ok: #4dffa6; --ok-soft: #0c3326; --bad: #ff4d79; --bad-soft: #3a0f24;
+  --orb-1: #19d8f0; --orb-2: #8b5cf6; --orb-3: #4dffa6; --orb-4: #ffe14d; --orb-5: #ff2bd6; --orb-6: #ff7a3d;
+  --code-bg: #05040c; --code-text: #e8e2ff;
+  --bg-art: radial-gradient(800px 500px at 0% 0%, #8b5cf644, transparent 60%), radial-gradient(800px 500px at 100% 100%, #ff2bd633, transparent 60%), radial-gradient(600px 400px at 90% 0%, #19d8f033, transparent 60%);
+}
+:root[data-theme='emerald'] {
+  color-scheme: dark;
+  --bg: #06100d; --surface: #0c1c17; --surface-2: #132a23; --border: #1f4136;
+  --text: #e8fbf3; --muted: #8fb8a8;
+  --accent: #2ee6a6; --accent-2: #38bdf8; --accent-soft: #0f3328; --on-accent: #02130d;
+  --ok: #7cf08f; --ok-soft: #123420; --bad: #ff7a7a; --bad-soft: #3a1a1a;
+  --orb-1: #2ee6a6; --orb-2: #38bdf8; --orb-3: #a3e635; --orb-4: #fbbf24; --orb-5: #f472b6; --orb-6: #fb923c;
+  --code-bg: #040a08; --code-text: #e1f7ee;
+  --bg-art: radial-gradient(900px 520px at 10% -10%, #0b7a5a55, transparent 60%), radial-gradient(700px 500px at 100% 100%, #0a4d6a44, transparent 60%);
+}
+:root[data-theme='crimson'] {
+  color-scheme: dark;
+  --bg: #0d0709; --surface: #1a0e12; --surface-2: #28151b; --border: #4a2431;
+  --text: #fbeef1; --muted: #c09aa6;
+  --accent: #ff4d6d; --accent-2: #ff9f43; --accent-soft: #3d1420; --on-accent: #1a0509;
+  --ok: #5eead4; --ok-soft: #0f302c; --bad: #ff8a8a; --bad-soft: #4a1620;
+  --orb-1: #ff4d6d; --orb-2: #ff9f43; --orb-3: #5eead4; --orb-4: #fcd34d; --orb-5: #e879f9; --orb-6: #fb7185;
+  --code-bg: #080406; --code-text: #f8e6ea;
+  --bg-art: radial-gradient(900px 520px at 90% -10%, #8a1a3a55, transparent 60%), radial-gradient(700px 500px at 0% 100%, #5a1a0a44, transparent 60%);
+}
+:root[data-theme='frost'] {
+  color-scheme: light;
+  --bg: #eef3fb; --surface: #ffffff; --surface-2: #e6edf9; --border: #cfdaee;
+  --text: #0f1b33; --muted: #566683;
+  --accent: #2f6fed; --accent-2: #7c3aed; --accent-soft: #dce8ff; --on-accent: #ffffff;
+  --ok: #138a4a; --ok-soft: #dff5e8; --bad: #d12f3f; --bad-soft: #fde4e7;
+  --orb-1: #2f6fed; --orb-2: #0ea5e9; --orb-3: #16a34a; --orb-4: #d99a00; --orb-5: #c026d3; --orb-6: #ea580c;
+  --code-bg: #14203a; --code-text: #e6ecfa;
+  --shadow: 0 12px 30px -14px rgb(30 60 120 / 0.35); --scrim: rgb(14 24 48 / 0.6);
+  --bg-art: radial-gradient(900px 500px at 10% -10%, #9bbcff66, transparent 60%), radial-gradient(800px 500px at 100% 0%, #c9b6ff55, transparent 55%);
+}

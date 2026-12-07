@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { SideMenu } from '../components/ui/SideMenu'
 import { Bar } from '../components/ui/Bar'
 import { SyncError, SyncPill } from '../features/sync/SyncNotice'
+import { ThemePicker } from '../theme/ThemePicker'
 import { UserSwitcher } from '../features/profile/UserSwitcher'
 import { levelInfo, useProgress } from '../game/store'
 import { NAV, type View } from './views'
@@ -21,6 +22,7 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
           <span className="pill">Lv {lvl.level} · {lvl.title}</span>
           <Bar variant="xpbar" pct={lvl.pct} title={`${lvl.into} / ${lvl.span} XP`} />
           <SyncPill />
+          <ThemePicker />
           <UserSwitcher />
         </div>
       </header>
