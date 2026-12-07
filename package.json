@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "mermaid": "^12.4.1",
+    "pdfjs-dist": "^5.4.149",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",

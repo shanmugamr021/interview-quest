@@ -20,6 +20,12 @@ export const getClientId = (): string => {
 export const setClientId = (id: string) => { try { localStorage.setItem(CLIENT_KEY, id.trim()) } catch { /* ignore */ } notify() }
 export const clientIdIsBuiltIn = () => Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
 
+const SIGNED_IN_DAYS = 180
+function keepSignedIn(u: User) {
+  try { localStorage.setItem(USER_KEY, JSON.stringify({ user: u, until: Date.now() + SIGNED_IN_DAYS * DAY })) } catch { /* ignore */ }
+}
+export const currentEmail = () => user?.email ?? ''
+
 function readUser(): User | null {
   try {
     const raw = localStorage.getItem(USER_KEY)
@@ -30,7 +36,10 @@ function readUser(): User | null {
 }
 
 let user: User | null = readUser()
-if (user) adoptUser(user.sub, user.name)
+if (user) {
+  adoptUser(user.sub, user.name)
+  keepSignedIn(user) // every visit extends the sign-in, so you are only asked again after months away
+}
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach(l => l())
 
@@ -41,7 +50,7 @@ export async function signInWithGoogle() {
   const accessToken = await requestToken()
   const p = await fetchProfile(accessToken)
   user = { sub: p.sub, name: p.name ?? p.email ?? 'User', email: p.email ?? '', picture: p.picture }
-  try { localStorage.setItem(USER_KEY, JSON.stringify({ user, until: Date.now() + 30 * DAY })) } catch { /* ignore */ }
+  keepSignedIn(user)
   adoptUser(user.sub, user.name)
   reloadForProfile()
   notify()

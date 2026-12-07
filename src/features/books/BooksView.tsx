@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { BOOK_GROUPS, BOOKS, type Book } from '../../content/books'
+import { useBackButton } from '../../lib/useBackButton'
 import { BookReader } from './BookReader'
 
 /** Shan's study books as PDFs, grouped into interview books and Scaler course books. */
 export function BooksView() {
   const [open, setOpen] = useState<Book | null>(null)
+  useBackButton(open !== null, () => setOpen(null))
   if (open) return <BookReader book={open} onBack={() => setOpen(null)} />
   return (
     <div className="stack">

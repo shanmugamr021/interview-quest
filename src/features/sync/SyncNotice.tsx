@@ -10,7 +10,7 @@ export function SyncNotice() {
         {s.connecting ? 'Reconnecting to Google Drive…' : 'Saving to Google Drive is paused. Your progress is still kept in this browser.'}
         {s.error && <b className="sync-notice-err"> {s.error}</b>}
       </span>
-      <button className="primary" disabled={s.connecting} onClick={() => resumeSync(true).catch(() => { /* shown above */ })}>Reconnect</button>
+      <button className="primary" disabled={s.connecting} onClick={() => resumeSync('reconnect').catch(() => { /* shown above */ })}>Reconnect</button>
     </div>
   )
 }

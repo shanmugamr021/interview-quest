@@ -1,7 +1,7 @@
 // Saves the full progress record to a visible "Interview Quest" folder in the user's Google Drive.
 // Scope is drive.file: the app can only see files and folders it created. Browser only: Drive REST with the sign-in token.
 import { useSyncExternalStore } from 'react'
-import { clearToken, currentToken, requestToken } from '../auth/googleToken'
+import { clearToken, currentToken, requestToken, type TokenMode } from '../auth/googleToken'
 import { mergeProgress, onProgressChange, progressSnapshot } from './store'
 
 const API = 'https://www.googleapis.com'
@@ -109,22 +109,30 @@ export async function startSync() {
   }
 }
 
-/** Get a fresh token, then start syncing again. Must follow a click or key press. `askAgain` shows Google's permission screen even if it was approved before (use it for the Retry button). */
+/**
+ * Get a fresh token, then start syncing again. Must follow a click or key press.
+ * 'auto' (first click after a reload) never shows a Google screen and stays quiet if it cannot,
+ * 'reconnect' (the Reconnect button) shows Google only if it has to, 'consent' (Retry) always asks.
+ */
+export type ResumeMode = 'auto' | 'reconnect' | 'consent'
+const TOKEN_MODE: Record<ResumeMode, TokenMode> = { auto: 'none', reconnect: 'quiet', consent: 'consent' }
+
 let inflight: Promise<void> | null = null
-export function resumeSync(askAgain = false): Promise<void> {
-  inflight ??= doResume(askAgain).finally(() => { inflight = null })
+export function resumeSync(mode: ResumeMode = 'reconnect'): Promise<void> {
+  inflight ??= doResume(mode).finally(() => { inflight = null })
   return inflight
 }
 
-async function doResume(askAgain: boolean) {
+async function doResume(mode: ResumeMode) {
   set({ connecting: true, error: '' })
   try {
-    if (!currentToken()) await requestToken(!askAgain)
+    if (!currentToken()) await requestToken(TOKEN_MODE[mode])
     await startSync()
     set({ connecting: false })
   } catch (e) {
-    set({ syncing: false, connecting: false, error: (e as Error).message })
-    throw e
+    // A quiet attempt that needs the user is not an error: the Reconnect bar stays and nothing nags.
+    set({ syncing: false, connecting: false, error: mode === 'auto' ? '' : (e as Error).message })
+    if (mode !== 'auto') throw e
   }
 }
 

@@ -1,5 +1,5 @@
 // Google sign-in for the whole app: one popup gives identity (name, email, picture) and access to files the app creates in Drive.
-import { getClientId } from './auth'
+import { currentEmail, getClientId } from './auth'
 
 /** Identity plus drive.file: the app can only see files and folders it created itself, never the rest of the Drive. */
 export const SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.file'
@@ -22,8 +22,11 @@ function loadGis(): Promise<void> {
   })
 }
 
-/** Opens the Google window (must follow a click or key press). `silent` skips the consent screen for returning users. */
-export async function requestToken(silent = false): Promise<string> {
+/** How much Google may show: 'none' never shows a screen (fails if it would have to), 'quiet' only when needed, 'consent' always asks. */
+export type TokenMode = 'none' | 'quiet' | 'consent'
+
+/** Opens the Google window (must follow a click or key press). Returning users are recognised by their email, so no account chooser appears. */
+export async function requestToken(mode: TokenMode = 'consent'): Promise<string> {
   const clientId = getClientId()
   if (!clientId) throw new Error('Google sign-in is not set up yet')
   await loadGis()
@@ -32,6 +35,7 @@ export async function requestToken(silent = false): Promise<string> {
     const client = window.google!.accounts.oauth2.initTokenClient({
       client_id: clientId,
       scope: SCOPES,
+      hint: currentEmail() || undefined,
       callback: r => {
         clearTimeout(giveUp)
         if (!r.access_token) return reject(new Error(r.error ? `Sign-in failed (${r.error})` : 'Sign-in failed'))
@@ -46,7 +50,7 @@ export async function requestToken(silent = false): Promise<string> {
         reject(new Error(e.type === 'popup_closed' ? 'The Google window was closed before finishing.' : e.type === 'popup_failed_to_open' ? 'The Google window was blocked. Allow pop-ups for this site and try again.' : `Sign-in failed (${e.type})`))
       },
     })
-    client.requestAccessToken({ prompt: silent ? '' : 'consent' })
+    client.requestAccessToken({ prompt: mode === 'consent' ? 'consent' : mode === 'none' ? 'none' : '' })
   })
 }
 

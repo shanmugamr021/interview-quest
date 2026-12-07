@@ -29,7 +29,7 @@ export function SavedDataPanel() {
 
   async function retry() {
     setBusy(true)
-    try { await resumeSync(true) } catch { /* the error is shown below */ }
+    try { await resumeSync('consent') } catch { /* the error is shown below */ }
     setBusy(false)
   }
 

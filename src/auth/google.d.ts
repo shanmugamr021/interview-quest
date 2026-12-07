@@ -7,7 +7,7 @@ interface Window {
     accounts: {
       oauth2: {
         hasGrantedAllScopes(r: GoogleTokenResponse, ...scopes: string[]): boolean
-        initTokenClient(c: { client_id: string; scope: string; callback: (r: GoogleTokenResponse) => void; error_callback?: (e: { type: string }) => void }): GoogleTokenClient
+        initTokenClient(c: { client_id: string; scope: string; hint?: string; callback: (r: GoogleTokenResponse) => void; error_callback?: (e: { type: string }) => void }): GoogleTokenClient
       }
     }
   }

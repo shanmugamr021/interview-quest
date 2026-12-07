@@ -1,27 +1,35 @@
+import { useEffect, useState } from 'react'
 import { bookUrl, type Book } from '../../content/books'
+import { useBackButton } from '../../lib/useBackButton'
+import { PdfViewer } from './PdfViewer'
 
-/** Shows one PDF inside the app. Browsers without a built-in PDF viewer (most phones) get Open and Download buttons instead. */
+/** Shows one book inside the app. Full screen covers the whole window; Open and Download stay as a fallback. */
 export function BookReader({ book, onBack }: { book: Book; onBack: () => void }) {
   const url = bookUrl(book)
-  const inline = navigator.pdfViewerEnabled !== false
+  const [full, setFull] = useState(false)
+  useBackButton(full, () => setFull(false))
+
+  useEffect(() => {
+    if (!full) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setFull(false) }
+    window.addEventListener('keydown', onKey)
+    document.body.classList.add('no-scroll')
+    return () => { window.removeEventListener('keydown', onKey); document.body.classList.remove('no-scroll') }
+  }, [full])
+
   return (
-    <div className="stack book-reader">
+    <div className={full ? 'book-reader book-full' : 'stack book-reader'}>
       <div className="row-between book-bar">
-        <button onClick={onBack}>‹ All books</button>
+        <button onClick={full ? () => setFull(false) : onBack}>{full ? '✕ Close' : '‹ All books'}</button>
         <h2 className="book-title">{book.icon} {book.title}</h2>
-        <div className="btns">
-          <a className="button" href={url} target="_blank" rel="noreferrer">Open ↗</a>
-          <a className="button" href={url} download={`Shan ${book.title}.pdf`}>Download</a>
-        </div>
+        {!full && (
+          <div className="btns">
+            <a className="button" href={url} target="_blank" rel="noreferrer">Open ↗</a>
+            <a className="button" href={url} download={`Shan ${book.title}.pdf`}>Download</a>
+          </div>
+        )}
       </div>
-      {inline ? (
-        <iframe className="book-frame card" src={`${url}#view=FitH`} title={book.title} />
-      ) : (
-        <div className="card center stack">
-          <p>This browser cannot show PDFs inside the page.</p>
-          <a className="button primary" href={url} target="_blank" rel="noreferrer">Open {book.title}</a>
-        </div>
-      )}
+      <PdfViewer id={book.id} url={url} full={full} onFull={() => setFull(f => !f)} />
     </div>
   )
 }

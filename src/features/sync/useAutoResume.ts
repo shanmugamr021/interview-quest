@@ -8,7 +8,7 @@ export function useAutoResume() {
     const cleanup = () => { window.removeEventListener('pointerdown', resume, true); window.removeEventListener('keydown', resume, true) }
     function resume() {
       cleanup()
-      if (!isSyncing()) resumeSync().catch(() => { /* status and Retry are shown on the Progress page */ })
+      if (!isSyncing()) resumeSync('auto').catch(() => { /* quiet by design */ })
     }
     window.addEventListener('pointerdown', resume, true)
     window.addEventListener('keydown', resume, true)
