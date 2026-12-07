@@ -3,13 +3,14 @@ import type { Question } from '../content/loader'
 import { toggleBookmark, useProgress } from '../game/store'
 import { Markdown } from './Markdown'
 import { AnswerBox } from './AnswerBox'
+import { ReaderFooter } from './ui/ReaderFooter'
 import { SwipeCard } from './ui/SwipeCard'
+import { TiltCard } from './ui/TiltCard'
 import { TrackTag } from './ui/Tags'
 
-/** Read-only view of a question: correct answer + full explanation (used as "notes"). */
 interface Nav { index: number; total: number; onStep: (delta: 1 | -1) => void }
 
-/** Optional `nav` adds Previous/Next buttons, arrow keys and swipe between items. */
+/** Read-only view of a question (answer + explanation) as a centered 3D card. Optional `nav` adds Previous/Next buttons, arrow keys and swipe between items. */
 export function QuestionModal({ q, onClose, nav }: { q: Question; onClose: () => void; nav?: Nav }) {
   const p = useProgress()
   const [enter, setEnter] = useState<'next' | 'prev' | null>(null)
@@ -28,28 +29,26 @@ export function QuestionModal({ q, onClose, nav }: { q: Question; onClose: () =>
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
-        <SwipeCard key={q.id} enter={enter} canNext={canNext} canPrev={canPrev} onSwipe={step}>
-        <div className="card">
-        <div className="row-between">
-          <TrackTag q={q} withTopic />
-          <div className="btns">
-            <button className="icon-btn" aria-label="Bookmark" onClick={() => toggleBookmark(q.id)}>{p.bookmarks.includes(q.id) ? '★' : '☆'}</button>
-            <button className="ghost" aria-label="Close" onClick={onClose}>✕</button>
-          </div>
+      <div className="modal reader" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
+        <div className="stage">
+          <SwipeCard key={q.id} enter={enter} canNext={canNext} canPrev={canPrev} onSwipe={step}>
+            <TiltCard className="elite elite-card" max={4}>
+              <header className="elite-head">
+                <TrackTag q={q} withTopic />
+                <div className="btns">
+                  <button className="icon-btn" aria-label="Bookmark" onClick={() => toggleBookmark(q.id)}>{p.bookmarks.includes(q.id) ? '★' : '☆'}</button>
+                  <button className="icon-btn" aria-label="Close" onClick={onClose}>✕</button>
+                </div>
+              </header>
+              <div className="elite-body">
+                <h2><Markdown>{q.question}</Markdown></h2>
+                {q.options.length > 0 && <AnswerBox q={q} />}
+                <Markdown>{q.explanation}</Markdown>
+              </div>
+            </TiltCard>
+          </SwipeCard>
         </div>
-        <h2><Markdown>{q.question}</Markdown></h2>
-        {q.options.length > 0 && <AnswerBox q={q} />}
-        <Markdown>{q.explanation}</Markdown>
-        </div>
-        </SwipeCard>
-        {nav && (
-          <div className="swipe-bar">
-            <button disabled={!canPrev} onClick={() => step('prev')}>‹ Previous</button>
-            <span className="muted small">{nav.index + 1} / {nav.total} · swipe or use ← →</span>
-            <button className="primary" disabled={!canNext} onClick={() => step('next')}>Next ›</button>
-          </div>
-        )}
+        {nav && <ReaderFooter index={nav.index} total={nav.total} canPrev={canPrev} canNext={canNext} onPrev={() => step('prev')} onNext={() => step('next')} />}
       </div>
     </div>
   )

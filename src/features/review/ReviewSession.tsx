@@ -33,7 +33,7 @@ export function ReviewSession({ items, onDone }: { items: Item[]; onDone: (stats
   return (
     <div className="stack">
       <div className="row-between"><span className="muted small">{queue.length} left in this round</span><button className="link-btn" onClick={() => onDone(stats)}>End round</button></div>
-      <div className="card review-card" key={cur.q.id + queue.length}>
+      <div className="card review-card elite" key={cur.q.id + queue.length}>
         <TrackTag q={cur.q} withTopic />
         <h2><Markdown>{cur.q.question}</Markdown></h2>
         {!shown ? (

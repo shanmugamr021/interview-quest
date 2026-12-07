@@ -10,7 +10,7 @@ import { XP } from '../../game/store'
 export function Flashcard({ q, onRate }: { q: Question; onRate: (known: boolean) => void }) {
   const [flipped, setFlipped] = useState(false)
   return (
-    <TiltCard className="flash card">
+    <TiltCard className="flash card elite">
       <div className="q-meta"><TrackTag q={q} withTopic /><LevelTag level={q.level} /></div>
       <h2><Markdown>{q.question}</Markdown></h2>
       {!flipped ? (

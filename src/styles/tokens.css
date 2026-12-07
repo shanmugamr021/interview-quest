@@ -21,6 +21,9 @@
   --orb-6: #c2410c;
   --code-bg: #1e2130;
   --code-text: #e6e8f2;
+  --glow: color-mix(in srgb, var(--accent) 45%, transparent);
+  --sheen: rgb(255 255 255 / 0.12);
+  --scrim: rgb(6 8 16 / 0.78);
   font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
   color-scheme: light dark;
 }
