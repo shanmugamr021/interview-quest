@@ -9,7 +9,8 @@ const pageKey = (id: string) => `iq-book-page:${id}`
 
 /** Scrollable PDF reader: fit-to-width pages, page jump, zoom and a remembered position. */
 export function PdfViewer({ id, url, full, onFull, extra }: { id: string; url: string; full: boolean; onFull: () => void; extra?: React.ReactNode }) {
-  const scroller = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement | null>(null)
+  const [root, setRoot] = useState<HTMLDivElement | null>(null)
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null)
   const [error, setError] = useState('')
   const [ratio, setRatio] = useState(1.414)
@@ -67,12 +68,12 @@ export function PdfViewer({ id, url, full, onFull, extra }: { id: string; url: s
     <div className="pdf-viewer">
       <PdfToolbar page={page} pages={doc?.numPages ?? 0} onGo={goTo} zoom={zoom} zooms={ZOOMS.length}
         onZoom={d => setZoom(z => Math.min(ZOOMS.length - 1, Math.max(0, z + d)))} full={full} onFull={onFull} extra={extra} />
-      <div ref={scroller} className="pdf-scroll" onScroll={onScroll}>
+      <div ref={el => { scroller.current = el; setRoot(el) }} className="pdf-scroll" onScroll={onScroll}>
         {error && <p className="card center">{error}</p>}
         {!doc && !error && <p className="card center muted">Opening book…</p>}
         {doc && avail > 0 && (
           <div className="pdf-pages" style={{ width }}>
-            {Array.from({ length: doc.numPages }, (_, i) => <PdfPage key={i} doc={doc} num={i + 1} width={width} ratio={ratio} />)}
+            {Array.from({ length: doc.numPages }, (_, i) => <PdfPage key={i} doc={doc} num={i + 1} width={width} ratio={ratio} root={root} />)}
           </div>
         )}
       </div>

@@ -1,21 +1,22 @@
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { useEffect, useRef, useState } from 'react'
 
-interface Props { doc: PDFDocumentProxy; num: number; width: number; ratio: number }
+interface Props { doc: PDFDocumentProxy; num: number; width: number; ratio: number; root: HTMLElement | null }
 
 /** One page drawn on a canvas. It is drawn only while near the screen and cleared when far away, to save memory on phones. */
-export function PdfPage({ doc, num, width, ratio }: Props) {
+export function PdfPage({ doc, num, width, ratio, root }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [near, setNear] = useState(false)
 
   useEffect(() => {
     const el = box.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: '1500px 0px' })
+    if (!el || !root) return
+    // Measured against the scrolling box, so pages a few screens away are drawn ahead of time.
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { root, rootMargin: '1200px 0px' })
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [root])
 
   useEffect(() => {
     const c = canvas.current
