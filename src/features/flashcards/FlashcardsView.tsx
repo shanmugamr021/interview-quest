@@ -4,7 +4,7 @@ import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
 import { ITEMS as ALL, ITEMS } from '../../content/loader'
 import { markKnown, useProgress } from '../../game/store'
-import { kindOf, type Kind } from '../../lib/kind'
+import { matchesKind, type Kind } from '../../lib/kind'
 import { shuffle } from '../../lib/random'
 import { Flashcard } from './Flashcard'
 import { PageTitle } from '../../components/ui/PageTitle'
@@ -19,7 +19,7 @@ export function FlashcardsView() {
   // The deck is rebuilt only when the filters change, not when a card is marked known.
   const deck = useMemo(
     () => {
-      const cards = ALL.filter(q => (track === 'all' || q.track === track) && (kind === 'all' || kindOf(q) === kind) && (!hideKnown || !p.known.includes(q.id)))
+      const cards = ALL.filter(q => (track === 'all' || q.track === track) && matchesKind(q, kind) && (!hideKnown || !p.known.includes(q.id)))
       return random ? shuffle(cards) : cards
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -31,7 +31,7 @@ export function FlashcardsView() {
     <div className="stack">
       <PageTitle tip="flash">Flashcards</PageTitle>
       <KindFilter value={kind} onChange={k => { setKind(k); setI(0) }} />
-      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && (kind === 'all' || kindOf(q) === kind))} value={track} onChange={t => { setTrack(t); setI(0) }}>
+      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={t => { setTrack(t); setI(0) }}>
         <label className="chip"><input type="checkbox" checked={hideKnown} onChange={e => { setHideKnown(e.target.checked); setI(0) }} /> Hide known</label>
         <label className="chip"><input type="checkbox" checked={random} onChange={e => { setRandom(e.target.checked); setI(0) }} /> 🔀 Shuffle</label>
       </TrackFilter>

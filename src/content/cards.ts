@@ -1,5 +1,5 @@
 // Short flashcards (one line each) loaded from src/cards/*.md. See CONTENT_GUIDE.md.
-// File format:  "# Topic" line, "track: dotnet" line, then one card per line:  Question :: Answer
+// File format:  "# Topic" line, "track: dotnet" line (optional "tags: a, b" for every card), then one card per line:  Question :: Answer
 // Optional lines right under a card, starting with "  > ": Simple: / Example: / Remember: (shown after the answer).
 import type { Question } from './loader'
 
@@ -11,6 +11,7 @@ function parseCards(path: string, raw: string): Question[] {
   const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
   const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'General'
   const track = text.match(/^track:\s*(.+)$/m)?.[1].trim() ?? 'dotnet'
+  const extraTags = (text.match(/^tags:\s*(.+)$/m)?.[1] ?? '').split(',').map(t => t.trim()).filter(Boolean)
   const cards: { front: string; back: string; extra: string[] }[] = []
   for (const line of text.split('\n')) {
     const note = line.match(/^\s+>\s*(.+)$/)
@@ -29,7 +30,7 @@ function parseCards(path: string, raw: string): Question[] {
     options: [],
     answer: -1,
     explanation: [c.back, ...c.extra].join('\n\n'),
-    tags: ['flashcard'],
+    tags: ['flashcard', ...extraTags],
     hasDiagram: false,
     order,
   }))

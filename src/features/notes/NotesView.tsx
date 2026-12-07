@@ -4,7 +4,7 @@ import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
 import { ITEMS, type Question } from '../../content/loader'
 import { useProgress } from '../../game/store'
-import { kindOf, type Kind } from '../../lib/kind'
+import { matchesKind, type Kind } from '../../lib/kind'
 import { compareBy, levelOf, statusOf, type SortKey } from '../../lib/notesMeta'
 import { subtopicOf } from '../../lib/subtopic'
 import { NotesFilters, type NotesFilterState } from './NotesFilters'
@@ -29,7 +29,7 @@ export function NotesView() {
   const [size, setSize] = useState(20)
   const patch = (x: Partial<NotesFilterState>) => setF(s => ({ ...s, ...x }))
 
-  const inScope = (q: Question) => (track === 'all' || q.track === track) && (kind === 'all' || kindOf(q) === kind)
+  const inScope = (q: Question) => (track === 'all' || q.track === track) && matchesKind(q, kind)
   const scope = useMemo(() => ITEMS.filter(inScope), [track, kind]) // eslint-disable-line react-hooks/exhaustive-deps
   const topics = useMemo(() => unique(scope.map(q => q.topic)), [scope])
   const subtopics = useMemo(() => unique(scope.filter(q => f.topic === 'all' || q.topic === f.topic).map(subtopicOf)).sort(), [scope, f.topic])
@@ -67,7 +67,7 @@ export function NotesView() {
       <PageTitle tip="notes">Notes & search</PageTitle>
       <input className="search" placeholder="Search questions, tags or explanations… (e.g. outbox, signals, RCSI)" value={query} onChange={e => setQuery(e.target.value)} />
       <KindFilter value={kind} onChange={changeKind} />
-      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && (kind === 'all' || kindOf(q) === kind))} value={track} onChange={changeTrack}>
+      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={changeTrack}>
         <button className={onlyStarred ? 'chip on' : 'chip'} onClick={() => setOnlyStarred(b => !b)}>★ Bookmarks ({p.bookmarks.length})</button>
       </TrackFilter>
       <NotesFilters value={f} onChange={patch} topics={topics} subtopics={subtopics} levels={levels} />
