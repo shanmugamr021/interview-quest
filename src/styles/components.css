@@ -323,3 +323,7 @@ a.button.primary { background: var(--accent); border-color: var(--accent); color
 .book-bar { flex-wrap: wrap; gap: 10px; }
 .book-title { margin: 0; flex: 1; min-width: 160px; }
 .book-frame { width: 100%; height: calc(100vh - 190px); min-height: 480px; padding: 0; overflow: hidden; background: var(--surface-2); }
+
+/* Programs: day picker for book topics */
+.part-pick { display: flex; align-items: center; gap: 8px; }
+.part-pick select { padding: 6px 10px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; max-width: 100%; }
