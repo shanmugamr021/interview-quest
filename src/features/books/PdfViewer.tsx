@@ -33,7 +33,11 @@ export function PdfViewer({ id, url, full, onFull, extra }: { id: string; url: s
   useEffect(() => {
     const el = scroller.current
     if (!el) return
-    const measure = () => setAvail(Math.floor(el.clientWidth - 2))
+    // clientWidth includes the box's padding, so take it off or pages overflow sideways on phones.
+    const measure = () => {
+      const s = getComputedStyle(el)
+      setAvail(Math.floor(el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - 1))
+    }
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
