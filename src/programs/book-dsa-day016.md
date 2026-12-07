@@ -34,7 +34,7 @@ class Solution:
 - "Two Sum": return the two positions.
 - Count all such pairs.
 
-## P: Max Min of an Array
+## ~P: Max Min of an Array
 level: easy
 tags: book, scaler, dsa, python
 Return the largest element plus the smallest element.

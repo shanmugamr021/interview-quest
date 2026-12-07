@@ -35,12 +35,7 @@ What is Application Gateway? :: A layer 7 web load balancer that understands HTT
   > Simple: It reads the request like a receptionist who reads your letter and sends it to the right department. The firewall blocks common web attacks. Use v2; v1 was retired in April 2026.
   > 🎤 **Say it in the interview:** Application Gateway is a regional HTTP load balancer with routing, TLS and WAF.
   > ❓ **Likely follow-up:** What is TLS termination? Decrypting HTTPS at the gateway.
-Load Balancer or Application Gateway? :: web routing, WAF, TLS Application Gateway
-  > _**Need**: Use_
-  > **any TCP or UDP**: Load Balancer
-  > Simple: If your decision needs to look inside the HTTP request, you need layer 7.
-  > 🎤 **Say it in the interview:** Layer 4 for general traffic, layer 7 for web applications.
-  > ❓ **Likely follow-up:** Which protects against SQL injection attempts? The WAF on Application Gateway or Front Door.
+~~ duplicate, kept as: Load Balancer versus Application Gateway? (azure3-network-security.md)
 Can you use both together? :: Yes: the gateway handles web traffic at the front, and an internal load balancer spreads traffic in a back tier.
   > `internet`
   > `Application`

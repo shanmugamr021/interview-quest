@@ -59,7 +59,7 @@ What is a sequence? :: A schema object that generates numbers, shareable across 
 What are temporal tables? :: System-versioned tables that keep a history of every row change for time-travel queries.
 What is columnstore? :: Column-based storage with strong compression, ideal for analytics and large scans.
 What is table partitioning? :: Splitting a large table by a key into partitions for easier maintenance and some query gains.
-What is sharding? :: Splitting data across several databases or servers by a key to scale writes.
+~~ duplicate, kept as: What is sharding? (data3-nosql.md)
 What is an indexed view? :: A view with a unique clustered index so its results are stored and kept up to date.
 What is a foreign key? :: A constraint linking a column to a primary key in another table to keep data consistent.
 What is cascading delete? :: A rule that deletes child rows automatically when the parent row is deleted.

@@ -14,7 +14,7 @@ System message versus user message? :: The system message sets the assistant's b
 Zero-shot versus few-shot prompting? :: Zero-shot gives only instructions. Few-shot adds examples of input and desired output to guide format and style.
 What does temperature control? :: Randomness. Low (0 to 0.3) for factual, repeatable answers. Higher for creative variety.
 What is a hallucination? :: A confident but wrong answer. Reduce it with grounding (RAG), instructions to say "I don't know", citations and lower temperature.
-What is RAG? :: Retrieval-Augmented Generation: search your own data for relevant passages, add them to the prompt, and the model answers grounded in them.
+~~ duplicate, kept as: What is RAG? (book-azure-16-containers-ai-data-and-configuration.md)
 What are embeddings? :: Numeric vectors representing meaning. Similar texts have close vectors, which enables semantic search.
 What is a vector database or vector index? :: A store that finds nearest vectors quickly. Options: Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector.
 What is chunking in RAG? :: Splitting documents into smaller passages (with overlap) before embedding, so search returns focused, relevant text within token limits.

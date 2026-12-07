@@ -10,7 +10,7 @@ What selector types can a component use? :: Element selectors (app-xyz), attribu
 What is a local template reference? :: A #name on an element that lets you read it elsewhere in the template or pass it to a handler.
 What are the four kinds of binding? :: Interpolation, property binding, event binding and two-way binding.
 What is a token in Angular DI? :: The key the injector uses to find a dependency. It can be a class, a string or an InjectionToken.
-When use an InjectionToken? :: To inject values that are not classes, like config objects or interfaces, safely avoiding string clashes.
+~~ duplicate, kept as: What is an InjectionToken? (book-angular-15-advanced-dependency-injection-and-archit.md)
 What are the provider types? :: useClass, useValue, useExisting and useFactory.
 What does useFactory allow? :: Building a dependency with a function that can use other injected services.
 What does useExisting do? :: Makes one token an alias for another already registered provider.
@@ -34,15 +34,15 @@ How do you submit a template-driven form? :: Bind (ngSubmit) on the form and rea
 Reactive forms in short? :: Define FormGroup and FormControl in code and bind them to the template.
 How do you build forms with less code? :: FormBuilder.
 What is a custom pipe? :: A class with @Pipe and a transform method for display formatting.
-Pure versus impure pipes? :: Pure pipes run only when the input reference changes. Impure ones run on every change detection and cost more.
-What does the async pipe do? :: Subscribes to an observable or promise in the template and unsubscribes automatically.
+~~ duplicate, kept as: Pure and impure pipes: difference (book-angular-20-more-angular-topics-interviewers-ask.md)
+~~ duplicate, kept as: What does the async pipe do? (book-angular-20-more-angular-topics-interviewers-ask.md)
 How do you call an API? :: Provide HttpClient, inject it in a service and use get, post, put and delete, then subscribe or use the async pipe.
 What are interceptors for? :: Adding auth headers, logging, retries and global error handling on every request.
 What are dynamic components? :: Components created at runtime with ViewContainerRef.createComponent instead of declared in a template.
 What is a module in Angular? :: A class marked with @NgModule that groups declarations, imports, providers and exports.
-What is lazy loading? :: Loading a feature's code only when its route is visited, so the first bundle is smaller.
+~~ duplicate, kept as: What is lazy loading? (book-angular-06-routing.md)
 How is lazy loading set up? :: Use loadChildren or loadComponent with a dynamic import() in the route.
-What are standalone components? :: Components that declare their own imports and need no NgModule.
+~~ duplicate, kept as: What are standalone components? (book-angular-11-modern-angular-extra-often-asked-now.md)
 What is Angular SSR (Universal)? :: Rendering the app on the server to send ready HTML for faster first paint and better SEO.
 What are Angular Signals? :: Reactive values that notify Angular precisely when they change, allowing fine-grained updates.
 Writable versus computed signals? :: A writable signal is set or updated directly. A computed signal derives its value from others and caches it.

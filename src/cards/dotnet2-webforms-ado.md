@@ -8,7 +8,7 @@ In which event is ViewState available? :: After Init, loaded during LoadViewStat
 Base class of all web forms? :: System.Web.UI.Page.
 Which validator compares two controls? :: CompareValidator.
 What is ViewState? :: A hidden field that keeps control values across postbacks.
-How long does ViewState last? :: Only for that page across its postbacks. It is lost when you navigate away.
+~~ duplicate, kept as: What is ViewState and how long does it last? (book-dotnet-05-threading-and-async.md)
 Types of validators? :: Required, Compare, Range, RegularExpression, Custom and ValidationSummary.
 How to add an event handler? :: Wire it in markup (OnClick="Handler") or in code with +=.
 Cache part of a page? :: Fragment caching, using a user control with an OutputCache directive.
@@ -31,13 +31,13 @@ What is the appSettings section? :: Key-value settings in web.config that code r
 Namespaces for localisation? :: System.Globalization and System.Resources.
 Types of cookies? :: Session (temporary) and persistent cookies.
 Web service file extension? :: .asmx.
-Can one app mix WebForms and MVC? :: Yes.
+~~ duplicate, kept as: Can WebForms and MVC mix in one app? (dotnet2-mvc.md)
 Multiple web.config files? :: Yes, one per folder, and child settings override parent ones.
-web.config versus machine.config? :: web.config applies to one app. machine.config applies to all .NET apps on the machine.
+~~ duplicate, kept as: web.config and machine.config (book-dotnet-05-threading-and-async.md)
 What is cross-page posting? :: A page posting its data to a different page through PostBackUrl.
-What is object pooling? :: Reusing created objects instead of making new ones each time.
-What is connection pooling? :: Keeping open database connections ready for reuse so opening one is cheap.
-DataReader versus DataSet? :: DataReader is a fast, forward-only, connected stream. DataSet is an in-memory, disconnected copy that can hold many tables.
+~~ duplicate, kept as: What is object pooling? (book-dotnet-04-methods-delegates-and-keywords.md)
+~~ duplicate, kept as: What is connection pooling? (book-dotnet-05-threading-and-async.md)
+~~ duplicate, kept as: DataReader and DataSet: difference (book-dotnet-05-threading-and-async.md)
 Parts of an ADO.NET data provider? :: Connection, Command, DataReader and DataAdapter.
 Can a DataSet load several tables? :: Yes, it holds a collection of DataTables with relations.
 Layers of ADO.NET? :: The connected layer (provider objects) and disconnected layer (DataSet).

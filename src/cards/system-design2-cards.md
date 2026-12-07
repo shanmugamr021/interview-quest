@@ -78,6 +78,6 @@ How do you handle technical debt as a lead? :: Make it visible, size it, tie it 
 How do you run a good code review? :: Keep changes small, focus on correctness, design and readability, and be specific and kind.
 How do you make an architecture decision? :: Write the options, trade-offs and decision in an ADR, so the reasoning is kept.
 How do you mentor developers? :: Give clear goals, regular feedback, pair on hard work and let them own decisions with a safety net.
-How do you estimate work? :: Break it into small parts, include risk and unknowns, give ranges and revisit as you learn.
+~~ duplicate, kept as: How do you estimate work? (behavioral1-lead.md)
 How do you handle a production incident? :: Stabilise first, communicate clearly, find root cause, then write a blameless post-mortem with actions.
 How do you balance speed and quality? :: Agree what must not break, automate tests and checks, and ship small increments.

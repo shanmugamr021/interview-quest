@@ -26,4 +26,4 @@ How to take the first 5 characters? :: SELECT LEFT(col, 5) or SUBSTRING(col, 1, 
 Types of user-defined functions? :: Scalar, inline table-valued and multi-statement table-valued.
 Aggregate versus scalar functions? :: Aggregate functions work on many rows and return one value (SUM, AVG). Scalar functions work on one value and return one.
 Which operator does pattern matching? :: LIKE, with % and _ wildcards.
-What are magic tables? :: Inserted and deleted, which triggers use to see the new and old row values.
+~~ duplicate, kept as: What are magic tables? (dotnet1-sql.md)

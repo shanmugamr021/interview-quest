@@ -2,7 +2,7 @@
 order: 21
 part: Day 65
 
-## P: Middle element of linked list
+## ~P: Middle element of linked list
 level: easy
 tags: book, scaler, dsa, python
 Return the middle value. With an even number of nodes, take the second of the two middle ones.

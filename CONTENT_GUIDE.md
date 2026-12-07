@@ -109,3 +109,12 @@ What is a captive dependency? :: A longer-lived service holding a shorter-lived 
 ```
 
 Labels are `Simple:`, `Example:` and `Remember:` (all optional). Write them in your own words, short and concrete.
+
+## Removing a duplicate
+
+Never delete a card or program line: the numbers in ids (`dotnet1-core-007`) come from the position in the file, and everyone's saved progress uses them. Instead:
+
+- Card: replace the whole line (and its `  >` lines) with `~~ duplicate, kept as: <question> (<file>)`.
+- Program: change `## P: Title` to `## ~P: Title`.
+
+The app skips these but keeps counting them.

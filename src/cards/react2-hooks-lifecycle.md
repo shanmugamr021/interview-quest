@@ -13,16 +13,13 @@ What does useEffect do? :: Runs side effects after render, such as fetching data
   > Simple: It runs code after the screen has been drawn, such as fetching data or starting a timer, and can clean up afterwards.
   > Example: Things you do after moving into a house: connect the internet, set the alarm. And switch them off when you leave.
   > Remember: Render first, side effects after, clean up on exit.
-What is the dependency array? :: The list of values that decides when the effect runs again.
-  > Simple: The list of values an effect watches. The effect runs again only when one of them changes.
-  > Example: A smoke alarm that only rings when the listed things change.
-  > Remember: [] once, [a] when a changes, nothing = every render.
+~~ duplicate, kept as: What is the dependency array? (book-react-06-hooks-state-and-effects.md)
 What does an empty [] mean? :: The effect runs only once, after the first render.
 What does useContext do? :: Reads the nearest value from a context without prop drilling.
   > Simple: It lets any component read a shared value without passing it down through every level of props.
   > Example: A notice board in the lobby that anyone in the building can read, instead of passing a note floor by floor.
   > Remember: Skip prop drilling, read from the nearest provider.
-createContext, Provider and Consumer? :: createContext makes a context. Provider supplies a value to its tree. Consumer reads it (useContext is the modern way).
+~~ duplicate, kept as: What are createContext, Provider and Consumer? (book-react-07-context-and-reducers.md)
 When useContext over props? :: For data many components need, like theme, user or language.
 useState and useReducer similarities? :: Both hold state and trigger re-renders when it changes.
 What is useReducer and when to use it? :: State managed by a reducer function. Use it for complex or related state, and useState for simple values.
@@ -30,22 +27,22 @@ useState versus useReducer? :: useState sets values directly. useReducer sends a
   > Simple: useState is fine for one simple value. useReducer is better when several values change together by clear named actions.
   > Example: A light switch versus a control panel with labelled buttons.
   > Remember: Simple value: useState. Many rules: useReducer.
-What are dispatch and reducer? :: dispatch sends an action. The reducer takes the current state and the action and returns the new state.
+~~ duplicate, kept as: What are the reducer and dispatch? (book-react-07-context-and-reducers.md)
 Why an object as initial reducer state? :: It groups related fields so one reducer can update them together.
 What does useCallback do? :: Remembers a function between renders so child components don't re-render needlessly.
 useCallback parameters and return? :: A function and a dependency array. It returns the memoised function.
-What does useMemo do? :: Caches the result of an expensive calculation until its dependencies change.
-What does useRef do? :: Holds a mutable value that survives renders without causing re-renders, and can point to DOM elements.
+~~ duplicate, kept as: What is useMemo? (book-react-08-performance-hooks-and-refs.md)
+~~ duplicate, kept as: What is useRef? (book-react-08-performance-hooks-and-refs.md)
 useLayoutEffect versus useEffect? :: useLayoutEffect runs synchronously after DOM changes but before paint. useEffect runs after paint.
 When use useLayoutEffect? :: When you must measure or change the DOM before the browser paints, to avoid flicker.
-Rules of hooks? :: Call hooks only at the top level and only in function components or custom hooks.
-What are custom hooks? :: Functions starting with "use" that reuse stateful logic between components.
-Three uses of useEffect? :: Fetching data, subscribing to events and updating the document title.
-What does useState return? :: An array of the state value and a function to update it.
-How to run effects conditionally? :: Use the dependency array or an if inside the effect.
+~~ duplicate, kept as: What are the rules of hooks? (book-react-06-hooks-state-and-effects.md)
+~~ duplicate, kept as: What are custom hooks? (book-react-06-hooks-state-and-effects.md)
+~~ duplicate, kept as: Give three uses of useEffect (book-react-06-hooks-state-and-effects.md)
+~~ duplicate, kept as: What does useState return? (book-react-06-hooks-state-and-effects.md)
+~~ duplicate, kept as: How do you run effects conditionally? (book-react-06-hooks-state-and-effects.md)
 What problems do hooks solve? :: Reusing stateful logic, avoiding classes and this, and splitting related code instead of lifecycle methods.
-Hooks versus lifecycle methods? :: Hooks group related logic together, are simpler to reuse and avoid binding and class boilerplate.
-What is Context API? :: A built-in way to share values through the tree without passing props at every level.
+~~ duplicate, kept as: How do lifecycle methods map to hooks? (book-react-09-class-lifecycle.md)
+~~ duplicate, kept as: What is the context API? (book-react-07-context-and-reducers.md)
 Component lifecycle phases? :: Mounting, updating and unmounting.
 Lifecycle methods? :: constructor, render, componentDidMount, componentDidUpdate and componentWillUnmount.
 Constructors in class components? :: Used to set initial state and bind methods, calling super(props) first.
@@ -58,13 +55,13 @@ Role of componentWillUnmount? :: Runs before removal to clean up timers and subs
 How to initialise state in a class? :: In the constructor or a class field: state = { count: 0 }.
 Which phase re-renders? :: The updating phase, triggered by new props, state changes or forceUpdate.
 No constructor defined? :: React uses a default one, which is fine if you don't need to set state or bind there.
-Why class components still? :: Legacy code and error boundaries, which still need classes.
+~~ duplicate, kept as: Why do class components still matter? (book-react-04-components-and-props.md)
 Five main lifecycle methods? :: constructor, render, componentDidMount, componentDidUpdate and componentWillUnmount.
-What are controlled components? :: Form inputs whose value is held in React state and updated through onChange.
-Controlled versus uncontrolled? :: Controlled inputs are driven by state. Uncontrolled ones keep their value in the DOM and are read with a ref.
+~~ duplicate, kept as: What are controlled components? (book-react-10-forms.md)
+~~ duplicate, kept as: Controlled and uncontrolled: what is the difference? (book-react-10-forms.md)
 Controlled component characteristics? :: Value comes from state, every change updates state, and React is the single source of truth.
 Advantages of controlled forms? :: Instant validation, conditional UI, input formatting and predictable data.
-How to handle forms? :: Keep field values in state, update on change and submit with onSubmit and preventDefault.
+~~ duplicate, kept as: How do you handle forms? (book-react-10-forms.md)
 Multiple inputs in a form? :: One state object and a single handler that uses the input's name.
 Validation in controlled forms? :: Validate on change or submit and store errors in state, or use a library like React Hook Form.
 When are uncontrolled components useful? :: Simple forms, file inputs and integrating non-React code.

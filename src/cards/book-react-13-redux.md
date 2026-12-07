@@ -76,10 +76,7 @@ What are the benefits of Redux? :: Predictable updates, one place for shared sta
   > Simple: Time travel debugging means stepping back through actions to see the screen at each point.
   > 🎤 **Say it in the interview:** Predictable updates, centralised state, excellent dev tools, middleware and easy testing of reducers.
   > ❓ **Likely follow-up:** Which benefit matters in a team? A consistent pattern everyone follows.
-What are the disadvantages? :: More code and concepts, overkill for small apps, and global state can be misused for data that should be local.
-  > Simple: Using it for a form's text field adds ceremony with no gain.
-  > 🎤 **Say it in the interview:** More concepts and code, unnecessary for small apps and easy to misuse for local state.
-  > ❓ **Likely follow-up:** How does Toolkit help? It removes much boilerplate.
+~~ duplicate, kept as: What are the disadvantages? (book-react-01-react-basics.md)
 Local state and Redux state: what is the difference? :: Compare them side by side:
   > _**Point**: Local state · Redux state_
   > **Scope**: one component and children · whole app

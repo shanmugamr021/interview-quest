@@ -69,7 +69,7 @@ Time and space: O(n) time
 - Sorted linked list to BST.
 - Balance an unbalanced BST.
 
-## P: Valid Binary Search Tree
+## ~P: Valid Binary Search Tree
 level: easy
 tags: book, scaler, dsa, python
 Return 1 if the tree is a BST, else 0.

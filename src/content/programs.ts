@@ -1,6 +1,7 @@
 // Coding problems loaded from src/programs/*.md. See CONTENT_GUIDE.md.
 // Each file: "# Topic" line, then problems:  "## P: Title", "level: easy|medium|hard", "tags: a, b",
 // optional file lines "order: N" and "part: Day N" (a sub-section shown as a picker),
+// "## ~P: Title" marks a removed duplicate: it keeps its number so saved progress still matches,
 // the problem statement, then "### Solution" followed by code and explanation (Markdown).
 import type { Question } from './loader'
 
@@ -20,7 +21,8 @@ function parseProgram(path: string, raw: string): Program[] {
   const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
   const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'Programs'
   const part = text.match(/^part:\s*(.+)$/m)?.[1].trim()
-  return text.split(/^## P: /m).slice(1).map((block, i) => {
+  const parts = text.split(/^## (~?)P: /m).slice(1) // [flag, block, flag, block, ...]
+  return Array.from({ length: parts.length / 2 }, (_, i) => ({ removed: parts[i * 2] === '~', block: parts[i * 2 + 1], i })).filter(x => !x.removed).map(({ block, i }) => {
     const [head, ...rest] = block.split(/^### Solution\s*$/m)
     const solution = rest.join('### Solution').trim()
     const lines = head.split('\n')

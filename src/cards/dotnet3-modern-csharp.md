@@ -19,7 +19,7 @@ What are list patterns (C# 11)? :: Match arrays or lists by shape: `if (arr is [
 What are nullable reference types? :: A compile-time feature where `string` means non-null and `string?` means may be null. The compiler warns on possible null dereferences. It changes nothing at runtime.
 What is the null-forgiving operator? :: `value!` tells the compiler "trust me, this is not null". It silences the warning only, so misuse still crashes at runtime.
 What is `Span<T>`? :: A stack-only view over contiguous memory (array, stack or native) that slices without allocating. Used for high-performance parsing.
-Span versus Memory? :: `Span<T>` is a ref struct and cannot live on the heap, be a field or cross an `await`. `Memory<T>` can, and gives you a Span when you need it.
+~~ duplicate, kept as: What are Span and Memory? (book-dotnet-09-design-patterns.md)
 What is `stackalloc`? :: Allocates a small buffer on the stack: `Span<byte> buf = stackalloc byte[256];`. No GC cost, but keep it small to avoid stack overflow.
 What is `ArrayPool<T>`? :: A shared pool of rented arrays (`ArrayPool<byte>.Shared.Rent(n)`) that reduces GC pressure for temporary buffers. Always Return in a finally.
 What is `ValueTask`? :: A struct alternative to Task that avoids an allocation when the result is often available synchronously. Do not await it twice or store it.
@@ -32,7 +32,7 @@ What are route groups? :: `var g = app.MapGroup("/api/orders").RequireAuthorizat
 What is `TypedResults`? :: Strongly typed results for minimal APIs (`TypedResults.Ok(dto)`), which improves OpenAPI metadata and unit testing.
 What is Native AOT? :: Ahead-of-time compilation to a native executable with no JIT. Fast start-up and small memory, good for containers and functions. Limits: no runtime code generation, trimming-safe code and limited reflection.
 What is trimming? :: Removing unused code from the published app to shrink it. Reflection-heavy code can break, so libraries mark themselves trim-safe.
-What are source generators? :: Compile-time code generation (for example `System.Text.Json` serializers, logging, regex). They replace reflection at runtime, which is faster and AOT friendly.
+~~ duplicate, kept as: What are source generators? (book-dotnet-09-design-patterns.md)
 What is `[LoggerMessage]`? :: A source-generated, high-performance logging method that avoids boxing and string formatting when the log level is off.
 What is the `GeneratedRegex` attribute? :: Generates the regex engine at compile time: `[GeneratedRegex("^[a-z]+$")] private static partial Regex Lower();`. Faster start-up and AOT friendly.
 What is `TimeProvider` (.NET 8)? :: An abstraction over the clock and timers, so code using time can be tested with a fake time provider instead of `DateTime.Now`.
@@ -45,10 +45,10 @@ What is HybridCache (.NET 9)? :: A cache API that combines in-memory and distrib
 What is `IHttpClientFactory` and why use it? :: Creates HttpClient instances with pooled handlers, avoiding socket exhaustion and stale DNS. Supports named and typed clients and resilience handlers.
 What is the .NET 8 resilience package? :: `Microsoft.Extensions.Http.Resilience` (built on Polly v8): `AddStandardResilienceHandler()` adds retry, circuit breaker, timeout and rate limiting to HttpClient.
 What is the Options pattern? :: Bind configuration to classes: `IOptions<T>` (singleton snapshot), `IOptionsSnapshot<T>` (per request), `IOptionsMonitor<T>` (live changes). Add `ValidateOnStart` to fail fast.
-Service lifetimes? :: Transient: new every time. Scoped: one per request. Singleton: one for the app. Never inject a scoped service into a singleton (captive dependency).
+~~ duplicate, kept as: What are the service lifetimes? (book-dotnet-07-web-services-and-wcf.md)
 What is a captive dependency? :: A longer-lived service holding a shorter-lived one, for example a singleton holding a DbContext. It causes stale data and threading bugs. Use `IServiceScopeFactory` instead.
 What is a BackgroundService? :: A base class for long-running hosted services with `ExecuteAsync`. Create a scope inside it to use scoped services such as DbContext.
-What is .NET Aspire? :: An opinionated stack for building cloud-native distributed .NET apps: an AppHost that wires projects and resources, service defaults (telemetry, health, resilience) and a local dashboard.
+~~ duplicate, kept as: What is .NET Aspire? (book-dotnet-09-design-patterns.md)
 What is OpenTelemetry in .NET? :: The vendor-neutral standard for traces, metrics and logs. ASP.NET Core, HttpClient and EF Core emit activities that exporters send to Azure Monitor, Jaeger or others.
 What is `Activity` in .NET? :: The .NET type for a trace span. `ActivitySource.StartActivity("name")` creates custom spans that join the distributed trace.
 What is gRPC? :: A high-performance RPC framework using HTTP/2 and Protocol Buffers. Strongly typed contracts in `.proto` files, with streaming. Good for service-to-service calls, not browsers without gRPC-Web.
@@ -57,9 +57,9 @@ What is SignalR? :: Real-time two-way messaging for ASP.NET Core over WebSockets
 What are Server-Sent Events? :: A one-way stream from server to browser over HTTP (`text/event-stream`). Simpler than WebSockets when only the server pushes. .NET 10 adds `TypedResults.ServerSentEvents`.
 What is EF Core compiled query? :: `EF.CompileAsyncQuery(...)` caches the translated query to skip the translation cost for hot paths.
 What are EF Core interceptors? :: Hooks into commands, connections and SaveChanges, used for auditing, soft delete or adding query hints.
-What is `ExecuteUpdate` / `ExecuteDelete`? :: EF Core 7+ bulk operations that run one SQL UPDATE or DELETE without loading entities into memory.
+~~ duplicate, kept as: What are ExecuteUpdate and ExecuteDelete? (book-dotnet-10-advanced-ef-core-and-sql.md)
 What are EF Core split queries? :: `AsSplitQuery()` loads each Include in a separate SQL query to avoid the cartesian explosion of joining many collections.
-What is `AsNoTracking`? :: Reads entities without the change tracker, which is faster and uses less memory for read-only queries.
+~~ duplicate, kept as: When do you use AsNoTracking? (book-dotnet-10-advanced-ef-core-and-sql.md)
 What are owned types and complex types in EF Core? :: Value objects mapped into the owner's table (for example Address inside Customer). Complex types (EF 8) are the simpler, value-semantics version.
 What is the difference between `IEnumerable` and `IQueryable` with EF? :: IQueryable builds an expression tree translated to SQL. Calling an IEnumerable method too early pulls rows into memory and filters in C#.
-How do you handle concurrency in EF Core? :: Optimistic concurrency with a `rowversion` concurrency token. SaveChanges throws `DbUpdateConcurrencyException` when the row changed, and you reload, merge or tell the user.
+~~ duplicate, kept as: How do you handle optimistic concurrency in EF Core? (book-dotnet-10-advanced-ef-core-and-sql.md)

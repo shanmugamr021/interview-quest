@@ -6,12 +6,9 @@ source: .NET Interview Questions Part I (reworded)
 Main components of .NET? :: The runtime (CLR), the base class library, language compilers and the app models on top.
 What is an assembly? :: The compiled unit (DLL or EXE) with code, metadata and a manifest. It can be private or shared (strong-named).
 What is the GAC? :: The machine-wide store for shared strong-named assemblies in .NET Framework. .NET Core does not use it.
-What is reflection? :: Reading type metadata at runtime, and creating or invoking members dynamically.
-  > Simple: Code looking at its own types at runtime, listing members, reading attributes and calling methods by name.
-  > Example: Opening the box and reading the label instead of knowing what is inside from the start.
-  > Remember: Powerful but slower. Prefer source generators when you can.
-Serialization versus deserialization? :: Serialization turns an object into bytes or text (JSON, XML). Deserialization rebuilds the object from it.
-Globalization versus localization? :: Globalization makes an app work for any culture. Localization adapts it to one culture with translated text and formats.
+~~ duplicate, kept as: What is reflection? (book-dotnet-04-methods-delegates-and-keywords.md)
+~~ duplicate, kept as: What are serialization and deserialization? (book-dotnet-04-methods-delegates-and-keywords.md)
+~~ duplicate, kept as: What are globalization and localization? (book-dotnet-04-methods-delegates-and-keywords.md)
 What is a Windows service? :: A long-running background process with no UI that starts with the OS. In .NET use a Worker Service.
 What is garbage collection? :: Automatic reclaiming of memory from heap objects no longer reachable.
   > Simple: The runtime finds objects nobody can reach any more and frees their memory automatically.
@@ -25,19 +22,10 @@ Dispose versus Finalize? :: Dispose is called by you for deterministic cleanup. 
   > Simple: Dispose is you releasing a resource on purpose, right now. Finalize is the GC's last-chance cleanup at some unknown time.
   > Example: Dispose: you return the library book yourself. Finalize: the library sends someone to collect it months later.
   > Remember: Use `using` and Dispose. Treat Finalize as a safety net only.
-Finalize versus finally? :: Finalize is a destructor run by the GC. finally is a block that runs after try code.
+~~ duplicate, kept as: finally and finalize: difference (book-dotnet-02-types-strings-flow-and-exceptions.md)
 Can you force the GC to run? :: Yes with GC.Collect(), but it is rarely a good idea because it hurts performance.
-Process versus thread? :: A process owns memory and resources. Threads inside it share that memory and run code.
-  > Simple: A process is a running program with its own memory. Threads are workers inside it that share that memory.
-  > Example: A company (process) with several employees (threads) sharing the same office and files.
-  > Remember: Process = separate home, thread = shared home.
+~~ duplicate, kept as: Process and thread: difference (book-dotnet-05-threading-and-async.md)
 What is multithreading? :: Running multiple threads at once to keep an app responsive or use many cores.
-Synchronous versus asynchronous? :: Synchronous waits for each step to finish. Asynchronous starts work and continues, resuming when it completes.
-  > Simple: Synchronous waits for a task to finish before moving on. Asynchronous starts it and does other work meanwhile.
-  > Example: Waiting at the kettle versus starting it and cutting vegetables meanwhile.
-  > Remember: Async frees the thread while you wait for I/O.
-Threads versus Tasks? :: A Task is a higher-level promise of work that uses the thread pool and supports results, continuations and cancellation.
-  > Simple: A thread is a worker. A Task is a promise of a result that the runtime runs on a pool of workers for you.
-  > Example: A thread is hiring a person. A Task is placing a job order and letting the agency pick who does it.
-  > Remember: Prefer Task and async/await. Rarely create threads by hand.
-Role of async and await? :: async allows await inside a method. await pauses the method without blocking the thread until the task completes.
+~~ duplicate, kept as: Synchronous and asynchronous: difference (book-dotnet-05-threading-and-async.md)
+~~ duplicate, kept as: Threads and tasks: difference, and why tasks? (book-dotnet-05-threading-and-async.md)
+~~ duplicate, kept as: What is the role of async and await? (book-dotnet-05-threading-and-async.md)

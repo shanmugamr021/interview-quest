@@ -74,7 +74,7 @@ Time and space: O(position) time
 - Delete all nodes with a value.
 - Delete a node when only that node is given.
 
-## P: Reverse Linked List
+## ~P: Reverse Linked List
 level: easy
 tags: book, scaler, dsa, python
 Reverse the list in place, in one pass, and return the new head.

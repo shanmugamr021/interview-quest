@@ -12,7 +12,7 @@ Razor versus ASPX view engine? :: Razor uses a short @ syntax and is cleaner. AS
 Main Razor syntax rules? :: Code starts with @, blocks use @{ }, text is HTML-encoded by default and expressions need no closing tag.
 How to implement forms authentication? :: Set authentication mode to Forms, sign in with FormsAuthentication and protect actions with [Authorize].
 How to register an area? :: Add an AreaRegistration class and call AreaRegistration.RegisterAllAreas at startup.
-Why display modes? :: To serve different views for different devices, such as Index.Mobile.cshtml.
+~~ duplicate, kept as: What are display modes? (book-dotnet-05-threading-and-async.md)
 What are route constraints? :: Rules that limit which values a route parameter may match, like only digits.
 Folders in an MVC solution? :: Controllers, Models, Views, App_Start, Content, Scripts and App_Data.
 Ways to handle errors in MVC? :: try/catch, HandleError filter, OnException, Application_Error and custom error pages.
@@ -21,10 +21,10 @@ How to make a custom error page? :: Set customErrors in config or add an error c
 What is server-side validation? :: Checking input on the server (ModelState, data annotations) because client checks can be bypassed.
 What is remote validation? :: A client-side style check that calls a controller action through AJAX, such as testing if a username is taken.
 What is RenderSection? :: Declares a named place in a layout where views can inject their own content.
-What is NonAction? :: An attribute that stops a public method from being treated as an action.
+~~ duplicate, kept as: What is NonAction? (book-dotnet-05-threading-and-async.md)
 How is the route table created? :: Routes are added to RouteTable.Routes during application start.
 Two places routing settings must exist? :: In web.config (the UrlRoutingModule) and in Global.asax (route registration).
-What does the default route do? :: Maps unspecified URLs to Home/Index and parses the id.
+~~ duplicate, kept as: What is a route and the default route? (dotnet2-mvc.md)
 Routes in WebForms versus MVC? :: WebForms routes map to a page file. MVC routes map to a controller and action.
 In what order do filters run? :: Authorization, action, result, then exception filters when an error occurs.
 Which filter runs first? :: Authorization filters.
@@ -40,7 +40,7 @@ What are sections? :: Named regions in layouts, filled in by views.
 Razor file extensions? :: .cshtml for C# and .vbhtml for VB.
 Comments in Razor? :: @* comment *@
 Can WebForms and MVC mix in one app? :: Yes, both can run in the same project with the right routing.
-What is a ViewModel for? :: A class shaped to what a view needs, combining data and keeping domain models out of the UI.
+~~ duplicate, kept as: What is a ViewModel? (book-dotnet-05-threading-and-async.md)
 What is bundle.config? :: A file defining groups of scripts and styles to bundle and minify in MVC 4.
 How to handle exceptions per controller? :: Override OnException or apply an exception filter attribute.
 Does TempData survive another request? :: It lasts until read, then is removed, usually surviving one redirect.

@@ -2,7 +2,7 @@
 order: 21
 part: Day 42
 
-## P: Merge Two Sorted Arrays
+## ~P: Merge Two Sorted Arrays
 level: easy
 tags: book, scaler, dsa, python
 Merge two sorted arrays into one sorted array in linear time, without library sort.

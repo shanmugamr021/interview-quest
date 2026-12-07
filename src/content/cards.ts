@@ -1,6 +1,7 @@
 // Short flashcards (one line each) loaded from src/cards/*.md. See CONTENT_GUIDE.md.
 // File format:  "# Topic" line, "track: dotnet" line (optional "tags: a, b" for every card), then one card per line:  Question :: Answer
 // Optional lines right under a card, starting with "  > ": Simple: / Example: / Remember: (shown after the answer).
+// A line starting with "~~" is a removed duplicate. It keeps the card's number so everyone's saved progress still matches.
 import type { Question } from './loader'
 
 const files = import.meta.glob('../cards/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -12,16 +13,18 @@ function parseCards(path: string, raw: string): Question[] {
   const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'General'
   const track = text.match(/^track:\s*(.+)$/m)?.[1].trim() ?? 'dotnet'
   const extraTags = (text.match(/^tags:\s*(.+)$/m)?.[1] ?? '').split(',').map(t => t.trim()).filter(Boolean)
-  const cards: { front: string; back: string; extra: string[] }[] = []
+  type Card = { front: string; back: string; extra: string[] }
+  const cards: (Card | null)[] = [] // null = removed duplicate (keeps its number)
   for (const line of text.split('\n')) {
     const note = line.match(/^\s+>\s*(.+)$/)
-    if (note && cards.length) cards[cards.length - 1].extra.push(decorate(note[1].trim()))
+    if (line.startsWith('~~')) cards.push(null)
+    else if (note) cards[cards.length - 1]?.extra.push(decorate(note[1].trim()))
     else if (line.includes(' :: ')) {
       const [front, ...back] = line.split(' :: ')
       cards.push({ front: front.replace(/^[-*]\s*/, '').trim(), back: back.join(' :: ').trim(), extra: [] })
     }
   }
-  return cards.map((c, i) => ({
+  return cards.flatMap((c, i) => (c ? [c] : []).map(c => ({
     id: `${slug}-${String(i + 1).padStart(3, '0')}`,
     track,
     topic,
@@ -33,7 +36,7 @@ function parseCards(path: string, raw: string): Question[] {
     tags: ['flashcard', ...extraTags],
     hasDiagram: false,
     order,
-  }))
+  })))
 }
 
 const LABELS: Record<string, string> = { simple: '🗣️ **In simple words:**', example: '🧩 **Example:**', remember: '💡 **Remember it like this:**' }

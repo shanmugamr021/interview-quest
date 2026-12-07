@@ -4,30 +4,30 @@ order: 13
 source: Azure Top 200 Interview Questions (reworded)
 
 What is clickstream analysis? :: Studying user clicks and navigation to understand behaviour.
-What are Event Hubs? :: A high-throughput service to ingest millions of events per second.
-What is Stream Analytics? :: Real-time processing of streaming data with SQL-like queries.
-What is Data Lake Storage? :: Scalable storage for large raw data used in analytics.
+~~ duplicate, kept as: What are Event Hubs? (book-azure-12-real-time-analytics.md)
+~~ duplicate, kept as: What is Stream Analytics? (book-azure-12-real-time-analytics.md)
+~~ duplicate, kept as: What is Data Lake Storage? (book-azure-12-real-time-analytics.md)
 What is Synapse Analytics? :: A unified service for big data and data warehousing with SQL and Spark.
 Clickstream pipeline steps? :: Ingest with Event Hubs, process with Stream Analytics, store in Data Lake or Synapse, then visualise.
 Capture high-speed events? :: Event Hubs.
-Analyse real-time data from Event Hub? :: Stream Analytics.
+~~ duplicate, kept as: How do you analyse Event Hub data in real time? (book-azure-24-quick-scenarios-security-data-flow-and-d.md)
 Big data plus SQL? :: Synapse Analytics.
 Where to keep raw events for batch? :: Data Lake Storage.
 What is DevOps? :: Practices joining development and operations for faster, reliable delivery. Azure DevOps is Microsoft's toolset for it.
-What is CI/CD? :: Continuous integration builds and tests each commit. Continuous delivery or deployment releases it automatically.
+~~ duplicate, kept as: What is CI/CD? (devops1-containers-git.md)
 Main parts of Azure DevOps? :: Boards, Repos, Pipelines, Test Plans and Artifacts.
-Boards and Repos? :: Boards track work items. Repos hold Git code and pull requests.
+~~ duplicate, kept as: How are Boards and Repos used? (book-azure-09-devops-ci-cd-and-infrastructure-as-code.md)
 What are Pipelines? :: Automated build, test and deploy workflows defined in YAML or classic editor.
-Test Plans and Artifacts? :: Test Plans manage manual and exploratory tests. Artifacts host packages like NuGet and npm.
-What is Infrastructure as Code? :: Defining infrastructure in files (Bicep, ARM, Terraform) so it can be versioned and repeated.
+~~ duplicate, kept as: What are Test Plans and Artifacts? (book-azure-09-devops-ci-cd-and-infrastructure-as-code.md)
+~~ duplicate, kept as: What is Infrastructure as Code? (book-azure-09-devops-ci-cd-and-infrastructure-as-code.md)
 Benefits of IaC? :: Consistency, repeatability, faster setup, review and rollback. Avoid it for one-off experiments.
 Automate deployment after each commit? :: A CI/CD pipeline triggered by the commit.
 Dev works, prod fails from infra mismatch? :: Define both with the same IaC templates.
 IaC tools for Azure? :: Bicep, ARM templates, Terraform and Pulumi.
-What is Azure Monitor? :: The platform for collecting metrics and logs, with alerts and dashboards.
-What is Application Insights? :: Application performance monitoring for requests, dependencies, exceptions and traces.
+~~ duplicate, kept as: What is Azure Monitor? (book-azure-10-monitoring-and-logs.md)
+~~ duplicate, kept as: What is Application Insights? (book-azure-10-monitoring-and-logs.md)
 What can Application Insights troubleshoot? :: Slow requests, failures, slow dependencies, exceptions and user flows.
-What is KQL? :: Kusto Query Language for querying logs in Azure Monitor and Log Analytics.
+~~ duplicate, kept as: What is KQL? (book-azure-10-monitoring-and-logs.md)
 Random slowdowns? :: Application Insights, with Application Map and performance views.
 Can Monitor alert automatically? :: Yes, through alert rules and action groups.
 Application Insights versus Monitor? :: Application Insights monitors your app. Azure Monitor is the wider platform that includes it.
@@ -35,16 +35,16 @@ What is Service Bus? :: An enterprise message broker with queues and topics.
 Service Bus message format? :: Brokered messages with a body (often JSON) and properties.
 What is pub-sub? :: Publishers send to a topic and many subscribers each receive their own copy.
 Topic versus queue? :: A queue delivers each message to one consumer. A topic delivers to every subscription.
-What is Event Grid? :: A lightweight event routing service for reacting to things that happened, like a blob created.
-Functions, Event Grid, Event Hubs and Service Bus? :: Functions run code. Event Grid routes discrete events. Event Hubs ingests streams. Service Bus carries business messages with reliability.
+~~ duplicate, kept as: What is Event Grid and when do you use it? (book-azure-11-messaging-and-events.md)
+~~ duplicate, kept as: Functions, Event Grid, Event Hubs and Service Bus: differenc (book-azure-11-messaging-and-events.md)
 Notify 3 microservices of a new invoice? :: A Service Bus topic with three subscriptions.
-When use Event Grid? :: React to Azure or custom events with low latency, no polling.
+~~ duplicate, kept as: What is Event Grid and when do you use it? (book-azure-11-messaging-and-events.md)
 Event Grid versus Service Bus? :: Event Grid is for notifications. Service Bus is for guaranteed, ordered business messages.
 High-speed IoT telemetry? :: Event Hubs (or IoT Hub).
 What are Cognitive Services? :: Ready-made AI APIs for vision, speech, language and decisions.
 Some Cognitive Services? :: Vision, Speech, Language, Translator, Face and Document Intelligence.
-What is Azure Machine Learning? :: A platform to build, train, deploy and manage ML models.
+~~ duplicate, kept as: What is Azure Machine Learning? (azure5-ai.md)
 Design highly available apps? :: Use zones or regions, load balancing, health probes, redundancy and autoscale.
-Best practices for developers on Azure? :: Use managed services, IaC, managed identities, Key Vault, monitoring, retry logic, and least privilege.
+~~ duplicate, kept as: What are best practices for developers on Azure? (book-azure-14-availability-performance-and-best-practi.md)
 Ways to reduce latency? :: Use CDN, caching (Redis), nearby regions, async calls and optimised queries.
 Factors for scalable design? :: Stateless services, autoscaling, partitioned data, queues for load levelling and caching.

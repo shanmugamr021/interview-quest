@@ -37,7 +37,7 @@ Time and space: O(n) time and space
 - Longest subarray with sum K.
 - Equal number of 0s and 1s.
 
-## P: Group Anagrams 1
+## ~P: Group Anagrams 1
 level: easy
 tags: book, scaler, dsa, python
 Put words made of the same letters into the same group.

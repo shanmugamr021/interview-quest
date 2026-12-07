@@ -83,10 +83,7 @@ What are classes and objects? :: A class is a blueprint; an object is made from 
   > Simple: The class is the design of a form; objects are the filled copies. In constructor(public model: string) the word public is a shortcut that declares the field and assigns it in one step.
   > 🎤 **Say it in the interview:** A class is a template defining properties and methods, and an object is an instance of it created with new, with its own values.
   > ❓ **Likely follow-up:** Are methods copied into every object? No, they are shared through the prototype.
-What is a constructor? :: The method that runs when an object is created and sets its starting values. A class has one constructor implementation.
-  > Simple: It guarantees that an object starts in a valid state, for example an account cannot exist without an owner.
-  > 🎤 **Say it in the interview:** A constructor is a special method that runs when an object is created and initialises its properties. In a derived class it must call super first.
-  > ❓ **Likely follow-up:** Can TypeScript have several constructors? Only one implementation; you can declare overload signatures or optional parameters.
+~~ duplicate, kept as: What is the constructor used for? (book-angular-05-lifecycle-hooks.md)
 What are access modifiers? :: Compare them side by side:
   > _**Modifier**: Visible in_
   > **public (default)**: everywhere

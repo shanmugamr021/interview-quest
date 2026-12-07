@@ -65,7 +65,7 @@ Time and space: O(n) time, O(1) space
 - Does the list have a cycle?
 - Length of the loop.
 
-## P: LRU Cache
+## ~P: LRU Cache
 level: easy
 tags: book, scaler, dsa, python
 Build a cache with a size limit. get(key) returns the value or -1. set(key, value) stores it; if the cache is full, first remove the key used least recently.

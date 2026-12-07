@@ -10,12 +10,12 @@ What is SQL injection and how do you prevent it? :: Untrusted input changes the 
 What is XSS? :: Cross-site scripting: attacker script runs in another user's browser. Prevent by encoding output (Razor, React and Angular do it by default), avoiding `innerHTML`/`dangerouslySetInnerHTML` and using a Content Security Policy.
 Stored versus reflected versus DOM XSS? :: Stored: payload saved in the database. Reflected: payload in the request echoed back. DOM: client-side script writes untrusted data into the page.
 What is CSRF? :: Cross-site request forgery: a malicious site makes the browser send an authenticated request using the user's cookies. Prevent with anti-forgery tokens and SameSite cookies. Bearer-token APIs are not exposed the same way.
-What is CORS? :: A browser rule that lets a server say which other origins may call it with JavaScript. It is not a security boundary for servers, only a relaxation of the same-origin policy. Never use `*` with credentials.
+~~ duplicate, kept as: What is CORS? (dotnet1-core.md)
 What is the same-origin policy? :: Browsers block scripts on one origin (scheme, host, port) from reading responses from another origin unless CORS allows it.
 What is a Content Security Policy? :: A response header listing allowed sources for scripts, styles and frames. It limits damage from XSS. Start with report-only mode.
 Which security headers should an app send? :: `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and `frame-ancestors` (or X-Frame-Options) to stop clickjacking.
 What is HSTS? :: HTTP Strict Transport Security tells browsers to always use HTTPS for the domain, preventing downgrade attacks. Use `app.UseHsts()` in production.
-Authentication versus authorization? :: Authentication proves who you are. Authorization decides what you may do.
+~~ duplicate, kept as: Authentication versus authorization? (dotnet1-web.md)
 What is OAuth 2.0? :: An authorization framework that lets a client get an access token to call an API on behalf of a user, without handling the user's password.
 What is OpenID Connect? :: An identity layer on top of OAuth 2.0 that adds an ID token (JWT) describing the signed-in user. OAuth is for API access, OIDC is for login.
 Which OAuth flow for a SPA? :: Authorization Code flow with PKCE. The implicit flow is deprecated.

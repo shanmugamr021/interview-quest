@@ -32,13 +32,13 @@ What is a closure? :: A function that remembers variables from the scope where i
 Classic closure bug with `var` in a loop? :: `for (var i = 0; i < 3; i++) setTimeout(() => log(i))` logs 3, 3, 3 because `var` shares one variable. `let` creates a new binding per iteration and logs 0, 1, 2.
 What is hoisting? :: Declarations move to the top of their scope. `var` is hoisted as undefined, functions are fully hoisted, `let`/`const` are hoisted but in the temporal dead zone until declared.
 How does `this` work in JavaScript? :: It depends on how a function is called: method call (the object), plain call (undefined in strict mode), `new` (the new object), `call/apply/bind` (explicit). Arrow functions take `this` from the enclosing scope.
-`==` versus `===`? :: `===` compares without type conversion. `==` converts types first and has surprising rules. Always use `===`.
-What is prototypal inheritance? :: Objects link to a prototype object and look up missing properties along the chain. `class` syntax is sugar over this.
-Shallow copy versus deep copy? :: Spread and `Object.assign` copy one level, nested objects are shared. Use `structuredClone` for a deep copy.
+~~ duplicate, kept as: What is the difference between == and ===? (book-react-24-javascript-core-asked-in-every-front-end.md)
+~~ duplicate, kept as: What is prototypal inheritance? (book-react-24-javascript-core-asked-in-every-front-end.md)
+~~ duplicate, kept as: Shallow copy and deep copy: difference (book-react-24-javascript-core-asked-in-every-front-end.md)
 What are `Promise.all`, `allSettled`, `race` and `any`? :: all: all succeed or first failure rejects. allSettled: waits for all with statuses. race: first to settle. any: first to succeed.
 What is debouncing versus throttling? :: Debounce runs once after events stop for a delay (search box). Throttle runs at most once per interval (scroll handler).
 What are ES modules? :: `import`/`export` syntax with static structure, which enables tree shaking and lazy loading with dynamic `import()`.
-What is optional chaining and nullish coalescing? :: `a?.b?.c` stops at null or undefined. `x ?? 'default'` uses the default only for null or undefined, unlike `||` which also replaces 0 and ''.
+~~ duplicate, kept as: What are optional chaining and nullish coalescing? (book-react-24-javascript-core-asked-in-every-front-end.md)
 What are `map`, `filter` and `reduce`? :: Array methods that return a transformed array, a subset and a single accumulated value, without mutating the original.
 What is immutability and why does React care? :: Creating new objects instead of changing existing ones. React compares references to detect changes, so mutation can skip re-renders.
 What are WeakMap and WeakRef? :: Collections and references that do not keep objects alive, useful for caches keyed by objects without memory leaks.
