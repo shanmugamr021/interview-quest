@@ -30,7 +30,7 @@ What can Application Insights troubleshoot? :: Slow requests, failures, slow dep
 ~~ duplicate, kept as: What is KQL? (book-azure-10-monitoring-and-logs.md)
 Random slowdowns? :: Application Insights, with Application Map and performance views.
 Can Monitor alert automatically? :: Yes, through alert rules and action groups.
-Application Insights versus Monitor? :: Application Insights monitors your app. Azure Monitor is the wider platform that includes it.
+~~ duplicate, kept as: Azure Monitor and Application Insights: difference? (book-azure-24-quick-scenarios-security-data-flow-and-d.md)
 What is Service Bus? :: An enterprise message broker with queues and topics.
 Service Bus message format? :: Brokered messages with a body (often JSON) and properties.
 What is pub-sub? :: Publishers send to a topic and many subscribers each receive their own copy.

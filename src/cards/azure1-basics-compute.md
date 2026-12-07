@@ -16,7 +16,7 @@ Client wants to keep on-prem servers and use Azure? :: A hybrid cloud, connected
 Who patches the OS in IaaS, PaaS, SaaS? :: You in IaaS. Microsoft in PaaS and SaaS.
 Deploy a web app without managing the OS? :: Azure App Service.
 Need full OS control and custom software? :: Azure Virtual Machines.
-Public cloud versus hybrid cloud? :: Public cloud runs entirely in the provider's data centres. Hybrid links it with your own on-prem environment.
+~~ duplicate, kept as: What are public, private and hybrid cloud? (book-azure-01-cloud-and-azure-basics.md)
 Try Azure without paying? :: Use the free account with starter credit and always-free services.
 Can you manage Azure from mobile? :: Yes, with the Azure mobile app and Cloud Shell.
 What is a resource? :: One manageable item in Azure, such as a VM or storage account. A service is the offering a resource is created from.

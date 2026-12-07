@@ -46,7 +46,7 @@ Can an abstract method be private? :: No, it must be at least protected so a chi
 What does internal mean? :: Visible only inside the same assembly.
 Default access of a class member? :: private. A top-level type defaults to internal.
 What is boxing and unboxing? :: Boxing wraps a value type in an object on the heap. Unboxing extracts it back with a cast.
-Which is explicit, boxing or unboxing? :: Unboxing needs an explicit cast. Boxing is implicit.
+~~ duplicate, kept as: What is boxing and unboxing? Which is explicit? Is it good for (book-dotnet-02-types-strings-flow-and-exceptions.md)
 Are boxing and unboxing costly? :: Yes. They allocate and copy, adding GC pressure, so avoid them in hot paths (use generics).
 ~~ duplicate, kept as: string and StringBuilder: difference and use (book-dotnet-02-types-strings-flow-and-exceptions.md)
 When use StringBuilder? :: When concatenating many times in loops. For a few joins, plain strings or interpolation are fine.
@@ -81,7 +81,7 @@ How do you pass values to methods? :: By value (a copy), by reference with ref o
 How to return multiple values? :: Tuples, out parameters, or a small class or record.
 out versus ref? :: ref needs the variable initialised first. out need not be, but the method must assign it.
 What is params? :: Lets a method take a variable number of arguments as an array.
-What are optional and named parameters? :: Optional ones have defaults so callers may skip them. Named ones let callers pass arguments by name in any order.
+~~ duplicate, kept as: What are params, optional and named parameters? (book-dotnet-04-methods-delegates-and-keywords.md)
 ~~ duplicate, kept as: What are extension methods? (book-dotnet-04-methods-delegates-and-keywords.md)
 What is a delegate? :: A type-safe reference to a method. It enables callbacks and is the basis of events.
 What is a multicast delegate? :: One delegate holding several methods that all run when it is invoked.

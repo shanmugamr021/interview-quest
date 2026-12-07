@@ -42,14 +42,14 @@ What are DbContext and DbSet? :: DbContext is the session with the database and 
 What is Web API? :: A framework to build HTTP services that return JSON or XML for many kinds of clients.
 Web API advantages over WCF? :: Lightweight, uses plain HTTP and REST, simpler configuration and works with any client.
 Main HTTP verbs? :: GET read, POST create, PUT replace, PATCH partial update, DELETE remove.
-REST API versus Web API? :: REST is an architectural style. Web API is Microsoft's framework to build such services.
+~~ duplicate, kept as: REST, RESTful and Web API: difference (book-dotnet-06-web-api-and-rest.md)
 What are REST constraints? :: Stateless, client-server, cacheable, uniform interface and layered. A service following them is RESTful.
 Can WCF be RESTful? :: Yes, through WebHttpBinding and webHttp, but Web API is simpler.
 How do you consume Web API from MVC? :: Call it with HttpClient from the server, or with JavaScript (fetch or AJAX) from the page.
 ~~ duplicate, kept as: Web API and MVC controller: difference (book-dotnet-06-web-api-and-rest.md)
 Authentication options for Web API? :: Basic, API key, token (JWT, OAuth) and certificates.
 What is basic authentication? :: Sends a base64 user:password header on each request, so it must only be used over HTTPS.
-What is API key authentication? :: The client sends a secret key in a header or query to identify itself.
+~~ duplicate, kept as: What are Basic and API key authentication? (book-dotnet-06-web-api-and-rest.md)
 What is token-based authentication? :: The client logs in once, gets a signed token and sends it with later requests instead of credentials.
 ~~ duplicate, kept as: What is a JWT? (security1-web.md)
 What are the three parts of a JWT? :: Header, payload and signature, separated by dots.

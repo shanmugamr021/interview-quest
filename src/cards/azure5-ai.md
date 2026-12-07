@@ -37,5 +37,5 @@ How do you handle 429 errors from Azure OpenAI? :: Respect the retry-after heade
 Name Azure AI services beyond OpenAI. :: AI Vision (image analysis, OCR), Document Intelligence (forms and invoices), Speech (speech to text, text to speech), Language (sentiment, entities, PII) and Translator.
 What is Document Intelligence? :: Extracts text, key-value pairs and tables from documents with prebuilt models (invoice, receipt, ID) or custom-trained models.
 Classification versus regression versus clustering? :: Classification predicts a category, regression predicts a number, clustering groups unlabelled data. Classic AI-900 machine learning types.
-What is Azure Machine Learning? :: A platform to train, track, deploy and monitor machine learning models, including AutoML and designer pipelines.
+~~ duplicate, kept as: What is Azure Machine Learning and how does it work? (book-azure-13-ai-services.md)
 How do you use GitHub Copilot or Claude well as a developer? :: Give clear context, ask for small changes, review and test all output, ask for explanations, and never paste secrets or confidential data.

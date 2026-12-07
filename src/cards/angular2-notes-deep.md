@@ -66,4 +66,4 @@ What are NgRx selectors and effects? :: Selectors read slices of state. Effects 
 What is content projection? :: Passing outside markup into a component through <ng-content> slots.
 What is a host element? :: The element a component's selector creates, styled or bound with :host and host bindings.
 What are common RxJS operators? :: map, filter, switchMap, mergeMap, concatMap, debounceTime, distinctUntilChanged, catchError and take.
-switchMap versus mergeMap versus concatMap? :: switchMap cancels the previous inner call. mergeMap runs them in parallel. concatMap runs them in order.
+~~ duplicate, kept as: switchMap, mergeMap, concatMap, exhaustMap (book-angular-16-advanced-rxjs-http-and-routing.md)

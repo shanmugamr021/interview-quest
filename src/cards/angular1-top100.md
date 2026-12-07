@@ -14,8 +14,8 @@ Role of angular.json? :: Holds project, build, serve and test configuration for 
 ~~ duplicate, kept as: What is the difference between JIT and AOT? (book-angular-01-angular-basics.md)
 ~~ duplicate, kept as: What is a component? (book-angular-01-angular-basics.md)
 ~~ duplicate, kept as: What are the selector and template? (book-angular-01-angular-basics.md)
-What is a module and app.module.ts? :: An NgModule groups related components, directives and services. app.module.ts is the root module.
-How does an Angular app start? :: index.html contains <app-root>. main.ts bootstraps the root module, which renders the root component into that tag.
+~~ duplicate, kept as: What is a module (NgModule) and app.module.ts? (book-angular-01-angular-basics.md)
+~~ duplicate, kept as: How does an Angular app load and start? (book-angular-01-angular-basics.md)
 ~~ duplicate, kept as: What is a bootstrapped module and component? (book-angular-01-angular-basics.md)
 ~~ duplicate, kept as: What is data binding? (book-angular-02-data-binding-and-templates.md)
 What is interpolation? :: {{ value }} shows a component value in the template.

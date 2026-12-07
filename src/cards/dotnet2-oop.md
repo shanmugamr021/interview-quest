@@ -6,7 +6,7 @@ source: .NET Interview Questions Part II (reworded)
 Class versus struct? :: A class is a reference type on the heap, supports inheritance and can be null. A struct is a value type, copied on assignment and suited to small data.
 ~~ duplicate, kept as: What is operator overloading? (book-dotnet-01-c-and-oop-basics.md)
 Can you call a base method without creating an instance? :: Only if it is static, or you call it through an instance of a derived class.
-Virtual versus pure virtual (abstract) functions? :: A virtual method has a default body that children may override. An abstract method has no body and children must implement it.
+~~ duplicate, kept as: What are virtual and pure virtual functions? (book-dotnet-01-c-and-oop-basics.md)
 Which OOP concept exposes only what is needed? :: Encapsulation.
 Must you always create objects from a class? :: No. Static members are used straight from the class.
 Early versus late binding? :: Early binding resolves members at compile time. Late binding resolves them at runtime, for example through reflection or dynamic.

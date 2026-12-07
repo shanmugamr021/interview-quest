@@ -18,7 +18,7 @@ Risk of function code inside the main app? :: Tight coupling and the whole app s
 Store credentials for SQL in a function? :: Key Vault with managed identity, never in code.
 ~~ duplicate, kept as: How do you run a function every day at 9 AM? (book-azure-22-quick-scenarios-serverless-and-storage.md)
 Can a function return JSON? :: Yes, an HTTP trigger can return any content type.
-Serverless billing benefit? :: Pay only for executions and resources used, nothing when idle.
+~~ duplicate, kept as: What is the billing benefit of serverless functions? (book-azure-22-quick-scenarios-serverless-and-storage.md)
 Logic Apps versus Functions in error handling? :: Logic Apps have built-in retries and run-after settings. Functions need code or retry policies.
 ~~ duplicate, kept as: Can a Logic App call a Function? (book-azure-22-quick-scenarios-serverless-and-storage.md)
 Quick automation on a queue message? :: A Queue-triggered Function.

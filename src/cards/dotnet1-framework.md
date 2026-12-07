@@ -3,7 +3,7 @@ track: dotnet
 order: 11
 source: .NET Interview Questions Part I (reworded)
 
-Main components of .NET? :: The runtime (CLR), the base class library, language compilers and the app models on top.
+~~ duplicate, kept as: What are the main components of .NET Framework? (book-dotnet-04-methods-delegates-and-keywords.md)
 What is an assembly? :: The compiled unit (DLL or EXE) with code, metadata and a manifest. It can be private or shared (strong-named).
 What is the GAC? :: The machine-wide store for shared strong-named assemblies in .NET Framework. .NET Core does not use it.
 ~~ duplicate, kept as: What is reflection? (book-dotnet-04-methods-delegates-and-keywords.md)
