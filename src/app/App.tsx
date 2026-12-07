@@ -6,6 +6,7 @@ import { AboutView } from '../features/help/AboutView'
 import { HelpView } from '../features/help/HelpView'
 import { HomeView } from '../features/home/HomeView'
 import { NotesView } from '../features/notes/NotesView'
+import { BooksView } from '../features/books/BooksView'
 import { PlayView } from '../features/play/PlayView'
 import { ProfileView } from '../features/profile/ProfileView'
 import { ProgressView } from '../features/progress/ProgressView'
@@ -28,6 +29,7 @@ const PAGES: Record<View, () => React.JSX.Element> = {
   review: ReviewView,
   code: ProgramsView,
   notes: NotesView,
+  books: BooksView,
   progress: ProgressView,
   profile: ProfileView,
   help: HelpView,
