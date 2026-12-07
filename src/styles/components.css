@@ -351,3 +351,7 @@ a.button.primary { background: var(--accent); border-color: var(--accent); color
   .pdf-toolbar { gap: 6px; }
   .pdf-zoom { margin-left: auto; }
 }
+
+.sync-pill { cursor: pointer; color: var(--muted); white-space: nowrap; }
+.sync-pill:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) { .sync-pill { font-size: 12px; padding: 4px 8px; } }
