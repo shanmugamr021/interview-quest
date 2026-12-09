@@ -1,38 +1,42 @@
 import { useState, type ReactNode } from 'react'
 import { SideMenu } from '../components/ui/SideMenu'
-import { Bar } from '../components/ui/Bar'
 import { SyncError, SyncPill } from '../features/sync/SyncNotice'
 import { ThemePicker } from '../theme/ThemePicker'
 import { UserSwitcher } from '../features/profile/UserSwitcher'
-import { levelInfo, useProgress } from '../game/store'
-import { NAV, type View } from './views'
+import { useProgress } from '../game/store'
+import { GROUPS, NAV, type View } from './views'
 
 /** Top bar (streak, level, XP) + navigation + page container. */
 export function Shell({ view, onNavigate, children }: { view: View; onNavigate: (v: View) => void; children: ReactNode }) {
   const p = useProgress()
-  const lvl = levelInfo(p.xp)
+  const group = GROUPS.find(g => g.views.includes(view)) ?? GROUPS[0]
   const [menu, setMenu] = useState(false)
   return (
     <div className="shell">
       <header className="topbar">
         <button className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open menu">☰</button>
-        <button className="brand" onClick={() => onNavigate('home')}>🎯 Interview Quest</button>
+        <button className="brand" onClick={() => onNavigate('home')}>Interview Quest</button>
+        <nav className="nav" aria-label="Main">
+          {GROUPS.map(g => (
+            <button key={g.id} className={group.id === g.id ? 'active' : ''} aria-current={group.id === g.id ? 'page' : undefined} onClick={() => onNavigate(g.views[0])}>
+              {g.label}
+            </button>
+          ))}
+        </nav>
         <div className="hud">
-          <span className="pill" title="Day streak">🔥 {p.streak.count}</span>
-          <span className="pill">Lv {lvl.level} · {lvl.title}</span>
-          <Bar variant="xpbar" pct={lvl.pct} title={`${lvl.into} / ${lvl.span} XP`} />
+          <span className="small muted" title="Day streak">{p.streak.count} day streak</span>
           <SyncPill />
           <ThemePicker />
           <UserSwitcher />
         </div>
       </header>
-      <nav className="nav">
-        {NAV.map(n => (
-          <button key={n.id} className={view === n.id ? 'active' : ''} aria-current={view === n.id ? 'page' : undefined} onClick={() => onNavigate(n.id)}>
-            <span>{n.icon}</span> {n.label}
-          </button>
-        ))}
-      </nav>
+      {group.views.length > 1 && (
+        <nav className="subnav" aria-label="Section">
+          {group.views.map(v => (
+            <button key={v} className={view === v ? 'active' : ''} onClick={() => onNavigate(v)}>{NAV.find(n => n.id === v)?.label}</button>
+          ))}
+        </nav>
+      )}
       <SideMenu open={menu} view={view} onNavigate={onNavigate} onClose={() => setMenu(false)} />
       <SyncError />
       <main className="main">{children}</main>

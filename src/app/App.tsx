@@ -17,7 +17,6 @@ import { QuizRunner } from '../features/quiz/QuizRunner'
 import { ResultView } from '../features/quiz/ResultView'
 import { LearnView } from '../features/learn/LearnView'
 import { TracksView } from '../features/tracks/TracksView'
-import { SpaceBackground } from '../features/three/SpaceBackground'
 import { useAutoResume } from '../features/sync/useAutoResume'
 import { Shell } from './Shell'
 import type { View } from './views'
@@ -42,7 +41,6 @@ export default function App() {
   return (
     <LoginGate>
     <QuizProvider>
-      <SpaceBackground />
       <Router />
       <RewardLayer />
     </QuizProvider>

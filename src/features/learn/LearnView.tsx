@@ -74,7 +74,7 @@ function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
   const rate = (known: boolean) => { markKnown(q.id, known); onIndex(index + 1) }
 
   return (
-    <div className="stack">
+    <div className="stack in-chapter">
       <div className="row-between">
         <button className="link-btn" onClick={onList}>‹ All chapters</button>
         <span className="muted small">{TRACK_META[c.track]?.title} · Chapter {c.n} of {list.length}</span>
