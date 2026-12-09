@@ -6,6 +6,7 @@ import { ITEMS as ALL, ITEMS } from '../../content/loader'
 import { markKnown, useProgress } from '../../game/store'
 import { matchesKind, type Kind } from '../../lib/kind'
 import { shuffle } from '../../lib/random'
+import { SwipeCard } from '../../components/ui/SwipeCard'
 import { Flashcard } from './Flashcard'
 import { PageTitle } from '../../components/ui/PageTitle'
 
@@ -37,7 +38,12 @@ export function FlashcardsView() {
       </TrackFilter>
       <p className="muted small">{p.known.length} cards known · card {deck.length ? (i % deck.length) + 1 : 0} of {deck.length} <HelpTip id="flashOptions" /></p>
       {q ? (
-        <Flashcard key={q.id + i} q={q} onRate={known => { markKnown(q.id, known); setI(x => x + 1) }} />
+        <>
+          <SwipeCard key={q.id + i} enter={null} canNext canPrev={i > 0} onSwipe={d => setI(x => x + (d === 'next' ? 1 : -1))}>
+            <Flashcard q={q} onRate={known => { markKnown(q.id, known); setI(x => x + 1) }} />
+          </SwipeCard>
+          <p className="muted small">Swipe left for the next card, right to go back.</p>
+        </>
       ) : (
         <p className="card">🎉 You know every card in this deck. Untick “Hide known” to revise.</p>
       )}

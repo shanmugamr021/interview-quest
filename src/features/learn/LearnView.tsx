@@ -3,6 +3,7 @@ import { PageTitle } from '../../components/ui/PageTitle'
 import { TRACK_META } from '../../content/loader'
 import { markKnown, useProgress } from '../../game/store'
 import { CHAPTER_BY_ID, chapterProgress, chaptersOf, firstOpenChapter, loadPos, savePos, trackIds, type Chapter } from '../../lib/path'
+import { SwipeCard } from '../../components/ui/SwipeCard'
 import { Flashcard } from '../flashcards/Flashcard'
 
 /** Learn: pick a track, see its chapters in book order, and read them one after another. */
@@ -95,7 +96,9 @@ function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
       ) : (
         <>
           <p className="muted small">Question {index + 1} of {c.items.length}</p>
-          <Flashcard key={q.id} q={q} onRate={rate} />
+          <SwipeCard key={q.id} enter={null} canNext canPrev={index > 0} onSwipe={d => onIndex(index + (d === 'next' ? 1 : -1))}>
+            <Flashcard q={q} onRate={rate} />
+          </SwipeCard>
           <div className="btns">
             <button disabled={index === 0} onClick={() => onIndex(index - 1)}>‹ Previous</button>
             <button onClick={() => onIndex(index + 1)}>Skip ›</button>
