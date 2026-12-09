@@ -4,6 +4,7 @@ import './styles/tokens.css'
 import './styles/themes.css'
 import './styles/components.css'
 import './styles/editorial.css'
+import './styles/portfolio.css'
 import App from './app/App'
 
 // After a new deploy, a tab (or a cached index.html) may ask for old chunk names that no longer exist.

@@ -23,12 +23,12 @@ export function HomeView() {
     <div className="stack home">
       <header>
         <p className="eyebrow">Today</p>
-        <h1>Vanakkam, {PROFILE.name}</h1>
+        <h1>Vanakkam, <span className="mark">{PROFILE.name}</span></h1>
         <p className="muted">{overall.done} of {overall.total} topics done · {p.streak.count} day streak</p>
       </header>
 
       {chapter && (
-        <section className="continue">
+        <section className="continue" data-n={chapter.n}>
           <p className="eyebrow">Continue where you stopped</p>
           <h2>{TRACK_META[chapter.track]?.title} · Chapter {chapter.n}</h2>
           <p className="muted">{chapter.title}</p>

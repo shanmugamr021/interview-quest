@@ -1,6 +1,7 @@
-export type ThemeId = 'aurora' | 'gold' | 'neon' | 'emerald' | 'crimson' | 'frost'
+export type ThemeId = 'aurora' | 'gold' | 'neon' | 'emerald' | 'crimson' | 'frost' | 'ink'
 
 export const THEMES: { id: ThemeId; name: string; dark: boolean; swatch: [string, string, string] }[] = [
+  { id: 'ink', name: 'Ink and Amber (light)', dark: false, swatch: ['#fdfbf7', '#f5b21b', '#17140f'] },
   { id: 'aurora', name: 'Aurora', dark: true, swatch: ['#0b0e1a', '#8b7bff', '#38d6ff'] },
   { id: 'gold', name: 'Royal Gold', dark: true, swatch: ['#0c0a07', '#e8b84a', '#ff8f3d'] },
   { id: 'neon', name: 'Neon Cyber', dark: true, swatch: ['#07060f', '#19d8f0', '#ff2bd6'] },
@@ -9,8 +10,8 @@ export const THEMES: { id: ThemeId; name: string; dark: boolean; swatch: [string
   { id: 'frost', name: 'Frost (light)', dark: false, swatch: ['#eef3fb', '#2f6fed', '#7c3aed'] },
 ]
 
-const KEY = 'interview-quest-theme-v1'
-const DEFAULT: ThemeId = 'aurora'
+const KEY = 'interview-quest-theme-v2'
+const DEFAULT: ThemeId = 'ink'
 
 export function savedTheme(): ThemeId {
   try {

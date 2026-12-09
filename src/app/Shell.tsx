@@ -4,6 +4,7 @@ import { SyncError, SyncPill } from '../features/sync/SyncNotice'
 import { ThemePicker } from '../theme/ThemePicker'
 import { UserSwitcher } from '../features/profile/UserSwitcher'
 import { useProgress } from '../game/store'
+import { ScrollProgress, SectionCounter } from '../components/ui/ScrollMarks'
 import { GROUPS, NAV, type View } from './views'
 
 /** Top bar (streak, level, XP) + navigation + page container. */
@@ -13,9 +14,11 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
   const [menu, setMenu] = useState(false)
   return (
     <div className="shell">
+      <ScrollProgress />
+      <SectionCounter n={GROUPS.indexOf(group) + 1} total={GROUPS.length} label={group.label} />
       <header className="topbar">
         <button className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open menu">☰</button>
-        <button className="brand" onClick={() => onNavigate('home')}>Interview Quest</button>
+        <button className="brand" onClick={() => onNavigate('home')}><span className="logo">Q</span>Interview Quest<i>.</i></button>
         <nav className="nav" aria-label="Main">
           {GROUPS.map(g => (
             <button key={g.id} className={group.id === g.id ? 'active' : ''} aria-current={group.id === g.id ? 'page' : undefined} onClick={() => onNavigate(g.views[0])}>

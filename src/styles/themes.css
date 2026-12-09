@@ -61,3 +61,14 @@
   --shadow: 0 12px 30px -14px rgb(30 60 120 / 0.35); --scrim: rgb(14 24 48 / 0.6);
   --bg-art: radial-gradient(900px 500px at 10% -10%, #9bbcff66, transparent 60%), radial-gradient(800px 500px at 100% 0%, #c9b6ff55, transparent 55%);
 }
+
+:root[data-theme='ink'] {
+  color-scheme: light;
+  --bg: #fdfbf7; --surface: #ffffff; --surface-2: #f6f0e4; --border: #e6dcc6;
+  --text: #17140f; --muted: #6b6458;
+  --accent: #f5b21b; --accent-2: #d99a0b; --accent-soft: #fbeccb; --on-accent: #17140f;
+  --ok: #1f9d63; --ok-soft: #dff3e8; --bad: #d6403a; --bad-soft: #fbe1df;
+  --orb-1: #f5b21b; --orb-2: #17140f; --orb-3: #1f9d63; --orb-4: #d99a0b; --orb-5: #d6403a; --orb-6: #8a6d3b;
+  --code-bg: #17140f; --code-text: #f7efe0;
+  --bg-art: none; --scrim: rgb(23 20 15 / 0.55); --sheen: transparent; --glow: transparent;
+}

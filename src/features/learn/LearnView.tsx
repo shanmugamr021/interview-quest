@@ -79,7 +79,7 @@ function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
         <button className="link-btn" onClick={onList}>‹ All chapters</button>
         <span className="muted small">{TRACK_META[c.track]?.title} · Chapter {c.n} of {list.length}</span>
       </div>
-      <h1 className="chapter-title">Chapter {c.n}: {c.title}</h1>
+      <h1 className="chapter-title" data-n={c.n}>Chapter {c.n}: <span className="mark">{c.title}</span></h1>
       <div className="chapter-nav muted small">
         {prev ? <button className="link-btn" onClick={() => onChapter(prev, 0)}>‹ Before: {prev.title}</button> : <span>Start of {TRACK_META[c.track]?.title}</span>}
         {next ? <button className="link-btn" onClick={() => onChapter(next)}>After: {next.title} ›</button> : <span>Last chapter</span>}
