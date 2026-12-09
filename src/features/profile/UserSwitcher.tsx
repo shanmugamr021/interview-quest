@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { signOut, useUser } from '../../auth/auth'
 import { goTo } from '../../lib/navigate'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
+import { updateUserSettings, useUserSettings } from '../../lib/settings'
 
 /** Account chip in the top bar: shows the Google account and offers Sign out. */
 export function UserSwitcher() {
   const user = useUser()
+  const { revealRequired } = useUserSettings()
   const [open, setOpen] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -31,6 +33,18 @@ export function UserSwitcher() {
         <div className="user-pop" role="menu">
           <p><b>{user.name}</b></p>
           <p className="muted small">{user.email}</p>
+          <label className="user-setting">
+            <input
+              type="checkbox"
+              checked={revealRequired}
+              onChange={e => updateUserSettings({ revealRequired: e.target.checked })}
+            />
+            <span>
+              <b>Reveal answer button</b>
+              <small className="muted">Hide card answers until clicked</small>
+            </span>
+          </label>
+          <button role="menuitem" onClick={() => { setOpen(false); goTo('profile') }}>Profile &amp; settings</button>
           <button role="menuitem" onClick={() => { setOpen(false); goTo('help') }}>Help</button>
           <button role="menuitem" onClick={() => { setOpen(false); goTo('about') }}>About</button>
           <button role="menuitem" onClick={() => { setOpen(false); setConfirming(true) }}>Sign out</button>

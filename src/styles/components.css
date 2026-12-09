@@ -200,6 +200,12 @@ code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px
 .login-btn { min-height: 44px; }
 .user-pop p { margin: 0; }
 .user-pop > button { text-align: left; background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; color: var(--text); }
+.user-setting { display: flex; align-items: flex-start; gap: 8px; padding: 8px 4px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 2px 0; cursor: pointer; font-size: 13px; }
+.user-setting input { margin-top: 3px; }
+.user-setting span { display: grid; gap: 2px; }
+.user-setting-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.user-setting-row input { margin-top: 4px; }
+.user-setting-row p { margin: 2px 0 0; }
 img.avatar { object-fit: cover; }
 .confirm-card { max-width: 380px; }
 .confirm-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }

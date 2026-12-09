@@ -6,6 +6,7 @@ import { WhereBar } from '../../components/ui/WhereBar'
 import type { Question } from '../../content/questions'
 import { recordReview, today, XP } from '../../game/store'
 import { afterReview, intervalFor, type ReviewState } from '../../lib/srs'
+import { useUserSettings } from '../../lib/settings'
 
 interface Item { q: Question; r: ReviewState }
 export interface RoundStats { remembered: number; forgot: number }
@@ -16,9 +17,11 @@ const days = (n: number) => (n === 1 ? 'tomorrow' : `in ${n} days`)
 export function ReviewSession({ items, onDone }: { items: Item[]; onDone: (stats: RoundStats) => void }) {
   const [queue, setQueue] = useState(items)
   const [shown, setShown] = useState(false)
+  const { revealRequired } = useUserSettings()
   const [stats, setStats] = useState<RoundStats>({ remembered: 0, forgot: 0 })
   const cur = queue[0]
   if (!cur) return null
+  const isShown = shown || !revealRequired
 
   const answer = (remembered: boolean) => {
     recordReview(cur.q.id, remembered)
@@ -36,9 +39,9 @@ export function ReviewSession({ items, onDone }: { items: Item[]; onDone: (stats
       <div className="row-between"><span className="muted small">{queue.length} left in this round</span><button className="link-btn" onClick={() => onDone(stats)}>End round</button></div>
       <div className="card review-card elite" key={cur.q.id + queue.length}>
         <TrackTag q={cur.q} withTopic />
-        <WhereBar q={cur.q} links={shown} />
+        <WhereBar q={cur.q} links={isShown} />
         <h2><Markdown>{cur.q.question}</Markdown></h2>
-        {!shown ? (
+        {!isShown ? (
           <>
             <p className="muted">Try to recall the answer first, then check.</p>
             <button className="primary" onClick={() => setShown(true)}>Show answer</button>
