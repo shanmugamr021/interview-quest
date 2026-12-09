@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { TRACK_META } from '../../content/loader'
-import { markKnown, useProgress } from '../../game/store'
+import { markKnown, useProgress, type Progress } from '../../game/store'
+import { chapterLeft, chapterMinutes, fmtTime, loadHours, saveHours, sum } from '../../lib/time'
 import { CHAPTER_BY_ID, chapterProgress, chaptersOf, firstOpenChapter, loadPos, savePos, trackIds, type Chapter } from '../../lib/path'
 import { SwipeCard } from '../../components/ui/SwipeCard'
 import { Flashcard } from '../flashcards/Flashcard'
@@ -13,6 +14,7 @@ export function LearnView() {
   const [track, setTrack] = useState(() => (saved && CHAPTER_BY_ID.get(saved.chapterId)?.track) || trackIds()[0])
   const [open, setOpen] = useState<{ id: string; index: number } | null>(() => (saved && CHAPTER_BY_ID.has(saved.chapterId) ? { id: saved.chapterId, index: saved.index } : null))
   const chapters = chaptersOf(track)
+  const [hours, setHours] = useState(loadHours)
   const here = firstOpenChapter(p, track)
 
   const go = (c: Chapter, index?: number) => {
@@ -39,6 +41,7 @@ export function LearnView() {
           </button>
         ))}
       </div>
+      <TimePlan chapters={chapters} p={p} hours={hours} onHours={h => { saveHours(h); setHours(h) }} />
       {here && <button className="primary" onClick={() => go(here)}>Continue: Chapter {here.n}, {here.title}</button>}
       <ol className="chapter-list">
         {chapters.map(c => {
@@ -49,7 +52,7 @@ export function LearnView() {
                 <span className="chapter-n">{c.n}</span>
                 <span className="chapter-main">
                   <strong>{c.title}</strong>
-                  <span className="muted small">{pr.done} of {pr.total} done{here?.id === c.id ? ' · you are here' : ''}</span>
+                  <span className="muted small">{pr.done} of {pr.total} done · ≈ {fmtTime(chapterMinutes(c))}{pr.done > 0 && pr.done < pr.total ? ` (${fmtTime(chapterLeft(p, c))} left)` : ''}{here?.id === c.id ? ' · you are here' : ''}</span>
                   <span className="bar"><span style={{ width: `${pr.pct}%` }} /></span>
                 </span>
               </button>
@@ -77,7 +80,7 @@ function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
     <div className="stack in-chapter">
       <div className="row-between">
         <button className="link-btn" onClick={onList}>‹ All chapters</button>
-        <span className="muted small">{TRACK_META[c.track]?.title} · Chapter {c.n} of {list.length}</span>
+        <span className="muted small">{TRACK_META[c.track]?.title} · Chapter {c.n} of {list.length} · ≈ {fmtTime(chapterLeft(p, c) || chapterMinutes(c))}</span>
       </div>
       <h1 className="chapter-title" data-n={c.n}>Chapter {c.n}: <span className="mark">{c.title}</span></h1>
       <div className="chapter-nav muted small">
@@ -105,6 +108,25 @@ function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+/** Total time for a track, what is left, and how many days that is at the chosen hours per day. */
+function TimePlan({ chapters, p, hours, onHours }: { chapters: Chapter[]; p: Progress; hours: number; onHours: (h: number) => void }) {
+  const total = sum(chapters, chapterMinutes)
+  const left = sum(chapters, c => chapterLeft(p, c))
+  const days = Math.ceil(left / 60 / hours)
+  return (
+    <div className="card time-plan">
+      <div><strong>{fmtTime(total)}</strong><span className="muted small"> whole track · {chapters.length} chapters</span></div>
+      <div><strong>{fmtTime(left)}</strong><span className="muted small"> still to do</span></div>
+      <div className="time-days">
+        <span className="muted small">At</span>
+        {[1, 2, 3, 4].map(h => <button key={h} className={h === hours ? 'primary' : ''} onClick={() => onHours(h)}>{h} h/day</button>)}
+        <span><strong>{left ? `${days} day${days === 1 ? '' : 's'}` : 'all done'}</strong></span>
+      </div>
+      <p className="muted small">Estimates: quiz 1.5 min, note 4 min, coding problem 20 / 30 / 45 min (easy / medium / hard).</p>
     </div>
   )
 }

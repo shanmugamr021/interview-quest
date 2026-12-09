@@ -1,6 +1,6 @@
 # DSA (AlgoDaily)
 order: 22
-part: 1. Arrays and strings
+part: Arrays and strings
 
 ## P: Fizz Buzz
 level: easy

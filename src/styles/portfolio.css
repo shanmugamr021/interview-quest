@@ -135,3 +135,10 @@ input, select, textarea { border-radius: var(--r) !important; }
   .section-counter b { display: inline-block; animation: tick .4s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes tick { from { opacity: 0; transform: translateY(8px); } }
 }
+
+/* time plan */
+.time-plan { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding: 16px 20px; }
+.time-plan strong { font-size: 1.25rem; }
+.time-plan .time-days { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.time-plan .time-days button { padding: 4px 12px; }
+.time-plan > p { flex-basis: 100%; margin: 0; }

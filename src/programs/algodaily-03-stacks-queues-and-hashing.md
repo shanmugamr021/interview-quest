@@ -1,6 +1,6 @@
 # DSA (AlgoDaily)
 order: 24
-part: 3. Stacks, queues and hashing
+part: Stacks, queues and hashing
 
 ## P: Next Greater Element in a Circular Array
 level: medium
