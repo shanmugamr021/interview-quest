@@ -71,11 +71,26 @@ const RULES: Record<string, [RegExp, string][]> = {
     [/linq|group|select|where|aggregate|join|flatten/i, 'LINQ'],
     [/salary|employee|nth|rank|join|query|table|sql|index|duplicate rows|delete|pivot|running total/i, 'SQL queries'],
   ],
+  dsa: [
+    [/tree|bst|trie|ancestor|diameter|traversal|inorder|preorder|postorder/i, 'Trees & tries'],
+    [/graph|bfs|dfs|dijkstra|shortest|spanning|topological|island/i, 'Graphs'],
+    [/dp|dynamic programming|knapsack|memo|climb|coin|subsequence/i, 'Dynamic programming'],
+    [/linked list|node|cycle|lru|reverse list/i, 'Linked lists'],
+    [/stack|queue|monotonic|parenthes|histogram/i, 'Stacks & queues'],
+    [/heap|priority|kth|median/i, 'Heaps & greedy'],
+    [/binary search|sorted|peak|rotated|upper bound/i, 'Binary search'],
+    [/hash|anagram|subarray|prefix|sliding window|two pointer/i, 'Hashing & arrays'],
+    [/bit|xor|set bit|power of/i, 'Bit manipulation'],
+    [/recursion|backtrack|permut|subset|n-queen/i, 'Recursion & backtracking'],
+    [/sort|merge|quick|inversion/i, 'Sorting'],
+    [/matrix|grid|spiral|2d/i, 'Matrices'],
+    [/string|palindrome|prefix|suffix|pattern/i, 'Strings'],
+  ],
 }
 
 /** Subtopic used when no rule matches, so the column stays meaningful for basics. */
 const DEFAULTS: Record<string, string> = {
-  dotnet: '.NET platform', react: 'React fundamentals', azure: 'Cloud fundamentals', angular: 'Angular fundamentals', sql: 'SQL fundamentals', 'system-design': 'Design fundamentals',
+  dotnet: '.NET platform', react: 'React fundamentals', azure: 'Cloud fundamentals', angular: 'Angular fundamentals', sql: 'SQL fundamentals', 'system-design': 'Design fundamentals', dsa: 'DSA fundamentals',
 }
 
 const pretty = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -86,6 +101,6 @@ export function subtopicOf(q: Question): string {
   const own = `${q.question} ${q.tags.join(' ')}`
   const hit = rules.find(([re]) => re.test(own)) ?? rules.find(([re]) => re.test((q.explanation ?? '').slice(0, 200)))
   if (hit) return hit[1]
-  const tag = q.tags.find(t => t !== 'program' && t !== 'flashcard')
+  const tag = q.tags.find(t => t !== 'program' && t !== 'flashcard' && t !== 'book' && t !== 'dsa')
   return tag ? pretty(tag) : (DEFAULTS[q.track] ?? 'Other')
 }

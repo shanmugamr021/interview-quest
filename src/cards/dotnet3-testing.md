@@ -1,6 +1,6 @@
-# Testing: xUnit, Moq, integration and frontend tests
+# Testing, Git and delivery
 track: dotnet
-order: 31
+order: 50
 source: written for senior full-stack interviews
 
 What is the test pyramid? :: Many fast unit tests at the base, fewer integration tests in the middle and a few end-to-end tests on top. Fast feedback with enough confidence that parts work together.

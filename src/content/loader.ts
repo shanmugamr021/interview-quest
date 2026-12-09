@@ -38,10 +38,9 @@ export const TRACK_META: Record<string, { title: string; icon: string; order: nu
   sql: { title: 'SQL Server', icon: '🗄️', order: 5 },
   'system-design': { title: 'System Design & Lead', icon: '🏗️', order: 6 },
   coding: { title: 'Coding Programs', icon: '💻', order: 7 },
-  dsa: { title: 'DSA (Scaler)', icon: '🧩', order: 8 },
+  dsa: { title: 'DSA', icon: '🧩', order: 8 },
   pyscaler: { title: 'Python (Scaler)', icon: '🐍', order: 9 },
   sqlscaler: { title: 'SQL (Scaler)', icon: '🗃️', order: 10 },
-  algodaily: { title: 'DSA (AlgoDaily)', icon: '📐', order: 11 },
 }
 
 const files = import.meta.glob('./**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>

@@ -19,7 +19,8 @@ function parseProgram(path: string, raw: string): Program[] {
   const slug = path.split('/').pop()!.replace(/\.md$/, '')
   const text = raw.replace(/\r\n/g, '\n')
   const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
-  const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'Programs'
+  const rawTopic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'Programs'
+  const topic = slug.startsWith('book-dsa') || slug.startsWith('algodaily') ? 'DSA' : rawTopic
   const part = text.match(/^part:\s*(.+)$/m)?.[1].trim()
   const parts = text.split(/^## (~?)P: /m).slice(1) // [flag, block, flag, block, ...]
   return Array.from({ length: parts.length / 2 }, (_, i) => ({ removed: parts[i * 2] === '~', block: parts[i * 2 + 1], i })).filter(x => !x.removed).map(({ block, i }) => {
@@ -38,7 +39,7 @@ function parseProgram(path: string, raw: string): Program[] {
     const difficulty = (['easy', 'medium', 'hard'].includes(meta.level) ? meta.level : 'medium') as Program['difficulty']
     return {
       id: `${slug}-${String(i + 1).padStart(2, '0')}`,
-      track: slug.startsWith('book-dsa') ? 'dsa' : slug.startsWith('book-python') ? 'pyscaler' : slug.startsWith('book-sql') ? 'sqlscaler' : slug.startsWith('algodaily') ? 'algodaily' : 'coding',
+      track: slug.startsWith('book-dsa') || slug.startsWith('algodaily') ? 'dsa' : slug.startsWith('book-python') ? 'pyscaler' : slug.startsWith('book-sql') ? 'sqlscaler' : 'coding',
       topic,
       level: difficulty === 'hard' ? 'expert' : 'advanced',
       question: title,

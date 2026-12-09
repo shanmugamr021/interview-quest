@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Markdown } from '../../components/Markdown'
 import type { Program } from '../../content/programs'
 import { markKnown, XP, useProgress } from '../../game/store'
+import { SourceTags } from '../../components/ui/Tags'
 
 const COLOR = { easy: 'tag ok', medium: 'tag', hard: 'tag expert' } as const
 
@@ -14,6 +15,7 @@ export function ProgramCard({ p, open, onToggle }: { p: Program; open: boolean; 
       <button className="program-head" aria-expanded={open} onClick={onToggle}>
         <span>{solved ? '✅' : '⬜'}</span>
         <strong className="grow">{p.question}</strong>
+        <SourceTags tags={p.tags} />
         <span className={COLOR[p.difficulty]}>{p.difficulty}</span>
         <span aria-hidden="true">{open ? '▾' : '▸'}</span>
       </button>

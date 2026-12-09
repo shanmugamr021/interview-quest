@@ -1,6 +1,6 @@
-# C# and OOP basics
+# Methods, delegates and keywords
 track: dotnet
-order: 10
+order: 43
 source: .NET Interview Questions Part I (reworded)
 
 ~~ duplicate, kept as: What is C#? How is it different from .NET? (book-dotnet-01-c-and-oop-basics.md)

@@ -6,7 +6,7 @@ import { AnswerBox } from './AnswerBox'
 import { ReaderFooter } from './ui/ReaderFooter'
 import { SwipeCard } from './ui/SwipeCard'
 import { TiltCard } from './ui/TiltCard'
-import { TrackTag } from './ui/Tags'
+import { SourceTags, TrackTag } from './ui/Tags'
 import { WhereBar } from './ui/WhereBar'
 
 interface Nav { index: number; total: number; onStep: (delta: 1 | -1) => void }
@@ -35,7 +35,7 @@ export function QuestionModal({ q, onClose, nav }: { q: Question; onClose: () =>
           <SwipeCard key={q.id} enter={enter} canNext={canNext} canPrev={canPrev} onSwipe={step}>
             <TiltCard className="elite elite-card" max={4}>
               <header className="elite-head">
-                <TrackTag q={q} withTopic />
+                <div className="q-meta"><TrackTag q={q} withTopic /><SourceTags tags={q.tags} /></div>
                 <div className="btns">
                   <button className="icon-btn" aria-label="Bookmark" onClick={() => toggleBookmark(q.id)}>{p.bookmarks.includes(q.id) ? '★' : '☆'}</button>
                   <button className="icon-btn" aria-label="Close" onClick={onClose}>✕</button>

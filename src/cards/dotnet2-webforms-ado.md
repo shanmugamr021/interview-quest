@@ -1,6 +1,6 @@
-# Web Forms and ADO.NET, deeper
+# Advanced: EF Core and SQL
 track: dotnet
-order: 24
+order: 49
 source: .NET Interview Questions Part II (reworded)
 
 ~~ duplicate, kept as: What is the base class? What is Response.Output.Write? (book-dotnet-05-threading-and-async.md)

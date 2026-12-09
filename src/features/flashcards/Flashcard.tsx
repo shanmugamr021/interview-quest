@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnswerBox } from '../../components/AnswerBox'
 import { Markdown } from '../../components/Markdown'
-import { LevelTag, TrackTag } from '../../components/ui/Tags'
+import { LevelTag, SourceTags, TrackTag } from '../../components/ui/Tags'
 import { TiltCard } from '../../components/ui/TiltCard'
 import type { Question } from '../../content/loader'
 import { XP } from '../../game/store'
@@ -12,7 +12,7 @@ export function Flashcard({ q, onRate }: { q: Question; onRate: (known: boolean)
   const [flipped, setFlipped] = useState(false)
   return (
     <TiltCard className="flash card elite">
-      <div className="q-meta"><TrackTag q={q} withTopic /><LevelTag level={q.level} /></div>
+      <div className="q-meta"><TrackTag q={q} withTopic /><SourceTags tags={q.tags} /><LevelTag level={q.level} /></div>
       <WhereBar q={q} links={flipped} />
       <h2><Markdown>{q.question}</Markdown></h2>
       {!flipped ? (

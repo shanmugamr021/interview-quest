@@ -10,7 +10,7 @@ function parseCards(path: string, raw: string): Question[] {
   const slug = path.split('/').pop()!.replace(/\.md$/, '')
   const text = raw.replace(/\r\n/g, '\n')
   const order = Number(text.match(/^order:\s*(\d+)/m)?.[1] ?? 100)
-  const topic = text.match(/^# (.+)$/m)?.[1].trim() ?? 'General'
+  const topic = (text.match(/^# (.+)$/m)?.[1].trim() ?? 'General').replace(/^Book\s*·\s*/, '')
   const track = text.match(/^track:\s*(.+)$/m)?.[1].trim() ?? 'dotnet'
   const extraTags = (text.match(/^tags:\s*(.+)$/m)?.[1] ?? '').split(',').map(t => t.trim()).filter(Boolean)
   type Card = { front: string; back: string; extra: string[] }

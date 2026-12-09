@@ -7,34 +7,15 @@ import { CHAPTER_BY_ID, chapterProgress, chaptersOf, loadPos, savePos, trackIds,
 import { SwipeCard } from '../../components/ui/SwipeCard'
 import { Flashcard } from '../flashcards/Flashcard'
 
-type Source = 'all' | 'book' | 'curated'
-const SOURCES: { id: Source; label: string }[] = [
-  { id: 'all', label: 'Everything' },
-  { id: 'book', label: '📖 From my books' },
-  { id: 'curated', label: 'Curated & quiz' },
-]
-
-const matchesSource = (c: Chapter, s: Source) => s === 'all' || (s === 'book' ? c.isBook : !c.isBook)
-
 /** Learn: pick a track, see its chapters in book order, and read them one after another. */
 export function LearnView() {
   const p = useProgress()
   const saved = loadPos()
   const [track, setTrack] = useState(() => (saved && CHAPTER_BY_ID.get(saved.chapterId)?.track) || trackIds()[0])
-  const [source, setSource] = useState<Source>('all')
   const [open, setOpen] = useState<{ id: string; index: number } | null>(() => (saved && CHAPTER_BY_ID.has(saved.chapterId) ? { id: saved.chapterId, index: saved.index } : null))
-  const allChapters = chaptersOf(track)
-  const chapters = allChapters.filter(c => matchesSource(c, source))
+  const chapters = chaptersOf(track)
   const [hours, setHours] = useState(loadHours)
   const here = chapters.find(c => chapterProgress(p, c).done < c.items.length) ?? chapters[chapters.length - 1]
-
-  const changeSource = (s: Source) => {
-    setSource(s)
-    if (!chaptersOf(track).some(c => matchesSource(c, s))) {
-      const next = trackIds().find(id => chaptersOf(id).some(c => matchesSource(c, s)))
-      if (next) setTrack(next)
-    }
-  }
 
   const go = (c: Chapter, index?: number) => {
     const i = index ?? Math.max(0, c.items.findIndex(q => !p.known.includes(q.id) && !(p.questions[q.id]?.correct)))
@@ -53,20 +34,12 @@ export function LearnView() {
     <div className="stack">
       <PageTitle tip="learn">Learn</PageTitle>
       <p className="muted">Go chapter by chapter, in the same order as your book. Each chapter shows what comes before and after.</p>
-      <div className="chips">
-        {SOURCES.map(s => (
-          <button key={s.id} className={source === s.id ? 'chip on' : 'chip'} onClick={() => changeSource(s.id)}>{s.label}</button>
-        ))}
-      </div>
       <div className="btns" role="tablist">
-        {trackIds().map(t => {
-          const hasAny = chaptersOf(t).some(c => matchesSource(c, source))
-          return (
-            <button key={t} role="tab" aria-selected={t === track} disabled={!hasAny && t !== track} className={t === track ? 'primary' : ''} onClick={() => setTrack(t)}>
-              {TRACK_META[t]?.icon} {TRACK_META[t]?.title ?? t}
-            </button>
-          )
-        })}
+        {trackIds().map(t => (
+          <button key={t} role="tab" aria-selected={t === track} className={t === track ? 'primary' : ''} onClick={() => setTrack(t)}>
+            {TRACK_META[t]?.icon} {TRACK_META[t]?.title ?? t}
+          </button>
+        ))}
       </div>
       <TimePlan chapters={chapters} p={p} hours={hours} onHours={h => { saveHours(h); setHours(h) }} />
       {here && <button className="primary" onClick={() => go(here)}>Continue: Chapter {here.n}, {here.title}</button>}
@@ -78,7 +51,12 @@ export function LearnView() {
               <button className={`card chapter-row${here?.id === c.id ? ' here' : ''}`} onClick={() => go(c)}>
                 <span className="chapter-n">{c.n}</span>
                 <span className="chapter-main">
-                  <strong>{c.title} {c.isBook && <span className="tag">📖 Book</span>}</strong>
+                  <strong>
+                    {c.title}{' '}
+                    {c.items.some(q => q.tags.includes('book')) && <span className="tag">📖 Book</span>}
+                    {c.items.some(q => q.tags.includes('scaler')) && <span className="tag">Scaler</span>}
+                    {c.items.some(q => q.tags.includes('algodaily')) && <span className="tag">AlgoDaily</span>}
+                  </strong>
                   <span className="muted small">{pr.done} of {pr.total} done · ≈ {fmtTime(chapterMinutes(c))}{pr.done > 0 && pr.done < pr.total ? ` (${fmtTime(chapterLeft(p, c))} left)` : ''}{here?.id === c.id ? ' · you are here' : ''}</span>
                   <span className="bar"><span style={{ width: `${pr.pct}%` }} /></span>
                 </span>

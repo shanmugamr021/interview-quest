@@ -1,6 +1,6 @@
-# .NET runtime, GC and threading
+# C# and OOP basics
 track: dotnet
-order: 11
+order: 40
 source: .NET Interview Questions Part I (reworded)
 
 ~~ duplicate, kept as: What are the main components of .NET Framework? (book-dotnet-04-methods-delegates-and-keywords.md)

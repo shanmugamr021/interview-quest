@@ -1,5 +1,5 @@
 import { TRACK_META, type Question } from '../../content/loader'
-import { StatusIcon } from '../../components/ui/Tags'
+import { SourceTags, StatusIcon } from '../../components/ui/Tags'
 import { useProgress } from '../../game/store'
 import { kindOf } from '../../lib/kind'
 import { KIND_LABEL, levelOf, type SortKey } from '../../lib/notesMeta'
@@ -63,6 +63,7 @@ export function NotesTable({ rows, sort, desc, onSort, onOpen }: Props) {
                 <td className="c-status"><StatusIcon p={p} id={q.id} /></td>
                 <td className="c-question">
                   {plain(q.question)}
+                  {' '}<SourceTags tags={q.tags} />
                   {p.bookmarks.includes(q.id) && <span title="Bookmarked"> ★</span>}
                   {q.hasDiagram && <span title="Has diagram"> 📊</span>}
                 </td>

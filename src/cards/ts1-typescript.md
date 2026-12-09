@@ -1,14 +1,14 @@
-# TypeScript and advanced JavaScript
+# TypeScript
 track: react
-order: 30
+order: 54
 source: written for React and Angular interviews
 
-What is TypeScript? :: A typed superset of JavaScript that compiles to JavaScript. Types are checked at compile time and erased at runtime.
+~~ duplicate, kept as: What is TypeScript? How is it different from JavaScript? (book-react-15-typescript.md)
 `interface` versus `type`? :: Both describe shapes. Interfaces can be merged and extended, which suits public object contracts. Type aliases can also express unions, tuples and mapped types.
 What is a union type? :: A value that is one of several types: `type Id = string | number`. Narrow it with `typeof`, `in` or a discriminant before use.
-What is a discriminated union? :: Union members share a literal field: `type Shape = { kind: 'circle'; r: number } | { kind: 'square'; size: number }`. A switch on `kind` narrows the type safely.
+~~ duplicate, kept as: What is a discriminated union and why use it in state? (book-react-19-advanced-server-rendering-security-and-t.md)
 `any` versus `unknown`? :: `any` turns off checking. `unknown` accepts anything but forces you to narrow before use, so it is the safe choice for untrusted data.
-What is `never`? :: A type with no values, for functions that never return and for exhaustiveness checks: `const x: never = shape` errors if a case is missing.
+~~ duplicate, kept as: What are any, enum, void and never? (book-react-15-typescript.md)
 What are generics? :: Type parameters that keep functions and types reusable while type-safe: `function first<T>(a: T[]): T | undefined`.
 What are generic constraints? :: `<T extends { id: string }>` limits what T can be, so you can use `t.id` inside.
 What does `keyof` do? :: Produces a union of a type's property names: `keyof User` is `'id' | 'name'`.
@@ -26,20 +26,20 @@ What does `strict` mode enable? :: `strictNullChecks`, `noImplicitAny`, strict f
 How do you type React props and events? :: `function Button({ label, onClick }: { label: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void })`.
 How do you type `useState` with null? :: `const [user, setUser] = useState<User | null>(null);`
 How do you type a custom hook that returns a tuple? :: Return `as const` or annotate: `function useToggle(): [boolean, () => void]`.
-Explain the JavaScript event loop. :: The call stack runs synchronous code. When empty, all microtasks run (promise callbacks, queueMicrotask), then one macrotask (timers, I/O, events), then rendering, and it repeats.
+~~ duplicate, kept as: How does the event loop work? (book-react-24-javascript-core-asked-in-every-front-end.md)
 Output order: `setTimeout(() => log(1)); Promise.resolve().then(() => log(2)); log(3);`? :: 3, 2, 1. Sync code first, then the microtask (promise), then the macrotask (timer).
-What is a closure? :: A function that remembers variables from the scope where it was created, even after that scope finished. Used for private state, factories and callbacks.
+~~ duplicate, kept as: What are scope and closure? (book-react-24-javascript-core-asked-in-every-front-end.md)
 Classic closure bug with `var` in a loop? :: `for (var i = 0; i < 3; i++) setTimeout(() => log(i))` logs 3, 3, 3 because `var` shares one variable. `let` creates a new binding per iteration and logs 0, 1, 2.
-What is hoisting? :: Declarations move to the top of their scope. `var` is hoisted as undefined, functions are fully hoisted, `let`/`const` are hoisted but in the temporal dead zone until declared.
+~~ duplicate, kept as: What is hoisting? What is the temporal dead zone? (book-react-24-javascript-core-asked-in-every-front-end.md)
 How does `this` work in JavaScript? :: It depends on how a function is called: method call (the object), plain call (undefined in strict mode), `new` (the new object), `call/apply/bind` (explicit). Arrow functions take `this` from the enclosing scope.
 ~~ duplicate, kept as: What is the difference between == and ===? (book-react-24-javascript-core-asked-in-every-front-end.md)
 ~~ duplicate, kept as: What is prototypal inheritance? (book-react-24-javascript-core-asked-in-every-front-end.md)
 ~~ duplicate, kept as: Shallow copy and deep copy: difference (book-react-24-javascript-core-asked-in-every-front-end.md)
 What are `Promise.all`, `allSettled`, `race` and `any`? :: all: all succeed or first failure rejects. allSettled: waits for all with statuses. race: first to settle. any: first to succeed.
 What is debouncing versus throttling? :: Debounce runs once after events stop for a delay (search box). Throttle runs at most once per interval (scroll handler).
-What are ES modules? :: `import`/`export` syntax with static structure, which enables tree shaking and lazy loading with dynamic `import()`.
+~~ duplicate, kept as: What are ES modules? Named and default exports (book-react-24-javascript-core-asked-in-every-front-end.md)
 ~~ duplicate, kept as: What are optional chaining and nullish coalescing? (book-react-24-javascript-core-asked-in-every-front-end.md)
-What are `map`, `filter` and `reduce`? :: Array methods that return a transformed array, a subset and a single accumulated value, without mutating the original.
+~~ duplicate, kept as: map, filter, reduce and forEach: when each? (book-react-24-javascript-core-asked-in-every-front-end.md)
 What is immutability and why does React care? :: Creating new objects instead of changing existing ones. React compares references to detect changes, so mutation can skip re-renders.
 What are WeakMap and WeakRef? :: Collections and references that do not keep objects alive, useful for caches keyed by objects without memory leaks.
 What is a generator function? :: `function*` that can pause with `yield` and resume, producing values lazily. Async generators combine with `for await`.

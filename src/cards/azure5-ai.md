@@ -1,6 +1,6 @@
-# Azure AI, generative AI and AI-200 topics
+# AI services
 track: azure
-order: 31
+order: 52
 source: written for AI-900/AI-901/AI-200 study and AI-assisted development questions
 
 What is generative AI? :: Models that create new content (text, code, images) from a prompt, based on patterns learned from large training data.
@@ -15,7 +15,7 @@ Zero-shot versus few-shot prompting? :: Zero-shot gives only instructions. Few-s
 What does temperature control? :: Randomness. Low (0 to 0.3) for factual, repeatable answers. Higher for creative variety.
 What is a hallucination? :: A confident but wrong answer. Reduce it with grounding (RAG), instructions to say "I don't know", citations and lower temperature.
 ~~ duplicate, kept as: What is RAG? (book-azure-16-containers-ai-data-and-configuration.md)
-What are embeddings? :: Numeric vectors representing meaning. Similar texts have close vectors, which enables semantic search.
+~~ duplicate, kept as: What are embeddings and vector search? (book-azure-16-containers-ai-data-and-configuration.md)
 What is a vector database or vector index? :: A store that finds nearest vectors quickly. Options: Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector.
 What is chunking in RAG? :: Splitting documents into smaller passages (with overlap) before embedding, so search returns focused, relevant text within token limits.
 What is hybrid search? :: Combining keyword (BM25) and vector search, often with semantic re-ranking, for better relevance than either alone.

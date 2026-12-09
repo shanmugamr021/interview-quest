@@ -1,6 +1,6 @@
 # Modern C# and .NET 8/9
 track: dotnet
-order: 30
+order: 54
 source: written for senior .NET interviews (C# 10 to 13, .NET 8 and 9)
 
 ~~ duplicate, kept as: What are records and nullable reference types? (book-dotnet-09-design-patterns.md)

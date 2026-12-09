@@ -1,6 +1,6 @@
-# Containers, Kubernetes, CI/CD and Git
+# DevOps, CI/CD and infrastructure as code
 track: azure
-order: 30
+order: 48
 source: written for senior full-stack and Azure interviews
 
 What is a container? :: A lightweight, isolated process packaged with its app and dependencies, sharing the host OS kernel. Starts in seconds and runs the same everywhere.
@@ -24,15 +24,15 @@ What is a namespace in Kubernetes? :: A logical partition of a cluster for teams
 What is Helm? :: A package manager for Kubernetes: charts are templated manifests with values per environment.
 AKS versus Azure Container Apps versus App Service? :: AKS: full Kubernetes control, more operations work. Container Apps: serverless containers with Dapr and KEDA, no cluster to manage. App Service: simplest PaaS for web apps.
 ~~ duplicate, kept as: What is Azure Container Registry? (book-azure-16-containers-ai-data-and-configuration.md)
-What is CI/CD? :: Continuous Integration builds and tests every change. Continuous Delivery keeps the main branch releasable and deploys automatically to environments, with approvals for production.
+~~ duplicate, kept as: What is a CI/CD pipeline? (book-azure-09-devops-ci-cd-and-infrastructure-as-code.md)
 Azure DevOps pipeline building blocks? :: Pipeline → stages → jobs → steps (tasks or scripts). Use templates for reuse, variable groups for settings and environments with approvals for deployments.
 What is a multi-stage YAML pipeline? :: One YAML file with build, test and deploy stages per environment, versioned with the code.
 How do you keep secrets in pipelines? :: Variable groups linked to Key Vault, secret variables, service connections with workload identity federation instead of stored passwords.
 ~~ duplicate, kept as: What is workload identity federation? (book-azure-19-advanced-security-identity-and-network.md)
 ~~ duplicate, kept as: What is Infrastructure as Code? (book-azure-09-devops-ci-cd-and-infrastructure-as-code.md)
 ARM versus Bicep versus Terraform? :: ARM is verbose JSON. Bicep is a cleaner language that compiles to ARM, Azure only. Terraform works across clouds and keeps a state file.
-Blue-green versus canary deployment? :: Blue-green switches all traffic between two identical environments (fast rollback). Canary sends a small share of traffic to the new version first, then increases it.
-What are App Service deployment slots? :: Staging slots you deploy and warm up, then swap with production with no downtime. Swap back to roll back.
+~~ duplicate, kept as: What are blue green, canary and rolling deployments? (book-azure-17-advanced-compute-and-architecture.md)
+~~ duplicate, kept as: What are deployment slots? (book-azure-03-compute-services.md)
 What are feature flags? :: Switches that turn features on per user or environment without redeploying (Azure App Configuration). Separate deploy from release.
 GitHub Actions versus Azure Pipelines? :: Both are YAML CI/CD. Actions is tightly integrated with GitHub and has a big marketplace. Azure Pipelines integrates with Boards, Artifacts and has mature release approvals.
 Git merge versus rebase? :: Merge keeps history and adds a merge commit. Rebase replays your commits on top of another branch for a linear history. Never rebase shared public branches.
