@@ -3,7 +3,7 @@ import { AnswerBox } from '../../components/AnswerBox'
 import { Markdown } from '../../components/Markdown'
 import { TrackTag } from '../../components/ui/Tags'
 import { WhereBar } from '../../components/ui/WhereBar'
-import type { Question } from '../../content/loader'
+import type { Question } from '../../content/questions'
 import { recordReview, today, XP } from '../../game/store'
 import { afterReview, intervalFor, type ReviewState } from '../../lib/srs'
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Markdown } from '../../components/Markdown'
-import type { Question } from '../../content/loader'
+import type { Question } from '../../content/questions'
 import { shuffle } from '../../lib/random'
 
 /** Options in random order; reports the ORIGINAL option index on choose. */

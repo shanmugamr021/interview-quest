@@ -1,4 +1,4 @@
-import { ITEMS, TRACK_META, type Question } from '../content/loader'
+import { ALL_QUESTIONS, TRACK_META, type Question } from '../content/questions'
 import { isComplete, type Progress } from '../game/store'
 
 /** One chapter = all items of one topic in one track, in study order. Chapters follow the book order. */
@@ -14,7 +14,7 @@ export interface Chapter {
 const clean = (t: string) => t.replace(/^Book\s*·\s*/, '')
 
 const byTrack = new Map<string, Chapter[]>()
-for (const q of ITEMS) {
+for (const q of ALL_QUESTIONS) {
   const list = byTrack.get(q.track) ?? []
   let ch = list[list.length - 1]
   const key = q.part ?? q.topic

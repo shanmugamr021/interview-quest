@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import { PROGRAMS } from '../../content/programs'
+import { ALL_QUESTIONS, PROGRAM_QUESTIONS as PROGRAMS } from '../../content/questions'
 import { useProgress } from '../../game/store'
 import { ProgramCard } from './ProgramCard'
 import { PageTitle } from '../../components/ui/PageTitle'
 
 const RANK = { easy: 0, medium: 1, hard: 2 } as const
 // Within a topic: easy first, then medium, then hard (stable, so book order is kept inside each level).
-const ORDERED = PROGRAMS.map((p, i) => ({ p, i })).sort((a, b) => RANK[a.p.difficulty] - RANK[b.p.difficulty] || a.i - b.i).map(x => x.p)
+const ORDERED = PROGRAMS.map((p, i) => ({ p, i })).sort((a, b) => RANK[a.p.difficulty ?? 'medium'] - RANK[b.p.difficulty ?? 'medium'] || a.i - b.i).map(x => x.p)
 const firstOrder = (t: string) => Math.min(...PROGRAMS.filter(p => p.topic === t).map(p => p.order ?? 100))
 const TOPICS = [...new Set(PROGRAMS.map(p => p.topic))].sort((a, b) => firstOrder(a) - firstOrder(b))
 // Book topics are split into parts ("Day 12"), picked from a dropdown so the chips stay short.
@@ -34,7 +34,7 @@ export function ProgramsView() {
   return (
     <div className="stack">
       <PageTitle tip="programs">Programs</PageTitle>
-      <p className="muted small">{solved} of {PROGRAMS.length} solved. Try each one on paper first, then reveal the solution.</p>
+      <p className="muted small">{solved} of {PROGRAMS.length} coding problems solved ({ALL_QUESTIONS.length} total questions in library). Try each one on paper first, then reveal the solution.</p>
       <input className="search" placeholder="Search programs…" value={query} onChange={e => setQuery(e.target.value)} />
       {!query && (
         <div className="chips">

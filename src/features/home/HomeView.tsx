@@ -1,9 +1,9 @@
 import { PROFILE } from '../../content/profile'
-import { QUESTIONS, TRACKS } from '../../content/loader'
+import { QUIZ_QUESTIONS as QUESTIONS, TRACKS } from '../../content/questions'
 import { XP, overallCompletion, today, trackCompletion, useProgress, weakQuestions } from '../../game/store'
 import { goTo } from '../../lib/navigate'
 import { CHAPTER_BY_ID, firstOpenChapter, loadPos, savePos, trackIds } from '../../lib/path'
-import { TRACK_META } from '../../content/loader'
+import { TRACK_META } from '../../content/questions'
 import { useQuiz } from '../quiz/QuizContext'
 import { DailyQuests } from './DailyQuests'
 import { RecentBadges } from './RecentBadges'
@@ -24,7 +24,7 @@ export function HomeView() {
       <header>
         <p className="eyebrow">Today</p>
         <h1>Vanakkam, <span className="mark">{PROFILE.name}</span></h1>
-        <p className="muted">{overall.done} of {overall.total} topics done · {p.streak.count} day streak</p>
+        <p className="muted">{overall.done} of {overall.total} questions done · {p.streak.count} day streak</p>
       </header>
 
       {chapter && (

@@ -1,5 +1,5 @@
 import pages from '../content/bookPages.json'
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 import { goTo } from './navigate'
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()

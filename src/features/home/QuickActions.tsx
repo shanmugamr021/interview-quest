@@ -1,4 +1,4 @@
-import { QUESTIONS, TRACKS } from '../../content/loader'
+import { QUIZ_QUESTIONS as QUESTIONS, TRACKS } from '../../content/questions'
 import { XP, today, trackCompletion, useProgress, weakQuestions } from '../../game/store'
 import { ActionCard } from '../../components/ui/ActionCard'
 import { useQuiz } from '../quiz/QuizContext'

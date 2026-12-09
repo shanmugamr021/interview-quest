@@ -1,4 +1,4 @@
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 
 export type Kind = 'all' | 'quiz' | 'card' | 'program'
 

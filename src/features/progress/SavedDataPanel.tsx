@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { HelpTip } from '../../components/ui/HelpTip'
-import { QUESTION_BY_ID } from '../../content/loader'
+import { QUESTION_BY_ID } from '../../content/questions'
 import { folderUrl, resumeSync, useSyncState } from '../../game/driveSync'
 import { levelInfo, overallCompletion, useProgress } from '../../game/store'
 import { kindOf } from '../../lib/kind'

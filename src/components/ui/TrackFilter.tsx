@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { QUESTIONS, TRACKS } from '../../content/loader'
+import { QUIZ_QUESTIONS as QUESTIONS, TRACKS } from '../../content/questions'
 
 /** Chip row to pick "All" or one track. Extra chips (toggles) can be passed as children. */
 export function TrackFilter({ value, onChange, quizOnly, hasItems, children }: { value: string; onChange: (track: string) => void; quizOnly?: boolean; hasItems?: (track: string) => boolean; children?: ReactNode }) {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PageTitle } from '../../components/ui/PageTitle'
-import { TRACK_META } from '../../content/loader'
+import { TRACK_META } from '../../content/questions'
 import { markKnown, useProgress, type Progress } from '../../game/store'
 import { chapterLeft, chapterMinutes, fmtTime, loadHours, saveHours, sum } from '../../lib/time'
 import { CHAPTER_BY_ID, chapterProgress, chaptersOf, loadPos, savePos, trackIds, type Chapter } from '../../lib/path'
@@ -121,10 +121,11 @@ function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
 function TimePlan({ chapters, p, hours, onHours }: { chapters: Chapter[]; p: Progress; hours: number; onHours: (h: number) => void }) {
   const total = sum(chapters, chapterMinutes)
   const left = sum(chapters, c => chapterLeft(p, c))
+  const qCount = sum(chapters, c => c.items.length)
   const days = Math.ceil(left / 60 / hours)
   return (
     <div className="card time-plan">
-      <div><strong>{fmtTime(total)}</strong><span className="muted small"> whole track · {chapters.length} chapters</span></div>
+      <div><strong>{fmtTime(total)}</strong><span className="muted small"> whole track · {chapters.length} chapters · {qCount} questions</span></div>
       <div><strong>{fmtTime(left)}</strong><span className="muted small"> still to do</span></div>
       <div className="time-days">
         <span className="muted small">At</span>

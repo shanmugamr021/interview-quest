@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { QuestionModal } from '../../components/QuestionModal'
 import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
-import { ITEMS, type Question } from '../../content/loader'
+import { ALL_QUESTIONS, type Question } from '../../content/questions'
 import { useProgress } from '../../game/store'
 import { matchesKind, type Kind } from '../../lib/kind'
 import { compareBy, levelOf, statusOf, type SortKey } from '../../lib/notesMeta'
@@ -30,7 +30,7 @@ export function NotesView() {
   const patch = (x: Partial<NotesFilterState>) => setF(s => ({ ...s, ...x }))
 
   const inScope = (q: Question) => (track === 'all' || q.track === track) && matchesKind(q, kind)
-  const scope = useMemo(() => ITEMS.filter(inScope), [track, kind]) // eslint-disable-line react-hooks/exhaustive-deps
+  const scope = useMemo(() => ALL_QUESTIONS.filter(inScope), [track, kind]) // eslint-disable-line react-hooks/exhaustive-deps
   const topics = useMemo(() => unique(scope.map(q => q.topic)), [scope])
   const subtopics = useMemo(() => unique(scope.filter(q => f.topic === 'all' || q.topic === f.topic).map(subtopicOf)).sort(), [scope, f.topic])
   const levels = useMemo(() => unique(scope.map(levelOf).filter(l => l !== '—')), [scope])
@@ -67,12 +67,12 @@ export function NotesView() {
       <PageTitle tip="notes">Notes & search</PageTitle>
       <input className="search" placeholder="Search questions, tags, notes…" value={query} onChange={e => setQuery(e.target.value)} />
       <KindFilter value={kind} onChange={changeKind} />
-      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={changeTrack}>
+      <TrackFilter hasItems={t => ALL_QUESTIONS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={changeTrack}>
         <button className={onlyStarred ? 'chip on' : 'chip'} onClick={() => setOnlyStarred(b => !b)}>★ Bookmarks ({p.bookmarks.length})</button>
       </TrackFilter>
       <NotesFilters value={f} onChange={patch} topics={topics} subtopics={subtopics} levels={levels} />
       <p className="muted small">
-        {rows.length} of {ITEMS.length} results {filtered && <button className="link-btn" onClick={reset}>Clear all filters</button>}
+        {rows.length} of {ALL_QUESTIONS.length} questions {filtered && <button className="link-btn" onClick={reset}>Clear all filters</button>}
       </p>
       <NotesTable rows={pageRows} sort={f.sort} desc={f.desc} onSort={onSort} onOpen={setReading} />
       {rows.length > 0 && <Pager page={cur} pages={pages} onPage={goPage} size={size} sizes={SIZES} onSize={n => { setSize(n); setPage(1) }} />}

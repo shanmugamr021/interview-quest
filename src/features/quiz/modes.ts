@@ -1,4 +1,4 @@
-import { QUESTIONS, TRACK_META, type Question } from '../../content/loader'
+import { QUIZ_QUESTIONS as QUESTIONS, TRACK_META, type Question } from '../../content/questions'
 import { isComplete, today, weakQuestions, type Progress } from '../../game/store'
 import { seededPick, shuffle } from '../../lib/random'
 

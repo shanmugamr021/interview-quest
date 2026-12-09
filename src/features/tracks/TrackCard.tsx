@@ -1,6 +1,6 @@
 import { QuestionList } from '../../components/QuestionList'
 import { Ring } from '../../components/ui/Ring'
-import type { Question, Track } from '../../content/loader'
+import type { Question, Track } from '../../content/questions'
 import { goTo } from '../../lib/navigate'
 import { trackCompletion, useProgress } from '../../game/store'
 import { useQuiz } from '../quiz/QuizContext'
@@ -19,7 +19,7 @@ export function TrackCard({ track, open, onToggle, onRead }: Props) {
         <Ring pct={c.pct} />
         <div className="grow">
           <h2>{track.icon} {track.title} {p.bossWins.includes(track.id) && <span title="Boss defeated">🐉✓</span>}</h2>
-          <p className="muted">{c.done} complete · {c.seen} attempted · {track.questions.length} items{quizCount ? ` (${quizCount} quiz)` : ''} · {track.topics.join(' · ')}</p>
+          <p className="muted">{c.done} complete · {c.seen} attempted · {track.questions.length} questions{quizCount ? ` (${quizCount} quiz)` : ''} · {track.topics.join(' · ')}</p>
         </div>
         {quizCount > 0 ? (
           <div className="btns">

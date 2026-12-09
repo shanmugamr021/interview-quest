@@ -1,4 +1,4 @@
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 import { useProgress } from '../game/store'
 import { plain } from '../lib/text'
 import { LevelTag, SourceTags, StatusIcon } from './ui/Tags'

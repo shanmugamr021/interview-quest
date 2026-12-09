@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { TRACKS } from '../../content/loader'
+import { TRACKS } from '../../content/questions'
 import { levelInfo, trackCompletion, useProgress } from '../../game/store'
 import { tokenColor, useThreeScene } from './useThreeScene'
 

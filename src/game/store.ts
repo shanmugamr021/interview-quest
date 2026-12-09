@@ -1,6 +1,6 @@
 // Progress store: lives only in this browser (localStorage). No server, no database.
 import { useSyncExternalStore } from 'react'
-import { ITEMS, QUESTIONS, QUESTION_BY_ID, TRACKS, type Question } from '../content/loader'
+import { ALL_QUESTIONS, QUIZ_QUESTIONS as QUESTIONS, QUESTION_BY_ID, TRACKS, type Question } from '../content/questions'
 import { emitGame } from './events'
 import { activeProfileId, progressKey } from './profiles'
 import { afterReview, firstReview, newer, type ReviewState } from '../lib/srs'
@@ -216,7 +216,7 @@ export function recordReview(id: string, remembered: boolean) {
 
 /** Start one section (track) again: clears its scores, known cards, review schedule and boss win. XP and other sections stay. */
 export function resetSection(trackId: string) {
-  const ids = new Set(ITEMS.filter(q => q.track === trackId).map(q => q.id))
+  const ids = new Set(ALL_QUESTIONS.filter(q => q.track === trackId).map(q => q.id))
   const without = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([id]) => !ids.has(id)))
   save({
     ...state,
@@ -245,15 +245,15 @@ export function claimQuest(id: string, reward: number) {
 export const isComplete = (p: Progress, id: string) => (p.questions[id]?.correct ?? 0) > 0 || p.known.includes(id)
 
 export function trackCompletion(p: Progress, trackId: string) {
-  const qs = ITEMS.filter(q => q.track === trackId)
+  const qs = ALL_QUESTIONS.filter(q => q.track === trackId)
   const done = qs.filter(q => isComplete(p, q.id)).length
   const seen = qs.filter(q => p.questions[q.id] || p.known.includes(q.id)).length
   return { done, seen, total: qs.length, pct: qs.length ? (done / qs.length) * 100 : 0 }
 }
 
 export function overallCompletion(p: Progress) {
-  const done = ITEMS.filter(q => isComplete(p, q.id)).length
-  return { done, total: ITEMS.length, pct: (done / ITEMS.length) * 100 }
+  const done = ALL_QUESTIONS.filter(q => isComplete(p, q.id)).length
+  return { done, total: ALL_QUESTIONS.length, pct: (done / ALL_QUESTIONS.length) * 100 }
 }
 
 export function weakQuestions(p: Progress) {
@@ -276,7 +276,7 @@ export const BADGES: Badge[] = [
   { id: 'ten', name: 'Warming Up', icon: '🔥', desc: 'Complete 10 items', test: p => overallCompletion(p).done >= 10 },
   { id: 'fifty', name: 'Half Century', icon: '🏏', desc: 'Complete 50 items', test: p => overallCompletion(p).done >= 50 },
   { id: 'hundred', name: 'Centurion', icon: '💯', desc: 'Complete 100 items', test: p => overallCompletion(p).done >= 100 },
-  { id: 'all', name: 'Interview Ready', icon: '🏆', desc: 'Complete every question and card', test: p => overallCompletion(p).done >= ITEMS.length },
+  { id: 'all', name: 'Interview Ready', icon: '🏆', desc: 'Complete every question and card', test: p => overallCompletion(p).done >= ALL_QUESTIONS.length },
   { id: 'async-master', name: 'Async Master', icon: '⚡', desc: '80% of the .NET track', test: p => trackDonePct(p, 'dotnet') >= 80 },
   { id: 'hooks-hero', name: 'Hooks Hero', icon: '🪝', desc: '80% of the React track', test: p => trackDonePct(p, 'react') >= 80 },
   { id: 'cloud-native', name: 'Cloud Native', icon: '☁️', desc: '80% of the Azure track', test: p => trackDonePct(p, 'azure') >= 80 },

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ITEMS, TRACKS } from '../../content/loader'
+import { ALL_QUESTIONS, TRACKS } from '../../content/questions'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { resetSection, useProgress } from '../../game/store'
 import { reviewPool } from '../../lib/reviewQueue'
@@ -13,7 +13,7 @@ export function SectionReset() {
     <section className="card stack">
       <h2>Sections</h2>
       <p className="muted small">Start a section from the beginning if you want to learn it again. Your XP and the other sections stay as they are.</p>
-      {TRACKS.filter(t => ITEMS.some(q => q.track === t.id)).map(t => {
+      {TRACKS.filter(t => ALL_QUESTIONS.some(q => q.track === t.id)).map(t => {
         const read = reviewPool(p, t.id).length
         return (
           <div key={t.id} className="row-between">

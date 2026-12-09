@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ALL_QUESTIONS, QUIZ_QUESTIONS } from '../../content/questions'
 import { ActionCard } from '../../components/ui/ActionCard'
 import { TrackFilter } from '../../components/ui/TrackFilter'
 import { XP, useProgress, weakQuestions } from '../../game/store'
@@ -12,11 +13,12 @@ export function PlayView() {
   const { start } = useQuiz()
   const p = useProgress()
   const mistakes = weakQuestions(p).filter(q => track === 'all' || q.track === track).length
+  const poolCount = track === 'all' ? QUIZ_QUESTIONS.length : QUIZ_QUESTIONS.filter(q => q.track === track).length
   return (
     <div className="stack">
       <PageTitle tip="play">Play</PageTitle>
       <TrackFilter value={track} onChange={setTrack} quizOnly />
-      <p className="muted small">Game modes <HelpTip id="modes" /></p>
+      <p className="muted small">Game modes · {poolCount} multiple-choice quiz questions (all {ALL_QUESTIONS.length} questions are in Learn, Flashcards & Library) <HelpTip id="modes" /></p>
       <div className="grid3">
         {MODES.map(m => (
           <ActionCard key={m.id} icon={m.icon} title={m.name} desc={offHint(m.id, track, mistakes) ?? m.desc} onClick={() => start(m.id, track)}

@@ -1,4 +1,4 @@
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 import { Markdown } from './Markdown'
 
 /** Green box showing the correct option. */

@@ -1,4 +1,4 @@
-import { TRACK_META, type Question } from '../../content/loader'
+import { TRACK_META, type Question } from '../../content/questions'
 import { isComplete, type Progress } from '../../game/store'
 
 export const LevelTag = ({ level }: { level: Question['level'] }) => <span className={`tag level-${level}`}>{level}</span>

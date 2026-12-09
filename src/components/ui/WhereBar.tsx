@@ -1,5 +1,5 @@
-import type { Question } from '../../content/loader'
-import { TRACK_META } from '../../content/loader'
+import type { Question } from '../../content/questions'
+import { TRACK_META } from '../../content/questions'
 import { bookPageFor, openInBook } from '../../lib/bookLink'
 import { goTo } from '../../lib/navigate'
 import { savePos, whereIs } from '../../lib/path'

@@ -1,4 +1,4 @@
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 import { isComplete, type Progress } from '../game/store'
 import type { Chapter } from './path'
 

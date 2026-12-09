@@ -1,4 +1,4 @@
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 
 /** Ordered keyword rules per track: the first match names the subtopic. Cards have no tags, so the text decides. */
 const RULES: Record<string, [RegExp, string][]> = {

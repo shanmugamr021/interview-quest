@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { QuestionModal } from '../../components/QuestionModal'
-import { TRACKS, type Question } from '../../content/loader'
+import { TRACKS, type Question } from '../../content/questions'
 import { TrackCard } from './TrackCard'
 import { PageTitle } from '../../components/ui/PageTitle'
 

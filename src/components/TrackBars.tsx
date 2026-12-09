@@ -1,4 +1,4 @@
-import { TRACKS } from '../content/loader'
+import { TRACKS } from '../content/questions'
 import { trackCompletion, useProgress } from '../game/store'
 import { Bar } from './ui/Bar'
 

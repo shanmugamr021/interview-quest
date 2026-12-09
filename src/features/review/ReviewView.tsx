@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ITEMS } from '../../content/loader'
+import { ALL_QUESTIONS } from '../../content/questions'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { TrackFilter } from '../../components/ui/TrackFilter'
 import { useProgress } from '../../game/store'
@@ -22,7 +22,7 @@ export function ReviewView() {
     <div className="stack">
       <PageTitle tip="review">Review</PageTitle>
       <p className="muted small">Everything you have read comes back after 1, 2, 5, 7 and 14 days, then every 30. Remember it and the gap grows, forget it and it starts again tomorrow.</p>
-      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t)} value={track} onChange={t => { setTrack(t); setDone(null) }} />
+      <TrackFilter hasItems={t => ALL_QUESTIONS.some(q => q.track === t)} value={track} onChange={t => { setTrack(t); setDone(null) }} />
       {done && <p className="card">Round finished: {done.remembered} remembered, {done.forgot} to practise again. 🎉</p>}
       <section className="card stack">
         <h2>{due.length ? `${due.length} to review today` : 'Nothing due today'}</h2>

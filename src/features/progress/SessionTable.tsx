@@ -1,4 +1,4 @@
-import { TRACK_META } from '../../content/loader'
+import { TRACK_META } from '../../content/questions'
 import { useProgress } from '../../game/store'
 
 export function SessionTable() {

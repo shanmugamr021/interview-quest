@@ -1,4 +1,4 @@
-import { TRACK_META, type Question } from '../../content/loader'
+import { TRACK_META, type Question } from '../../content/questions'
 import { SourceTags, StatusIcon } from '../../components/ui/Tags'
 import { useProgress } from '../../game/store'
 import { kindOf } from '../../lib/kind'

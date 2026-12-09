@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { HelpTip } from '../../components/ui/HelpTip'
 import { KindFilter } from '../../components/ui/KindFilter'
 import { TrackFilter } from '../../components/ui/TrackFilter'
-import { ITEMS as ALL, ITEMS } from '../../content/loader'
+import { ALL_QUESTIONS } from '../../content/questions'
 import { markKnown, useProgress } from '../../game/store'
 import { matchesKind, type Kind } from '../../lib/kind'
 import { shuffle } from '../../lib/random'
@@ -20,7 +20,7 @@ export function FlashcardsView() {
   // The deck is rebuilt only when the filters change, not when a card is marked known.
   const deck = useMemo(
     () => {
-      const cards = ALL.filter(q => (track === 'all' || q.track === track) && matchesKind(q, kind) && (!hideKnown || !p.known.includes(q.id)))
+      const cards = ALL_QUESTIONS.filter(q => (track === 'all' || q.track === track) && matchesKind(q, kind) && (!hideKnown || !p.known.includes(q.id)))
       return random ? shuffle(cards) : cards
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -32,11 +32,11 @@ export function FlashcardsView() {
     <div className="stack">
       <PageTitle tip="flash">Flashcards</PageTitle>
       <KindFilter value={kind} onChange={k => { setKind(k); setI(0) }} />
-      <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={t => { setTrack(t); setI(0) }}>
+      <TrackFilter hasItems={t => ALL_QUESTIONS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={t => { setTrack(t); setI(0) }}>
         <label className="chip"><input type="checkbox" checked={hideKnown} onChange={e => { setHideKnown(e.target.checked); setI(0) }} /> Hide known</label>
         <label className="chip"><input type="checkbox" checked={random} onChange={e => { setRandom(e.target.checked); setI(0) }} /> 🔀 Shuffle</label>
       </TrackFilter>
-      <p className="muted small">{p.known.length} cards known · card {deck.length ? (i % deck.length) + 1 : 0} of {deck.length} <HelpTip id="flashOptions" /></p>
+      <p className="muted small">{p.known.length} cards known · card {deck.length ? (i % deck.length) + 1 : 0} of {deck.length} ({ALL_QUESTIONS.length} total questions) <HelpTip id="flashOptions" /></p>
       {q ? (
         <>
           <SwipeCard key={q.id + i} enter={null} canNext canPrev={i > 0} onSwipe={d => setI(x => x + (d === 'next' ? 1 : -1))}>

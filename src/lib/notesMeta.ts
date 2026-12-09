@@ -1,5 +1,4 @@
-import type { Program } from '../content/programs'
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 import { isComplete, type Progress } from '../game/store'
 import { kindOf } from './kind'
 import { subtopicOf } from './subtopic'
@@ -15,7 +14,7 @@ const STATUS_RANK: Record<Status, number> = { new: 0, tried: 1, done: 2 }
 /** Quiz: advanced/expert. Program: its own easy/medium/hard. Cards have no level, so a dash. */
 export function levelOf(q: Question): string {
   const kind = kindOf(q)
-  if (kind === 'program') return (q as Program).difficulty
+  if (kind === 'program') return q.difficulty ?? 'medium'
   return kind === 'quiz' ? q.level : '—'
 }
 

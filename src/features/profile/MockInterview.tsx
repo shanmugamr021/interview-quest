@@ -1,5 +1,5 @@
 import { StatusIcon } from '../../components/ui/Tags'
-import { QUESTIONS } from '../../content/loader'
+import { QUIZ_QUESTIONS as QUESTIONS } from '../../content/questions'
 import { PROFILE } from '../../content/profile'
 import { useProgress } from '../../game/store'
 import { plain } from '../../lib/text'

@@ -3,7 +3,7 @@ import { AnswerBox } from '../../components/AnswerBox'
 import { Markdown } from '../../components/Markdown'
 import { LevelTag, SourceTags, TrackTag } from '../../components/ui/Tags'
 import { TiltCard } from '../../components/ui/TiltCard'
-import type { Question } from '../../content/loader'
+import type { Question } from '../../content/questions'
 import { XP } from '../../game/store'
 import { WhereBar } from '../../components/ui/WhereBar'
 

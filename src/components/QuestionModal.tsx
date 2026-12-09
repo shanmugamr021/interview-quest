@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Question } from '../content/loader'
+import type { Question } from '../content/questions'
 import { toggleBookmark, useProgress } from '../game/store'
 import { Markdown } from './Markdown'
 import { AnswerBox } from './AnswerBox'
