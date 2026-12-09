@@ -7,6 +7,7 @@ export interface Chapter {
   track: string
   n: number // 1-based position inside the track
   title: string
+  isBook: boolean
   items: Question[]
 }
 
@@ -20,7 +21,8 @@ for (const q of ITEMS) {
   const id = `${q.track}::${key}`
   const existing = list.find(c => c.id === id)
   if (existing) ch = existing
-  else { ch = { id, track: q.track, n: list.length + 1, title: clean(key), items: [] }; list.push(ch) }
+  else { ch = { id, track: q.track, n: list.length + 1, title: clean(key), isBook: false, items: [] }; list.push(ch) }
+  if (q.tags.includes('book')) ch.isBook = true
   ch.items.push(q)
   byTrack.set(q.track, list)
 }

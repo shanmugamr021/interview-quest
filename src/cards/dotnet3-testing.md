@@ -5,7 +5,7 @@ source: written for senior full-stack interviews
 
 What is the test pyramid? :: Many fast unit tests at the base, fewer integration tests in the middle and a few end-to-end tests on top. Fast feedback with enough confidence that parts work together.
 Unit versus integration versus end-to-end test? :: Unit: one class in isolation with fakes. Integration: real collaborators such as a database or the HTTP pipeline. E2E: the whole system through the UI or public API.
-What is the Arrange-Act-Assert pattern? :: Set up inputs and fakes, call the code under test once, then check the result. It keeps tests readable and focused.
+~~ duplicate, kept as: How do you write a unit test with xUnit and Moq? (book-dotnet-11-testing-git-and-delivery.md)
 xUnit `[Fact]` versus `[Theory]`? :: A Fact is one test case. A Theory runs the same test with data from `[InlineData]`, `[MemberData]` or `[ClassData]`.
 How does xUnit create test classes? :: A new instance per test, so the constructor is setup and `Dispose` is teardown. Shared setup goes in `IClassFixture<T>` or `ICollectionFixture<T>`.
 What is `IAsyncLifetime`? :: An xUnit interface with `InitializeAsync` and `DisposeAsync` for async setup, such as starting a test container.
@@ -17,8 +17,8 @@ What is NSubstitute? :: A mocking library with simpler syntax: `repo.GetAsync(1)
 Why not mock everything? :: Over-mocking couples tests to implementation details, so refactoring breaks tests that should still pass. Mock boundaries (I/O, external services), not your own value objects.
 What is FluentAssertions? :: A library for readable assertions: `result.Should().BeEquivalentTo(expected);`. Gives clear failure messages. (Shouldly is a free alternative.)
 How do you test code that uses `DateTime.Now`? :: Inject `TimeProvider` (or an `IClock`) and use `FakeTimeProvider` in tests to control time.
-How do you integration-test an ASP.NET Core API? :: Use `WebApplicationFactory<Program>` to host the app in memory and call it with `factory.CreateClient()`. Override services with `WithWebHostBuilder`.
-How do you replace the database in integration tests? :: Prefer a real engine in a container with Testcontainers (SQL Server, Postgres). EF Core InMemory or SQLite are faster but behave differently from the real database.
+~~ duplicate, kept as: How do you test an API properly? (book-dotnet-09-design-patterns.md)
+~~ duplicate, kept as: How do you test data access code? (book-dotnet-10-advanced-ef-core-and-sql.md)
 What is Testcontainers? :: A library that starts disposable Docker containers (databases, Redis, brokers) from test code, so integration tests use real dependencies.
 What is Respawn? :: A library that quickly resets database tables between tests without dropping the schema.
 How do you test authorization in integration tests? :: Register a test authentication handler that creates a ClaimsPrincipal from headers, then assert 401/403/200 per role.
@@ -41,4 +41,4 @@ What is Playwright? :: A cross-browser end-to-end testing tool with auto-waiting
 How do tests fit into CI/CD? :: Unit tests on every commit, integration tests on pull requests, E2E and smoke tests after deploy to a test environment. Failing tests block the merge or release.
 What is a smoke test? :: A quick check after deployment that the main paths work (health endpoint, login, one key page).
 What is load testing and which tools? :: Simulating many users to find limits and bottlenecks. Tools: k6, JMeter, Azure Load Testing, NBomber for .NET.
-What is BenchmarkDotNet? :: A .NET micro-benchmarking library that runs code many times, handles warm-up and reports time and allocations. Use it before optimising.
+~~ duplicate, kept as: How do you benchmark C# code correctly? (book-dotnet-09-design-patterns.md)
