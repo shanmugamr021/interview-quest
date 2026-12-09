@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 39
+part: Day 39: Modular arithmetic
 
 ## P: Greatest Common Divisor
 level: easy

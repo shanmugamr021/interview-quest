@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 71
+part: Day 71: Heaps
 
 ## P: Heap Queries
 level: hard

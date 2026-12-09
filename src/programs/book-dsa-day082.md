@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 82
+part: Day 82: Shortest paths and ordering
 
 ## P: Topological Sort
 level: easy

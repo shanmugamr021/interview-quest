@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 51
+part: Day 51: Stack problems
 
 ## P: Double Character Trouble
 level: easy

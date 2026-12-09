@@ -38,7 +38,7 @@ function parseProgram(path: string, raw: string): Program[] {
     const difficulty = (['easy', 'medium', 'hard'].includes(meta.level) ? meta.level : 'medium') as Program['difficulty']
     return {
       id: `${slug}-${String(i + 1).padStart(2, '0')}`,
-      track: 'coding',
+      track: slug.startsWith('book-dsa') ? 'dsa' : slug.startsWith('book-python') ? 'pyscaler' : slug.startsWith('book-sql') ? 'sqlscaler' : slug.startsWith('algodaily') ? 'algodaily' : 'coding',
       topic,
       level: difficulty === 'hard' ? 'expert' : 'advanced',
       question: title,

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 36
+part: Day 36: Bit manipulation problems
 
 ## P: Single Number II
 level: easy

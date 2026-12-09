@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 28
+part: Day 28: Interview problems (repeated on Day 32)
 
 ## P: Max Sum Contiguous Subarray
 level: easy

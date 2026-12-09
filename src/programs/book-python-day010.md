@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 10
+part: Day 10: Tuples and strings
 
 ## P: Low to High - II
 level: easy

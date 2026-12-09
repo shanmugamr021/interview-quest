@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 52
+part: Day 52: Queues
 
 ## P: Queue Using Stacks
 level: easy

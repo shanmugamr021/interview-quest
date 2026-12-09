@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 74
+part: Day 74: Heaps, hashing and windows
 
 ## P: Shaggy and distances
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 45
+part: Day 45: Binary search
 
 ## P: Sorted Insert Position
 level: medium

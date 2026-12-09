@@ -16,10 +16,11 @@ const byTrack = new Map<string, Chapter[]>()
 for (const q of ITEMS) {
   const list = byTrack.get(q.track) ?? []
   let ch = list[list.length - 1]
-  const id = `${q.track}::${q.topic}`
+  const key = q.part ?? q.topic
+  const id = `${q.track}::${key}`
   const existing = list.find(c => c.id === id)
   if (existing) ch = existing
-  else { ch = { id, track: q.track, n: list.length + 1, title: clean(q.topic), items: [] }; list.push(ch) }
+  else { ch = { id, track: q.track, n: list.length + 1, title: clean(key), items: [] }; list.push(ch) }
   ch.items.push(q)
   byTrack.set(q.track, list)
 }
@@ -37,9 +38,9 @@ export interface Where {
   next?: Chapter
 }
 
-export function whereIs(q: Pick<Question, 'track' | 'topic' | 'id'>): Where | null {
+export function whereIs(q: Pick<Question, 'track' | 'topic' | 'id' | 'part'>): Where | null {
   const list = chaptersOf(q.track)
-  const i = list.findIndex(c => c.id === `${q.track}::${q.topic}`)
+  const i = list.findIndex(c => c.id === `${q.track}::${q.part ?? q.topic}`)
   if (i < 0) return null
   const chapter = list[i]
   return { chapter, total: list.length, pos: chapter.items.findIndex(x => x.id === q.id) + 1, prev: list[i - 1], next: list[i + 1] }

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 16
+part: Day 16: Arrays
 
 ## P: Good Pair
 level: easy

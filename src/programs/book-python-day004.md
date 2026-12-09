@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 4
+part: Day 4: Iteration
 
 ## P: From top to down
 level: easy

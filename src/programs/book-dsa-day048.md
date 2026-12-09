@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 48
+part: Day 48: Linked lists
 
 ## P: Print Linked List
 level: easy

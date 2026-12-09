@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 65
+part: Day 65: Linked list problems
 
 ## ~P: Middle element of linked list
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 38
+part: Day 38: Recursion
 
 ## P: Tower of Hanoi
 level: medium

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 80
+part: Day 80: Graph basics
 
 ## P: Path in Directed Graph
 level: easy

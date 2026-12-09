@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 5
+part: Day 5: Lab session on iteration
 
 ## P: Stair Pattern
 level: easy

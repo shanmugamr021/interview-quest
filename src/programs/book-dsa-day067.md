@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 67
+part: Day 67: Trees and ancestors
 
 ## P: Least Common Ancestor
 level: easy

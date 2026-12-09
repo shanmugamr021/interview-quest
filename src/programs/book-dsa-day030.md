@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 30
+part: Day 30: Interview problems (partly repeated on Day 34)
 
 ## P: Rain Water Trapped
 level: easy

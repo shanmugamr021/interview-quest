@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 47
+part: Day 47: Binary search, harder
 
 ## P: Single Element in Sorted Array
 level: easy

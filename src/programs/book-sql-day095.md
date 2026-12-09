@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 95
+part: Day 95: Joins and aggregates together
 
 ## P: Three months
 level: easy

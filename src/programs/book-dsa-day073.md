@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 73
+part: Day 73: More heaps
 
 ## P: Ath largest element
 level: easy

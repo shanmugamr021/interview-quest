@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 42
+part: Day 42: Sorting
 
 ## ~P: Merge Two Sorted Arrays
 level: easy

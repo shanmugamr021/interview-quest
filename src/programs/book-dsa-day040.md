@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 40
+part: Day 40: Hashing
 
 ## P: Count distinct elements
 level: easy

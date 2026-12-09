@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 7
+part: Day 7: Lists
 
 ## P: Sum the Array
 level: medium

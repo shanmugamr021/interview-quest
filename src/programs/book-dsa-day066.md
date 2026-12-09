@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 66
+part: Day 66: Linked list design
 
 ## P: Intersection of Linked Lists
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 78
+part: Day 78: Knapsack
 
 ## P: Fractional Knapsack
 level: easy

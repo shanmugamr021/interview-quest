@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 9
+part: Day 9: Lists lab
 
 ## P: Max and Min of an Array
 level: easy

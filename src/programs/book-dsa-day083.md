@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 83
+part: Day 83: Graph and greedy problems
 
 ## P: Best Time to Buy and Sell Stocks II
 level: easy

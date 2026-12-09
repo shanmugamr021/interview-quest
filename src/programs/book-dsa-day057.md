@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 57
+part: Day 57: Primes and combinatorics
 
 ## P: Find All Primes
 level: easy

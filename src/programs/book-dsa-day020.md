@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 20
+part: Day 20: Subarrays and sliding window
 
 ## P: Maximum Subarray Easy
 level: easy

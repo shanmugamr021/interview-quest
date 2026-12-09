@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 50
+part: Day 50: Stacks
 
 ## P: Balanced Paranthesis
 level: easy

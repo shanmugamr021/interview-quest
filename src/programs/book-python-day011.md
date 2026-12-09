@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 11
+part: Day 11: Strings
 
 ## P: First Occurrence
 level: easy

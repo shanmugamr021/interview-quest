@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 94
+part: Day 94: Aggregate queries - GROUP BY and HAVING
 
 ## P: Products Recommendation
 level: easy

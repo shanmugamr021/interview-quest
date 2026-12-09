@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 96
+part: Day 96: Subqueries and mixed practice
 
 ## P: Employee 107
 level: easy

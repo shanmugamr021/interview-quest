@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 35
+part: Day 35: Bit manipulation
 
 ## P: Number of 1 Bits
 level: easy

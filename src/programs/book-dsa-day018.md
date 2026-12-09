@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 18
+part: Day 18: Prefix sum
 
 ## P: Range Sum Query
 level: easy

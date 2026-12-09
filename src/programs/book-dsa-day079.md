@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 79
+part: Day 79: Knapsack problems
 
 ## P: Coin Sum Infinite
 level: easy

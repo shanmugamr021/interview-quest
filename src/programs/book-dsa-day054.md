@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 54
+part: Day 54: Binary search trees
 
 ## P: Search in BST
 level: easy

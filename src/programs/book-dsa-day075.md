@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 75
+part: Day 75: Dynamic programming 1
 
 ## P: Fibonacci Number
 level: easy

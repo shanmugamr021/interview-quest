@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 21
+part: Day 21: Sorting
 
 ## P: Kth Smallest Element
 level: medium

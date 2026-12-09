@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 68
+part: Day 68: Tree views and diameter
 
 ## P: Vertical Order traversal
 level: easy

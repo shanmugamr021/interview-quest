@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 2
+part: Day 2: Python basics and data types
 
 ## P: Concatenate Two Numbers
 level: easy

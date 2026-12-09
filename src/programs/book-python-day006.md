@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 6
+part: Day 6: Functions
 
 ## P: Celsius to Fahrenheit
 level: easy

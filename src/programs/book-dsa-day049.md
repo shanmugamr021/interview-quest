@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 49
+part: Day 49: Linked list operations
 
 ## P: Insert in Linked List
 level: easy

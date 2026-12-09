@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 72
+part: Day 72: Heaps and greedy
 
 ## P: Finish Maximum Jobs
 level: easy

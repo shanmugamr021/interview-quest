@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 81
+part: Day 81: Spanning trees and grid BFS
 
 ## P: Commutable Islands
 level: easy

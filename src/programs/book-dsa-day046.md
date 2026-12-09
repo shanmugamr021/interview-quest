@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 46
+part: Day 46: Binary search on the answer
 
 ## P: Aggressive cows
 level: easy

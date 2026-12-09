@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 41
+part: Day 41: Hashing problems
 
 ## P: First Non Repeating Element
 level: easy

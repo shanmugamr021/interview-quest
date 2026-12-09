@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 25
+part: Day 25: Strings and matrices
 
 ## P: Simple Reverse
 level: easy

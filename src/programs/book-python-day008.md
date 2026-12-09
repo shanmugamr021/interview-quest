@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 8
+part: Day 8: Matrices
 
 ## P: Print matrix row by row
 level: easy

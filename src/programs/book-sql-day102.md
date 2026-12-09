@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 102
+part: Day 102: Schema design - 2
 
 ## P: Design Netflix Schema - RT
 level: medium

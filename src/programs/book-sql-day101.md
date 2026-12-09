@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 101
+part: Day 101: Schema design - 1
 
 ## P: Design Scaler Academy Schema - RT
 level: medium

@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 92
+part: Day 92: SQL basics - SELECT, WHERE, ORDER BY
 
 ## P: Total Amount
 level: medium

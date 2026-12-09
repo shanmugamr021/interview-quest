@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 61
+part: Day 61: Backtracking
 
 ## P: Generate Subsets
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 23
+part: Day 23: 2D matrices
 
 ## P: Main Diagonal Sum
 level: easy

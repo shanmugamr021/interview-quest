@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 13
+part: Day 13: Dictionaries
 
 ## P: Frequency of Characters
 level: easy

@@ -1,6 +1,6 @@
 # Python (Scaler)
 order: 20
-part: Day 3
+part: Day 3: Operators and control statements
 
 ## P: Check even/odd
 level: easy

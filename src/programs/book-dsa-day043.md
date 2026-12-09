@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 43
+part: Day 43: Sorting problems
 
 ## P: Partition Index
 level: medium

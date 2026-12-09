@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 63
+part: Day 63: Paths
 
 ## P: Print paths in Staircase
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 19
+part: Day 19: Prefix sum problems
 
 ## P: Sum of Odd indexed elements in a range
 level: easy

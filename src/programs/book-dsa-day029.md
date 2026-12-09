@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 29
+part: Day 29: Interview problems (repeated on Day 33)
 
 ## P: First Missing Integer
 level: easy

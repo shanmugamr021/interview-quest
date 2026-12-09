@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 37
+part: Day 37: Recursion basics
 
 ## P: Find Factorial
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 34
+part: Day 34: Matrix walks
 
 ## P: Spiral Matrix I
 level: easy

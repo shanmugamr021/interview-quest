@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 53
+part: Day 53: Tree traversals
 
 ## P: Preorder Traversal
 level: easy

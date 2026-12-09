@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 76
+part: Day 76: Dynamic programming 2
 
 ## P: Max Sum Without Adjacent Elements
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 59
+part: Day 59: Maths and pairs
 
 ## P: Pascal Triangle
 level: easy

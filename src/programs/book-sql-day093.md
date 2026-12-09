@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 93
+part: Day 93: Joins
 
 ## P: Handles No Customers
 level: medium

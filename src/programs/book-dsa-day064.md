@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 64
+part: Day 64: AI coding challenges
 
 ## P: custom-sorting
 level: medium

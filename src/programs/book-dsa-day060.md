@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 60
+part: Day 60: Two pointers and ranking
 
 ## P: Excel Column Title
 level: easy

@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 69
+part: Day 69: Hashing design
 
 ## P: Longest Subarray Zero Sum
 level: easy

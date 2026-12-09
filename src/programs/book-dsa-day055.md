@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 55
+part: Day 55: Tree problems
 
 ## P: Binary Tree From Inorder And Postorder
 level: easy

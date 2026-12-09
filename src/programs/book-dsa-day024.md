@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 24
+part: Day 24: Strings
 
 ## P: Toggle Case
 level: easy

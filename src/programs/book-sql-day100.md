@@ -1,6 +1,6 @@
 # SQL (Scaler)
 order: 22
-part: Day 100
+part: Day 100: Window functions
 
 ## P: Maximum salary within department
 level: easy

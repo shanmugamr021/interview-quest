@@ -1,6 +1,6 @@
 # DSA (Scaler)
 order: 21
-part: Day 15
+part: Day 15: Time complexity
 
 ## P: Count Factors - 2
 level: easy
