@@ -142,3 +142,9 @@ input, select, textarea { border-radius: var(--r) !important; }
 .time-plan .time-days { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .time-plan .time-days button { padding: 4px 12px; }
 .time-plan > p { flex-basis: 100%; margin: 0; }
+
+/* small screens: four sub-tabs must fit without being clipped */
+@media (max-width: 480px) {
+  .subnav { gap: 2px; }
+  .subnav button { padding: 6px 11px !important; font-size: 13.5px; }
+}
