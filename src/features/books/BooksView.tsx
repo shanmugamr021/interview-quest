@@ -6,7 +6,13 @@ import { BookReader } from './BookReader'
 
 /** Shan's study books as PDFs, grouped into interview books and Scaler course books. */
 export function BooksView() {
-  const [open, setOpen] = useState<Book | null>(null)
+  const [open, setOpen] = useState<Book | null>(() => {
+    try {
+      const id = localStorage.getItem('iq-open-book')
+      localStorage.removeItem('iq-open-book')
+      return BOOKS.find(b => b.id === id) ?? null
+    } catch { return null }
+  })
   useBackButton(open !== null, () => setOpen(null))
   if (open) return <BookReader book={open} onBack={() => setOpen(null)} />
   return (

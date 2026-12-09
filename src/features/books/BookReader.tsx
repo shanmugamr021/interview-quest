@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { bookUrl, type Book } from '../../content/books'
 import { useBackButton } from '../../lib/useBackButton'
 import { PdfViewer } from './PdfViewer'
@@ -17,7 +18,7 @@ export function BookReader({ book, onBack }: { book: Book; onBack: () => void })
     return () => { window.removeEventListener('keydown', onKey); document.body.classList.remove('no-scroll') }
   }, [full])
 
-  return (
+  const view = (
     <div className={full ? 'book-reader book-full' : 'stack book-reader'}>
       <div className="row-between book-bar">
         <button onClick={full ? () => setFull(false) : onBack}>{full ? '✕ Close' : '‹ All books'}</button>
@@ -32,4 +33,6 @@ export function BookReader({ book, onBack }: { book: Book; onBack: () => void })
       <PdfViewer id={book.id} url={url} full={full} onFull={() => setFull(f => !f)} />
     </div>
   )
+  // Full screen lives on document.body so no animated or clipped parent can shrink it.
+  return full ? createPortal(view, document.body) : view
 }
