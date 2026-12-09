@@ -10,6 +10,7 @@ import { BooksView } from '../features/books/BooksView'
 import { PlayView } from '../features/play/PlayView'
 import { ProfileView } from '../features/profile/ProfileView'
 import { ProgressView } from '../features/progress/ProgressView'
+import { InterviewView } from '../features/interview/InterviewView'
 import { ReviewView } from '../features/review/ReviewView'
 import { RewardLayer } from '../features/rewards/RewardLayer'
 import { QuizProvider, useQuiz } from '../features/quiz/QuizContext'
@@ -33,6 +34,7 @@ const PAGES: Record<View, () => React.JSX.Element> = {
   books: BooksView,
   progress: ProgressView,
   profile: ProfileView,
+  interview: InterviewView,
   help: HelpView,
   about: AboutView,
 }
