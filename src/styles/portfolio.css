@@ -76,3 +76,62 @@ input, select, textarea { border-radius: var(--r) !important; }
 @media (prefers-reduced-motion: reduce) { .main * { animation: none !important; transition: none !important; } }
 :root[data-theme='ink'] a, :root[data-theme='ink'] .link-btn { color: var(--text); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 @media (max-width: 760px) { .topbar .nav button { padding: 8px 11px !important; font-size: 13px; } .topbar .nav { justify-content: space-between; } }
+
+/* ---- layout fixes from the full check ---- */
+.subnav { overflow-x: auto; scrollbar-width: none; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav button { white-space: nowrap; padding: 6px 12px !important; }
+.chip { text-align: left; }
+.grid3:has(.card.action) { grid-template-columns: 1fr; }
+.option { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 14px !important; }
+@media (max-width: 760px) { .stack { gap: 16px; } h1 { margin-bottom: 8px; } }
+
+/* ---- elite motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* marker highlight draws itself */
+  .mark { background-size: 0% 100%; background-repeat: no-repeat; animation: draw .7s .35s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes draw { to { background-size: 100% 100%; } }
+
+  /* progress bars fill from zero */
+  .bar > span, .elite-progress i { transform-origin: left; animation: grow .9s .2s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* primary button: light sweep on hover, press feedback */
+  button.primary { position: relative; overflow: hidden; }
+  button.primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); }
+  button.primary:hover:not(:disabled)::after { transform: translateX(120%); transition: transform .7s ease; }
+  button:active:not(:disabled) { transform: scale(0.97); }
+
+  /* rows and cards lift further, arrow slides */
+  .rows button, .card.action, .card.chapter-row, .book-card { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s; }
+  .rows button:hover:not(:disabled), .card.action:hover:not(:disabled), .card.chapter-row:hover, .book-card:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -18px rgb(23 20 15 / 0.35) !important; }
+  .book-open { display: inline-block; transition: transform .2s; }
+  .book-card:hover .book-open { transform: translateX(5px); }
+
+  /* nav pills glide in, ghost numeral drifts */
+  .topbar .nav button, .subnav button, .chip { transition: background .2s, color .2s, transform .15s; }
+  .continue::before { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-10px, 8px); } }
+  .logo { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .brand:hover .logo { transform: rotate(-8deg) scale(1.08); }
+
+  /* quiz: answers pop in, right answer pulses, wrong one shakes, feedback rises */
+  .option { animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
+  .option:nth-child(2) { animation-delay: .05s; } .option:nth-child(3) { animation-delay: .1s; } .option:nth-child(4) { animation-delay: .15s; }
+  .option.right { animation: pulse .5s ease; }
+  .option.wrong { animation: shake .4s ease; }
+  @keyframes pulse { 40% { transform: scale(1.025); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 25%, transparent); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .feedback { animation: rise .35s cubic-bezier(.2,.8,.2,1) both; }
+
+  /* cards: the answer opens with a soft reveal; modal drops in */
+  .flash .md, .elite-body .md { animation: rise .35s ease both; }
+  .modal-backdrop { animation: fade .2s ease both; }
+  .modal.reader { animation: pop .3s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+  /* section counter ticks over when the section changes */
+  .section-counter b { display: inline-block; animation: tick .4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes tick { from { opacity: 0; transform: translateY(8px); } }
+}
