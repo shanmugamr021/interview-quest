@@ -65,7 +65,7 @@ export function NotesView() {
   return (
     <div className="stack">
       <PageTitle tip="notes">Notes & search</PageTitle>
-      <input className="search" placeholder="Search questions, tags or explanations… (e.g. outbox, signals, RCSI)" value={query} onChange={e => setQuery(e.target.value)} />
+      <input className="search" placeholder="Search questions, tags, notes…" value={query} onChange={e => setQuery(e.target.value)} />
       <KindFilter value={kind} onChange={changeKind} />
       <TrackFilter hasItems={t => ITEMS.some(q => q.track === t && matchesKind(q, kind))} value={track} onChange={changeTrack}>
         <button className={onlyStarred ? 'chip on' : 'chip'} onClick={() => setOnlyStarred(b => !b)}>★ Bookmarks ({p.bookmarks.length})</button>

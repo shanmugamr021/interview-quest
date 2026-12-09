@@ -35,7 +35,7 @@ export function ProgramsView() {
     <div className="stack">
       <PageTitle tip="programs">Programs</PageTitle>
       <p className="muted small">{solved} of {PROGRAMS.length} solved. Try each one on paper first, then reveal the solution.</p>
-      <input className="search" placeholder="Search programs… (e.g. palindrome, rank, groupby)" value={query} onChange={e => setQuery(e.target.value)} />
+      <input className="search" placeholder="Search programs…" value={query} onChange={e => setQuery(e.target.value)} />
       {!query && (
         <div className="chips">
           {TOPICS.map(t => (
