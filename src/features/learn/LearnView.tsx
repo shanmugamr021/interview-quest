@@ -1,0 +1,107 @@
+import { useState } from 'react'
+import { PageTitle } from '../../components/ui/PageTitle'
+import { TRACK_META } from '../../content/loader'
+import { markKnown, useProgress } from '../../game/store'
+import { CHAPTER_BY_ID, chapterProgress, chaptersOf, firstOpenChapter, loadPos, savePos, trackIds, type Chapter } from '../../lib/path'
+import { Flashcard } from '../flashcards/Flashcard'
+
+/** Learn: pick a track, see its chapters in book order, and read them one after another. */
+export function LearnView() {
+  const p = useProgress()
+  const saved = loadPos()
+  const [track, setTrack] = useState(() => (saved && CHAPTER_BY_ID.get(saved.chapterId)?.track) || trackIds()[0])
+  const [open, setOpen] = useState<{ id: string; index: number } | null>(() => (saved && CHAPTER_BY_ID.has(saved.chapterId) ? { id: saved.chapterId, index: saved.index } : null))
+  const chapters = chaptersOf(track)
+  const here = firstOpenChapter(p, track)
+
+  const go = (c: Chapter, index?: number) => {
+    const i = index ?? Math.max(0, c.items.findIndex(q => !p.known.includes(q.id) && !(p.questions[q.id]?.correct)))
+    savePos(c.id, i)
+    setTrack(c.track)
+    setOpen({ id: c.id, index: i })
+    window.scrollTo({ top: 0 })
+  }
+
+  if (open) {
+    const c = CHAPTER_BY_ID.get(open.id)
+    if (c) return <ChapterReader chapter={c} index={open.index} onIndex={i => { savePos(c.id, i); setOpen({ id: c.id, index: i }) }} onChapter={go} onList={() => setOpen(null)} />
+  }
+
+  return (
+    <div className="stack">
+      <PageTitle tip="learn">Learn</PageTitle>
+      <p className="muted">Go chapter by chapter, in the same order as your book. Each chapter shows what comes before and after.</p>
+      <div className="btns" role="tablist">
+        {trackIds().map(t => (
+          <button key={t} role="tab" aria-selected={t === track} className={t === track ? 'primary' : ''} onClick={() => setTrack(t)}>
+            {TRACK_META[t]?.icon} {TRACK_META[t]?.title ?? t}
+          </button>
+        ))}
+      </div>
+      {here && <button className="primary" onClick={() => go(here)}>Continue: Chapter {here.n}, {here.title}</button>}
+      <ol className="chapter-list">
+        {chapters.map(c => {
+          const pr = chapterProgress(p, c)
+          return (
+            <li key={c.id}>
+              <button className={`card chapter-row${here?.id === c.id ? ' here' : ''}`} onClick={() => go(c)}>
+                <span className="chapter-n">{c.n}</span>
+                <span className="chapter-main">
+                  <strong>{c.title}</strong>
+                  <span className="muted small">{pr.done} of {pr.total} done{here?.id === c.id ? ' · you are here' : ''}</span>
+                  <span className="bar"><span style={{ width: `${pr.pct}%` }} /></span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+function ChapterReader({ chapter: c, index, onIndex, onChapter, onList }: {
+  chapter: Chapter; index: number; onIndex: (i: number) => void; onChapter: (c: Chapter, i?: number) => void; onList: () => void
+}) {
+  const p = useProgress()
+  const list = chaptersOf(c.track)
+  const prev = list[c.n - 2]
+  const next = list[c.n]
+  const done = index >= c.items.length
+  const q = c.items[Math.min(index, c.items.length - 1)]
+  const pr = chapterProgress(p, c)
+  const rate = (known: boolean) => { markKnown(q.id, known); onIndex(index + 1) }
+
+  return (
+    <div className="stack">
+      <div className="row-between">
+        <button className="link-btn" onClick={onList}>‹ All chapters</button>
+        <span className="muted small">{TRACK_META[c.track]?.title} · Chapter {c.n} of {list.length}</span>
+      </div>
+      <h1 className="chapter-title">Chapter {c.n}: {c.title}</h1>
+      <div className="chapter-nav muted small">
+        {prev ? <button className="link-btn" onClick={() => onChapter(prev, 0)}>‹ Before: {prev.title}</button> : <span>Start of {TRACK_META[c.track]?.title}</span>}
+        {next ? <button className="link-btn" onClick={() => onChapter(next)}>After: {next.title} ›</button> : <span>Last chapter</span>}
+      </div>
+      <span className="bar"><span style={{ width: `${pr.pct}%` }} /></span>
+      {done ? (
+        <div className="card stack">
+          <h2>Chapter {c.n} finished 🎉</h2>
+          <p className="muted">{pr.done} of {pr.total} marked as known. Cards you rated "still learning" come back in Review.</p>
+          {next && <button className="primary" onClick={() => onChapter(next)}>Next: Chapter {next.n}, {next.title}</button>}
+          <button onClick={() => onIndex(0)}>Read this chapter again</button>
+          <button onClick={onList}>Back to all chapters</button>
+        </div>
+      ) : (
+        <>
+          <p className="muted small">Question {index + 1} of {c.items.length}</p>
+          <Flashcard key={q.id} q={q} onRate={rate} />
+          <div className="btns">
+            <button disabled={index === 0} onClick={() => onIndex(index - 1)}>‹ Previous</button>
+            <button onClick={() => onIndex(index + 1)}>Skip ›</button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

@@ -15,6 +15,7 @@ import { RewardLayer } from '../features/rewards/RewardLayer'
 import { QuizProvider, useQuiz } from '../features/quiz/QuizContext'
 import { QuizRunner } from '../features/quiz/QuizRunner'
 import { ResultView } from '../features/quiz/ResultView'
+import { LearnView } from '../features/learn/LearnView'
 import { TracksView } from '../features/tracks/TracksView'
 import { SpaceBackground } from '../features/three/SpaceBackground'
 import { useAutoResume } from '../features/sync/useAutoResume'
@@ -23,6 +24,7 @@ import type { View } from './views'
 
 const PAGES: Record<View, () => React.JSX.Element> = {
   home: HomeView,
+  learn: LearnView,
   tracks: TracksView,
   play: PlayView,
   flash: FlashcardsView,

@@ -401,3 +401,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: var(--accent); padding: 0; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 .book-link { align-self: flex-start; margin-top: 4px; }
+.where-bar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); padding: 6px 0; }
+.where-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.where-links .link-btn { min-height: 32px; padding: 4px 2px; }
+.chapter-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.chapter-row { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; }
+.chapter-row.here { border-color: var(--accent); }
+.chapter-n { min-width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.chapter-main { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.chapter-title { font-size: 22px; margin: 0; }
+.chapter-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bar { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }

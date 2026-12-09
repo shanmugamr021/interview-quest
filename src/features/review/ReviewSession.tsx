@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnswerBox } from '../../components/AnswerBox'
 import { Markdown } from '../../components/Markdown'
 import { TrackTag } from '../../components/ui/Tags'
+import { WhereBar } from '../../components/ui/WhereBar'
 import type { Question } from '../../content/loader'
 import { recordReview, today, XP } from '../../game/store'
 import { afterReview, intervalFor, type ReviewState } from '../../lib/srs'
@@ -35,6 +36,7 @@ export function ReviewSession({ items, onDone }: { items: Item[]; onDone: (stats
       <div className="row-between"><span className="muted small">{queue.length} left in this round</span><button className="link-btn" onClick={() => onDone(stats)}>End round</button></div>
       <div className="card review-card elite" key={cur.q.id + queue.length}>
         <TrackTag q={cur.q} withTopic />
+        <WhereBar q={cur.q} links={shown} />
         <h2><Markdown>{cur.q.question}</Markdown></h2>
         {!shown ? (
           <>

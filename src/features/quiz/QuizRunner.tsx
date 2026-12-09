@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Markdown } from '../../components/Markdown'
 import { LevelTag, TrackTag } from '../../components/ui/Tags'
+import { WhereBar } from '../../components/ui/WhereBar'
 import { recordAnswer, toggleBookmark, useProgress } from '../../game/store'
 import type { QuizConfig } from './modes'
 import { OptionList } from './OptionList'
@@ -50,6 +51,7 @@ export function QuizRunner({ title, questions, timeLimitSec, lives, hideExplanat
           <TrackTag q={q} /><LevelTag level={q.level} /><span className="tag muted">{q.topic}</span>
           <button className="icon-btn" aria-label="Bookmark" onClick={() => toggleBookmark(q.id)}>{p.bookmarks.includes(q.id) ? '★' : '☆'}</button>
         </div>
+        <WhereBar q={q} links={answered} />
         <h2 className="q-text"><Markdown>{q.question}</Markdown></h2>
         <OptionList q={q} chosen={chosen} onChoose={choose} />
         {answered && (

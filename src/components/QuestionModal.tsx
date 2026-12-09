@@ -7,6 +7,7 @@ import { ReaderFooter } from './ui/ReaderFooter'
 import { SwipeCard } from './ui/SwipeCard'
 import { TiltCard } from './ui/TiltCard'
 import { TrackTag } from './ui/Tags'
+import { WhereBar } from './ui/WhereBar'
 
 interface Nav { index: number; total: number; onStep: (delta: 1 | -1) => void }
 
@@ -41,6 +42,7 @@ export function QuestionModal({ q, onClose, nav }: { q: Question; onClose: () =>
                 </div>
               </header>
               <div className="elite-body">
+                <WhereBar q={q} />
                 <h2><Markdown>{q.question}</Markdown></h2>
                 {q.options.length > 0 && <AnswerBox q={q} />}
                 <Markdown>{q.explanation}</Markdown>
