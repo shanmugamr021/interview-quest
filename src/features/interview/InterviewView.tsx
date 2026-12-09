@@ -3,72 +3,56 @@ import { AnswerBox } from '../../components/AnswerBox'
 import { Markdown } from '../../components/Markdown'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { LevelTag, SourceTags, StatusIcon } from '../../components/ui/Tags'
-import { TRACK_META, type Question } from '../../content/questions'
+import { type Question } from '../../content/questions'
 import { isComplete, markKnown, toggleBookmark, useProgress } from '../../game/store'
-import { compressQuestion, cramChaptersOf, cramTracks, type CramChapter } from '../../lib/cram'
+import { CRAM_SHEETS, CRAM_SHEET_BY_TRACK, simpleExplanation, type CramTrackSheet } from '../../lib/cram'
 import { fmtTime } from '../../lib/time'
 import { useBackButton } from '../../lib/useBackButton'
 
 type FilterMode = 'all' | 'todo' | 'starred'
 
-/** Interview: compressed ~1-hour quick-reference chapters across every track. */
+/** Interview: one compressed ~1-hour final refreshment sheet per track/topic (.NET 1h, React 1h, Azure 1h, ...). */
 export function InterviewView() {
   const p = useProgress()
-  const tracks = cramTracks()
-  const [track, setTrack] = useState(tracks[0])
-  const [openId, setOpenId] = useState<string | null>(null)
-  useBackButton(openId !== null, () => setOpenId(null))
+  const [openTrack, setOpenTrack] = useState<string | null>(null)
+  useBackButton(openTrack !== null, () => setOpenTrack(null))
 
-  const chapters = cramChaptersOf(track)
-  const openChapter = openId ? chapters.find(c => c.id === openId) ?? null : null
-  if (openChapter) {
+  const activeSheet = openTrack ? CRAM_SHEET_BY_TRACK.get(openTrack) ?? null : null
+  if (activeSheet) {
     return (
-      <CramSheet
-        chapter={openChapter}
-        chapters={chapters}
-        onSelect={c => { setOpenId(c.id); window.scrollTo({ top: 0 }) }}
-        onBack={() => { setOpenId(null); window.scrollTo({ top: 0 }) }}
+      <FinalRefresherSheet
+        sheet={activeSheet}
+        onSelect={tr => { setOpenTrack(tr); window.scrollTo({ top: 0 }) }}
+        onBack={() => { setOpenTrack(null); window.scrollTo({ top: 0 }) }}
       />
     )
   }
 
-  const totalMin = chapters.reduce((s, c) => s + c.minutes, 0)
-  const totalQ = chapters.reduce((s, c) => s + c.items.length, 0)
-  const here = chapters.find(c => c.items.some(q => !isComplete(p, q.id))) ?? chapters[0]
+  const totalMin = CRAM_SHEETS.reduce((s, x) => s + x.minutes, 0)
+  const totalPicked = CRAM_SHEETS.reduce((s, x) => s + x.items.length, 0)
 
   return (
     <div className="stack">
       <PageTitle tip="interview">Interview</PageTitle>
-      <p className="muted">Compressed ~1-hour quick-reference chapters for rapid pre-interview revision. Open any session to scan core answers and interview talking points together.</p>
-      <div className="btns" role="tablist">
-        {tracks.map(t => (
-          <button key={t} role="tab" aria-selected={t === track} className={t === track ? 'primary' : ''} onClick={() => setTrack(t)}>
-            {TRACK_META[t]?.icon} {TRACK_META[t]?.title ?? t}
-          </button>
-        ))}
-      </div>
+      <p className="muted">
+        Final 1-hour refreshment per subject — high-yield questions picked across every chapter of each track so you can revise an entire technology in ~1 hour right before an interview.
+      </p>
       <div className="card time-plan">
-        <div><strong>{chapters.length}</strong><span className="muted small"> ~1h sessions · {totalQ} questions · ≈ {fmtTime(totalMin)} quick-ref</span></div>
+        <div><strong>{CRAM_SHEETS.length} subjects</strong><span className="muted small"> · 1 hour each · {totalPicked} key questions · ≈ {fmtTime(totalMin)} total</span></div>
       </div>
-      {here && <button className="primary" onClick={() => { setOpenId(here.id); window.scrollTo({ top: 0 }) }}>Open next: 1h Session {here.n} · {here.title}</button>}
       <ol className="chapter-list">
-        {chapters.map(c => {
-          const done = c.items.filter(q => isComplete(p, q.id)).length
+        {CRAM_SHEETS.map((s, idx) => {
+          const done = s.items.filter(q => isComplete(p, q.id)).length
           return (
-            <li key={c.id}>
-              <button className={`card chapter-row${here?.id === c.id ? ' here' : ''}`} onClick={() => { setOpenId(c.id); window.scrollTo({ top: 0 }) }}>
-                <span className="chapter-n">{c.n}</span>
+            <li key={s.id}>
+              <button className="card chapter-row" onClick={() => { setOpenTrack(s.track); window.scrollTo({ top: 0 }) }}>
+                <span className="chapter-n">{idx + 1}</span>
                 <span className="chapter-main">
-                  <strong>
-                    {c.title}{' '}
-                    {c.items.some(q => q.tags.includes('book')) && <span className="tag">📖 Book</span>}
-                    {c.items.some(q => q.tags.includes('scaler')) && <span className="tag">Scaler</span>}
-                    {c.items.some(q => q.tags.includes('algodaily')) && <span className="tag">AlgoDaily</span>}
-                  </strong>
+                  <strong>{s.icon} {s.title} — 1h Final Refresher</strong>
                   <span className="muted small">
-                    {c.items.length} questions · ⏱ ~{fmtTime(c.minutes)} · {done}/{c.items.length} done
+                    {s.items.length} key questions (from {s.chapterCount} chapters · {s.totalTrackQuestions} total) · ⏱ ~{fmtTime(s.minutes)} · {done}/{s.items.length} done
                   </span>
-                  <span className="bar"><span style={{ width: `${c.items.length ? Math.round((done / c.items.length) * 100) : 0}%` }} /></span>
+                  <span className="bar"><span style={{ width: `${s.items.length ? Math.round((done / s.items.length) * 100) : 0}%` }} /></span>
                 </span>
                 <span className="chapter-go" aria-hidden="true">›</span>
               </button>
@@ -80,29 +64,30 @@ export function InterviewView() {
   )
 }
 
-function CramSheet({ chapter: c, chapters, onSelect, onBack }: {
-  chapter: CramChapter
-  chapters: CramChapter[]
-  onSelect: (c: CramChapter) => void
+function FinalRefresherSheet({ sheet: s, onSelect, onBack }: {
+  sheet: CramTrackSheet
+  onSelect: (track: string) => void
   onBack: () => void
 }) {
   const p = useProgress()
   const [filter, setFilter] = useState<FilterMode>('all')
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
 
-  const prev = chapters[c.n - 2]
-  const next = chapters[c.n]
-  const todoCount = c.items.filter(q => !isComplete(p, q.id)).length
-  const starredCount = c.items.filter(q => p.bookmarks.includes(q.id)).length
+  const curIdx = CRAM_SHEETS.findIndex(x => x.track === s.track)
+  const prev = CRAM_SHEETS[curIdx - 1]
+  const next = CRAM_SHEETS[curIdx + 1]
 
-  const visible = c.items.filter(q => {
+  const todoCount = s.items.filter(q => !isComplete(p, q.id)).length
+  const starredCount = s.items.filter(q => p.bookmarks.includes(q.id)).length
+
+  const visible = s.items.filter(q => {
     if (filter === 'todo') return !isComplete(p, q.id)
     if (filter === 'starred') return p.bookmarks.includes(q.id)
     return true
   })
 
   const toggleExpand = (id: string) =>
-    setExpanded(s => { const n = new Set(s); if (!n.delete(id)) n.add(id); return n })
+    setExpanded(prevSet => { const n = new Set(prevSet); if (!n.delete(id)) n.add(id); return n })
   const allExpanded = visible.length > 0 && visible.every(q => expanded.has(q.id))
   const setAllExpanded = (on: boolean) =>
     setExpanded(on ? new Set(visible.map(q => q.id)) : new Set())
@@ -110,17 +95,17 @@ function CramSheet({ chapter: c, chapters, onSelect, onBack }: {
   return (
     <div className="stack">
       <div className="row-between">
-        <button className="link-btn" onClick={onBack}>‹ All 1h sessions</button>
-        <span className="muted small">{TRACK_META[c.track]?.title} · 1h Session {c.n} of {chapters.length} · ⏱ ~{fmtTime(c.minutes)}</span>
+        <button className="link-btn" onClick={onBack}>‹ All 1h refreshers</button>
+        <span className="muted small">{s.items.length} key questions across {s.chapterCount} chapters · ⏱ ~{fmtTime(s.minutes)}</span>
       </div>
-      <h1 className="chapter-title" data-n={c.n}>1h Session {c.n}: <span className="mark">{c.title}</span></h1>
+      <h1 className="chapter-title">{s.icon} <span className="mark">{s.title}</span> · 1h Final Refresher</h1>
       <div className="chapter-nav muted small">
-        {prev ? <button className="link-btn" onClick={() => onSelect(prev)}>‹ Prev: {prev.title}</button> : <span>First 1h session</span>}
-        {next ? <button className="link-btn" onClick={() => onSelect(next)}>Next: {next.title} ›</button> : <span>Last 1h session</span>}
+        {prev ? <button className="link-btn" onClick={() => onSelect(prev.track)}>‹ {prev.icon} {prev.title} (1h)</button> : <span>First subject</span>}
+        {next ? <button className="link-btn" onClick={() => onSelect(next.track)}>{next.icon} {next.title} (1h) ›</button> : <span>Last subject</span>}
       </div>
 
       <div className="chips">
-        <button className={filter === 'all' ? 'chip on' : 'chip'} onClick={() => setFilter('all')}>All ({c.items.length})</button>
+        <button className={filter === 'all' ? 'chip on' : 'chip'} onClick={() => setFilter('all')}>All ({s.items.length})</button>
         <button className={filter === 'todo' ? 'chip on' : 'chip'} onClick={() => setFilter('todo')}>Needs revision ({todoCount})</button>
         <button className={filter === 'starred' ? 'chip on' : 'chip'} onClick={() => setFilter('starred')}>★ Bookmarked ({starredCount})</button>
       </div>
@@ -142,7 +127,7 @@ function CramSheet({ chapter: c, chapters, onSelect, onBack }: {
             onToggle={() => toggleExpand(q.id)}
           />
         ))}
-        {!visible.length && <p className="card muted">No items match this filter in Session {c.n}.</p>}
+        {!visible.length && <p className="card muted">No items match this filter in {s.title}.</p>}
       </div>
     </div>
   )
@@ -150,7 +135,7 @@ function CramSheet({ chapter: c, chapters, onSelect, onBack }: {
 
 function CramCard({ q, num, open, onToggle }: { q: Question; num: number; open: boolean; onToggle: () => void }) {
   const p = useProgress()
-  const note = compressQuestion(q)
+  const simple = simpleExplanation(q)
   const done = isComplete(p, q.id)
   const starred = p.bookmarks.includes(q.id)
 
@@ -159,14 +144,14 @@ function CramCard({ q, num, open, onToggle }: { q: Question; num: number; open: 
       <div className="cram-head">
         <StatusIcon p={p} id={q.id} />
         <strong className="cram-q grow">{num}. {q.question}</strong>
+        <span className="tag muted">{q.part ?? q.topic}</span>
         <SourceTags tags={q.tags} />
         {(q.options.length > 0 || q.tags.includes('program')) && <LevelTag level={q.level} />}
         <button className="icon-btn" aria-label="Bookmark" onClick={() => toggleBookmark(q.id)}>{starred ? '★' : '☆'}</button>
       </div>
-      <p className="cram-summary">{note.summary}</p>
-      {note.sayIt && <p className="cram-say muted small">🎤 {note.sayIt}</p>}
+      <p className="cram-summary">{simple}</p>
       <div className="cram-actions">
-        <button className="link-btn small" onClick={onToggle}>{open ? '▾ Hide full details' : '▸ Full details / code'}</button>
+        <button className="link-btn small" onClick={onToggle}>{open ? '▾ Hide full' : '▸ Full details'}</button>
         {q.options.length === 0 && (
           <button className={done ? 'link-btn small' : 'link-btn small mark'} onClick={() => markKnown(q.id, !done)}>
             {done ? '✓ Marked known' : '✔ Mark known'}

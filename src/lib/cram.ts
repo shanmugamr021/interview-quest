@@ -2,119 +2,108 @@ import { ALL_QUESTIONS, TRACK_META, type Question } from '../content/questions'
 import { chaptersOf } from './path'
 import { plain } from './text'
 
-export interface CramChapter {
+export interface CramTrackSheet {
   id: string
   track: string
-  n: number
   title: string
-  topics: string[]
+  icon: string
+  chapterCount: number
+  totalTrackQuestions: number
   minutes: number
   items: Question[]
 }
 
 const TARGET_MIN = 60
-const MAX_MERGE_MIN = 80
-const HARD_CAP_MIN = 115
+const MAX_MIN = 63
 
-/** Fast pre-interview quick-reference duration per item (skimming compressed notes rather than first-time study). */
+/** Rapid final-refreshment skim time when reading only the 1-line simple explanation (~36-45s per Q&A, ~2m per coding takeaway). */
 export function cramMinutesFor(q: Question): number {
-  if (q.options.length > 0) return 1.5
   if (q.tags.includes('program')) {
-    return q.difficulty === 'easy' ? 4 : q.difficulty === 'hard' ? 8 : 6
+    return q.difficulty === 'easy' ? 1.8 : q.difficulty === 'hard' ? 2.5 : 2
   }
-  return 2
+  return q.level === 'expert' ? 0.75 : 0.6
 }
 
-interface RawChunk { title: string; items: Question[]; minutes: number }
+const HIGH_VALUE_TAGS = new Set(['hld', 'lld', 'scenario', 'security', 'performance', 'architecture', 'async', 'efcore', 'core-web-vitals', 'bff', 'ai-200', 'rag'])
 
-const sumMinutes = (items: Question[]) => Math.round(items.reduce((s, q) => s + cramMinutesFor(q), 0))
-
-function splitOversizedChapter(title: string, items: Question[]): RawChunk[] {
-  const total = sumMinutes(items)
-  if (total <= 85) return [{ title, items, minutes: total }]
-  const numParts = Math.max(2, Math.round(total / TARGET_MIN))
-  const perPart = Math.ceil(items.length / numParts)
-  const out: RawChunk[] = []
-  for (let p = 0; p < numParts; p++) {
-    const slice = items.slice(p * perPart, (p + 1) * perPart)
-    if (!slice.length) continue
-    out.push({ title: `${title} (Part ${out.length + 1})`, items: slice, minutes: sumMinutes(slice) })
-  }
-  return out
+function priorityScore(q: Question): number {
+  let score = 0
+  if (q.level === 'expert') score += 3
+  if (q.tags.some(t => HIGH_VALUE_TAGS.has(t))) score += 2
+  if (q.explanation.includes('In simple words:')) score += 2
+  if (q.options.length > 0) score += 1
+  return score
 }
 
-function formatPackTitle(topics: string[]): string {
-  if (topics.length === 1) return topics[0]
-  if (topics.length === 2) return `${topics[0]} + ${topics[1]}`
-  return `${topics[0]} … ${topics[topics.length - 1]} (${topics.length} topics)`
-}
+const INDEX_IN_BANK = new Map(ALL_QUESTIONS.map((q, i) => [q.id, i]))
 
-function buildTrackPacks(track: string): CramChapter[] {
-  const chunks: RawChunk[] = []
-  for (const ch of chaptersOf(track)) {
-    chunks.push(...splitOversizedChapter(ch.title, ch.items))
-  }
-  const packs: { topics: string[]; items: Question[]; minutes: number }[] = []
-  for (const ch of chunks) {
-    const cur = packs[packs.length - 1]
-    const shouldMerge = cur && (cur.minutes + ch.minutes <= MAX_MERGE_MIN || (cur.minutes < 35 && cur.minutes + ch.minutes <= HARD_CAP_MIN))
-    if (shouldMerge) {
-      cur.topics.push(ch.title)
-      cur.items.push(...ch.items)
-      cur.minutes += ch.minutes
-    } else {
-      packs.push({ topics: [ch.title], items: [...ch.items], minutes: ch.minutes })
+function buildFinalRefresher(track: string): CramTrackSheet {
+  const chapters = chaptersOf(track)
+  const totalTrackQuestions = chapters.reduce((s, c) => s + c.items.length, 0)
+
+  const queues = chapters.map(ch =>
+    [...ch.items]
+      .map((q, i) => ({ q, i, score: priorityScore(q) }))
+      .sort((a, b) => b.score - a.score || a.i - b.i)
+      .map(x => x.q),
+  )
+
+  const picked: Question[] = []
+  let mins = 0
+  let round = 0
+  let progressed = true
+
+  while (progressed && mins < TARGET_MIN) {
+    progressed = false
+    for (const qList of queues) {
+      if (round >= qList.length) continue
+      progressed = true
+      const candidate = qList[round]
+      const cost = cramMinutesFor(candidate)
+      if (mins >= 57 && mins + cost > MAX_MIN) continue
+      picked.push(candidate)
+      mins += cost
+      if (mins >= TARGET_MIN) break
     }
+    round++
   }
-  return packs.map((pk, idx) => ({
-    id: `${track}::cram-${idx + 1}`,
+
+  picked.sort((a, b) => (INDEX_IN_BANK.get(a.id) ?? 0) - (INDEX_IN_BANK.get(b.id) ?? 0))
+
+  const meta = TRACK_META[track] ?? { title: track, icon: '📘', order: 99 }
+  return {
+    id: track,
     track,
-    n: idx + 1,
-    title: formatPackTitle(pk.topics),
-    topics: pk.topics,
-    minutes: Math.max(10, Math.round(pk.minutes)),
-    items: pk.items,
-  }))
+    title: meta.title,
+    icon: meta.icon,
+    chapterCount: chapters.length,
+    totalTrackQuestions,
+    minutes: Math.max(15, Math.round(mins)),
+    items: picked,
+  }
 }
 
-const byTrack = new Map<string, CramChapter[]>()
-const allTrackIds = [...new Set(ALL_QUESTIONS.map(q => q.track))].sort((a, b) => (TRACK_META[a]?.order ?? 99) - (TRACK_META[b]?.order ?? 99))
-for (const tr of allTrackIds) {
-  byTrack.set(tr, buildTrackPacks(tr))
-}
+const TRACK_IDS = [...new Set(ALL_QUESTIONS.map(q => q.track))]
+  .sort((a, b) => (TRACK_META[a]?.order ?? 99) - (TRACK_META[b]?.order ?? 99))
 
-export const cramTracks = () => allTrackIds
-export const cramChaptersOf = (track: string) => byTrack.get(track) ?? []
-export const CRAM_CHAPTER_BY_ID = new Map([...byTrack.values()].flat().map(c => [c.id, c]))
+export const CRAM_SHEETS: CramTrackSheet[] = TRACK_IDS.map(buildFinalRefresher)
+export const CRAM_SHEET_BY_TRACK = new Map(CRAM_SHEETS.map(s => [s.track, s]))
 
-export interface CompressedNote {
-  summary: string
-  sayIt?: string
-}
-
-/** Extract a 1–3 line quick-reference takeaway for rapid pre-interview revision. */
-export function compressQuestion(q: Question): CompressedNote {
+/** Extract a single crisp simple-words explanation for rapid 1-hour pre-interview revision. */
+export function simpleExplanation(q: Question): string {
   if (q.options.length > 0) {
-    const right = q.options[q.answer] ?? ''
-    const firstPara = q.explanation
-      .split(/\n\n+/)
-      .map(s => s.trim())
-      .find(s => s && !s.startsWith('```'))
-    const note = firstPara ? plain(firstPara).slice(0, 220) : ''
-    return { summary: right, sayIt: note && note !== right ? note : undefined }
+    return q.options[q.answer] ?? ''
   }
 
   if (q.tags.includes('program')) {
-    const stmt = plain(q.statement ?? q.explanation.split('### Solution')[0]).slice(0, 200)
     const solParts = (q.solution ?? '').split(/```\n/)
     const tail = solParts.length > 1 ? plain(solParts[solParts.length - 1]).trim() : ''
-    return { summary: stmt, sayIt: tail || undefined }
+    const stmt = plain(q.statement ?? q.explanation.split('### Solution')[0]).trim()
+    return (tail || stmt).slice(0, 200)
   }
 
   const lines = q.explanation.split('\n').map(l => l.trim()).filter(Boolean)
-  const sayLine = lines.find(l => l.includes('Say it in the interview:'))
-  const sayIt = sayLine ? plain(sayLine.replace(/^.*Say it in the interview:\**\s*/i, '')) : undefined
-
+  const simpleLine = lines.find(l => l.includes('In simple words:'))
   const coreLine = lines.find(l =>
     !l.startsWith('```') &&
     !l.startsWith('🗣️') &&
@@ -125,7 +114,10 @@ export function compressQuestion(q: Question): CompressedNote {
     !/^Compare them side by side:?$/i.test(l) &&
     !l.startsWith('_**'),
   )
-  const fallback = lines.find(l => !l.startsWith('```')) ?? ''
-  const summary = plain(coreLine ?? fallback).slice(0, 260)
-  return { summary, sayIt: sayIt && sayIt !== summary ? sayIt : undefined }
+  // Prefer crisp direct definition first; fall back to "In simple words:" when definition was a table header
+  const candidate = coreLine && !coreLine.startsWith('**')
+    ? coreLine
+    : (simpleLine ? simpleLine.replace(/^.*In simple words:\**\s*/i, '') : coreLine ?? lines.find(l => !l.startsWith('```')) ?? '')
+
+  return plain(candidate).slice(0, 210)
 }
