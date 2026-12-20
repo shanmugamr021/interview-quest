@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/check-questions.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build:claude": "VITE_TARGET=claude tsc -b && VITE_TARGET=claude vite build"
+    "build:claude": "node scripts/check-questions.mjs && VITE_TARGET=claude tsc -b && VITE_TARGET=claude vite build",
+    "test": "node scripts/check-questions.mjs",
+    "test:app": "vite build --ssr scripts/app-check.ts --outDir node_modules/.app-check --emptyOutDir --logLevel warn && node node_modules/.app-check/app-check.js"
   },
   "dependencies": {
     "mermaid": "^12.4.1",

@@ -4,6 +4,7 @@ import { ALL_QUESTIONS, QUIZ_QUESTIONS as QUESTIONS, QUESTION_BY_ID, TRACKS, typ
 import { emitGame } from './events'
 import { activeProfileId, progressKey } from './profiles'
 import { afterReview, firstReview, newer, type ReviewState } from '../lib/srs'
+import { ID_ALIASES } from '../content/idAliases'
 
 export interface QuestionProgress {
   attempts: number
@@ -55,11 +56,37 @@ const empty = (): Progress => ({
 
 const keyOf = () => progressKey(activeProfileId())
 
+/** Moves progress saved on merged (removed) question ids onto the id that stayed. Safe to run more than once. */
+export function migrateIds(p: Progress): Progress {
+  const to = (id: string) => ID_ALIASES[id] ?? id
+  const moved = (ids: string[] | undefined) => (ids ?? []).some(id => id in ID_ALIASES)
+  if (!moved(Object.keys(p.questions ?? {})) && !moved(Object.keys(p.review ?? {})) && !moved(p.bookmarks) && !moved(p.known)) return p
+  const questions: Record<string, QuestionProgress> = {}
+  for (const [id, qp] of Object.entries(p.questions ?? {})) {
+    const k = to(id), had = questions[k]
+    questions[k] = !had ? qp : {
+      attempts: had.attempts + qp.attempts,
+      correct: had.correct + qp.correct,
+      lastResult: had.lastAt >= qp.lastAt ? had.lastResult : qp.lastResult,
+      lastAt: had.lastAt >= qp.lastAt ? had.lastAt : qp.lastAt,
+    }
+  }
+  const review: Record<string, ReviewState> = {}
+  for (const [id, r] of Object.entries(p.review ?? {})) { const k = to(id); review[k] = review[k] ? newer(review[k], r) : r }
+  return {
+    ...p,
+    questions,
+    review,
+    bookmarks: [...new Set((p.bookmarks ?? []).map(to))],
+    known: [...new Set((p.known ?? []).map(to))],
+  }
+}
+
 function load(): Progress {
   try {
     const raw = localStorage.getItem(keyOf())
     if (!raw) return empty()
-    return { ...empty(), ...(JSON.parse(raw) as Progress) }
+    return migrateIds({ ...empty(), ...(JSON.parse(raw) as Progress) })
   } catch {
     return empty()
   }
@@ -344,8 +371,10 @@ function mergeSessions(a: SessionLog[], b: SessionLog[]): SessionLog[] {
 
 /** Merge a progress JSON (from a backup or a synced file) into the current user's record. */
 export function mergeProgress(text: string) {
-  const incoming = JSON.parse(text) as Progress
-  if (incoming.schemaVersion !== 1) throw new Error('Unknown progress file version')
+  const parsed = JSON.parse(text) as Progress
+  if (parsed.schemaVersion !== 1) throw new Error('Unknown progress file version')
+  const incoming = migrateIds(parsed)
+  state = migrateIds(state)
   // A section reset on either device wins over older data from the other one.
   const resetAt: Record<string, string> = { ...incoming.resetAt }
   for (const [t, at] of Object.entries(state.resetAt ?? {})) if (!resetAt[t] || at > resetAt[t]) resetAt[t] = at

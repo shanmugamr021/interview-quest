@@ -39,7 +39,7 @@ Rules:
 2. Give every question exactly one `- [x]` option. Use 3 to 4 options.
 3. Write explanations in your own words. Don't paste text from books or PDFs.
 4. Avoid `;` inside Mermaid labels, because Mermaid treats it as a line break.
-5. Run `npm run build`. Open **Notes** in the app and check that the new question and its diagram show up.
+5. Run `npm test`. It fails when a question text appears twice, when an SQL question sits outside the SQL tracks, or when a merged id (in `src/content/idAliases.ts`) is reused. Then run `npm run build`. Open **Notes** in the app and check that the new question and its diagram show up.
 
 ## Add a new track
 
