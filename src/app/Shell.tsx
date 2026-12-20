@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { createElement, useState, type ReactNode } from 'react'
+import { IN_CLAUDE } from '../claude/runtime'
 import { SideMenu } from '../components/ui/SideMenu'
 import { SyncError, SyncPill } from '../features/sync/SyncNotice'
 import { ThemePicker } from '../theme/ThemePicker'
@@ -33,6 +34,10 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
           <SyncPill />
           <ThemePicker />
           <UserSwitcher />
+          {IN_CLAUDE && (
+            // Claude's own people, Comment and Share buttons, drawn in this top bar (the page claims Claude's row). Hidden while not offered.
+            <span className="claude-tools">{createElement('claude-people')}{createElement('claude-comment')}{createElement('claude-share')}</span>
+          )}
         </div>
       </header>
       {group.views.length > 1 && (

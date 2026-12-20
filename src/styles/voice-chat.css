@@ -48,3 +48,7 @@ button.chat-fab.primary { position: fixed; width: auto; }
 .chat-top { border-radius: 999px !important; padding: 6px 14px; min-height: 40px; font-weight: 600; background: var(--accent-soft); border-color: transparent; color: var(--text); white-space: nowrap; }
 .chat-top[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
 .in-claude .chat-form { padding-right: 76px; }
+
+/* Claude page: Claude's people, Comment and Share buttons sit in the top bar, in the app's colours. */
+.claude-tools { display: inline-flex; align-items: center; gap: 6px; --claude-color: var(--text); --claude-background: var(--surface-2); --claude-radius: 999px; --claude-height: 36px; --claude-font-family: inherit; }
+.claude-tools:empty { display: none; }
