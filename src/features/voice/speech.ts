@@ -128,6 +128,8 @@ export function updateVoice(patch: Partial<VoiceSettings>) {
 }
 
 const subscribe = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb) } }
+export const getVoiceSettings = () => settings
+export const onVoiceChange = subscribe
 export const useSpeech = () => useSyncExternalStore(subscribe, () => state)
 export const useVoiceSettings = () => useSyncExternalStore(subscribe, () => settings)
 /** The id being read right now (for cleanups that run outside render). */

@@ -65,3 +65,49 @@ async function start() {
 }
 
 if (IN_CLAUDE) void start()
+
+// ---------- Preferences (reveal-answer setting, theme, voice) ----------
+// A Claude page's own browser storage can be reset when a new version loads, so these also live in the private store.
+import { getUserSettings, onUserSettingsChange, updateUserSettings } from '../lib/settings'
+import { applyTheme, savedTheme, THEMES, type ThemeId } from '../theme/themes'
+import { getVoiceSettings, onVoiceChange, updateVoice, type VoiceSettings } from '../features/voice/speech'
+
+type Prefs = { revealRequired?: boolean; theme?: string; voice?: Partial<Pick<VoiceSettings, 'rate' | 'engine' | 'voiceURI' | 'claudeVoice'>> }
+const currentPrefs = (): Prefs => {
+  const v = getVoiceSettings()
+  return { revealRequired: getUserSettings().revealRequired, theme: document.documentElement.dataset.iqTheme || savedTheme(), voice: { rate: v.rate, engine: v.engine, voiceURI: v.voiceURI, claudeVoice: v.claudeVoice } }
+}
+
+async function startPrefs() {
+  const [db, user] = await Promise.all([capability<Db>('db'), capability<User>('user')])
+  if (!db || !user) return
+  try {
+    const id = await user.id()
+    const doc = db.doc(`data/users/${id}/prefs`)
+    const snap = await doc.get()
+    if (!snap.exists && snap.metadata?.fromCache) return // unsure what's stored: don't overwrite
+    if (snap.exists) {
+      const p = (snap.data() ?? {}) as Prefs
+      if (typeof p.revealRequired === 'boolean') updateUserSettings({ revealRequired: p.revealRequired })
+      if (p.theme && THEMES.some(t => t.id === p.theme)) applyTheme(p.theme as ThemeId)
+      if (p.voice) updateVoice(p.voice)
+    }
+    let last = JSON.stringify(currentPrefs())
+    let t: ReturnType<typeof setTimeout> | undefined
+    const save = () => {
+      clearTimeout(t)
+      t = setTimeout(() => {
+        const next = JSON.stringify(currentPrefs())
+        if (next === last) return
+        last = next
+        doc.set(JSON.parse(next) as Record<string, unknown>).catch(() => { last = '' })
+      }, 800)
+    }
+    if (!snap.exists) { last = ''; save() }
+    onUserSettingsChange(save)
+    onVoiceChange(save)
+    window.addEventListener('iq-theme', save)
+  } catch { /* preferences stay in this browser */ }
+}
+
+if (IN_CLAUDE) void startPrefs()

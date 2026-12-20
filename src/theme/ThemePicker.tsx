@@ -14,6 +14,12 @@ export function ThemePicker() {
     return () => document.removeEventListener('mousedown', off)
   }, [open])
 
+  useEffect(() => { // a theme restored from the saved copy (Claude page) updates the picker too
+    const on = (e: Event) => setCur((e as CustomEvent<ThemeId>).detail)
+    window.addEventListener('iq-theme', on)
+    return () => window.removeEventListener('iq-theme', on)
+  }, [])
+
   const pick = (id: ThemeId) => { applyTheme(id); setCur(id); setOpen(false) }
 
   return (

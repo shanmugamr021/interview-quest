@@ -27,6 +27,10 @@ export function updateUserSettings(patch: Partial<UserSettings>) {
   listeners.forEach(l => l())
 }
 
+export const getUserSettings = () => current
+/** Subscribe to settings changes (used by the Claude page to save them). */
+export function onUserSettingsChange(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn) } }
+
 export function useUserSettings(): UserSettings {
   return useSyncExternalStore(
     cb => { listeners.add(cb); return () => listeners.delete(cb) },
