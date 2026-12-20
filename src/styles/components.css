@@ -86,6 +86,7 @@ button.danger-btn { border-color: var(--bad); color: var(--bad); }
 .md th, .md td, .table th, .table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
 .md th, .table th { background: var(--surface-2); }
 .code { background: var(--code-bg); color: var(--code-text); padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.5; position: relative; }
+.code[data-lang] { padding-top: 26px; }
 .code[data-lang]::after { content: attr(data-lang); position: absolute; top: 6px; right: 10px; font-size: 11px; opacity: .5; }
 code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
 .diagram { background: var(--surface-2); border-radius: 10px; padding: 12px; margin: 12px 0; overflow-x: auto; text-align: center; }

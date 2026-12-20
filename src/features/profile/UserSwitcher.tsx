@@ -3,6 +3,7 @@ import { signOut, useUser } from '../../auth/auth'
 import { goTo } from '../../lib/navigate'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { updateUserSettings, useUserSettings } from '../../lib/settings'
+import { IN_CLAUDE } from '../../claude/runtime'
 
 /** Account chip in the top bar: shows the Google account and offers Sign out. */
 export function UserSwitcher() {
@@ -32,7 +33,7 @@ export function UserSwitcher() {
       {open && (
         <div className="user-pop" role="menu">
           <p><b>{user.name}</b></p>
-          <p className="muted small">{user.email}</p>
+          {user.email && <p className="muted small">{user.email}</p>}
           <label className="user-setting">
             <input
               type="checkbox"
@@ -47,7 +48,7 @@ export function UserSwitcher() {
           <button role="menuitem" onClick={() => { setOpen(false); goTo('profile') }}>Profile &amp; settings</button>
           <button role="menuitem" onClick={() => { setOpen(false); goTo('help') }}>Help</button>
           <button role="menuitem" onClick={() => { setOpen(false); goTo('about') }}>About</button>
-          <button role="menuitem" onClick={() => { setOpen(false); setConfirming(true) }}>Sign out</button>
+          {!IN_CLAUDE && <button role="menuitem" onClick={() => { setOpen(false); setConfirming(true) }}>Sign out</button>}
         </div>
       )}
       {confirming && (

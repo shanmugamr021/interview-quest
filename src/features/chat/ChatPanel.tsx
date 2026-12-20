@@ -45,7 +45,8 @@ export function ChatPanel() {
     catch { toast('Copy did not work in this browser.') }
   }
 
-  if (!open) return <button className="chat-fab primary" onClick={() => setOpen(true)} aria-label="Open chat">💬 Chat</button>
+  // In the Claude page the Chat button sits in the top bar (ChatTopButton), clear of Claude's own corner button.
+  if (!open) return IN_CLAUDE ? null : <button className="chat-fab primary" onClick={() => setOpen(true)} aria-label="Open chat">💬 Chat</button>
 
   return (
     <aside className="chat-panel" role="dialog" aria-label="Interview Quest chat">
@@ -79,4 +80,11 @@ export function ChatPanel() {
       </form>
     </aside>
   )
+}
+
+/** Top-bar Chat button for the Claude page build. */
+export function ChatTopButton() {
+  const open = useChatOpen()
+  if (!IN_CLAUDE) return null
+  return <button className="chat-top" aria-label="Open chat" aria-expanded={open} onClick={() => setOpen(!open)}>💬 Chat</button>
 }

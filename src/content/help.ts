@@ -1,4 +1,5 @@
 // All help, FAQ and About text lives here so the components stay small. Edit the words here only.
+import { IN_CLAUDE } from '../claude/runtime'
 
 export interface Tip { title: string; body: string }
 
@@ -18,7 +19,7 @@ export const TIPS: Record<string, Tip> = {
   books: { title: 'Books', body: 'Your own study books as PDFs: the .NET, Angular, React and Azure interview books, and the Scaler Python, SQL and DSA books. Tap a book to read it inside the app, or Open / Download it. Their questions are also added to Flashcards, Programs and Notes.' },
   progress: { title: 'Progress', body: 'Your totals, completion by track, activity over the last 12 weeks, badges and recent sessions. At the bottom, "Saved data" shows where your progress is saved and what exactly is stored.' },
   interview: { title: '1-Hour Final Refreshment', body: 'One focused ~1-hour refresher per subject (.NET 1h, React 1h, Azure 1h, Angular 1h, SQL 1h, System Design 1h, Coding/DSA 1h), sampling high-yield questions across every chapter with compressed answers.' },
-  sync: { title: 'Saving your progress', body: 'When you sign in, you also allow the app to keep files in your Google Drive. It creates a folder called "Interview Quest" and saves your complete progress there automatically after every change, so it follows you to every device. Saved data lists the files, the last save time and what is stored. After a page reload, your first click reconnects saving.' },
+  sync: IN_CLAUDE ? { title: 'Saving your progress', body: 'Interview Quest runs as a Claude page, so you are already signed in through Claude. Your complete progress saves to this page\'s private store after every change, and only you can see it. It follows you to the Claude app on your phone. Saved data shows the last save time and what is stored.' } : { title: 'Saving your progress', body: 'When you sign in, you also allow the app to keep files in your Google Drive. It creates a folder called "Interview Quest" and saves your complete progress there automatically after every change, so it follows you to every device. Saved data lists the files, the last save time and what is stored. After a page reload, your first click reconnects saving.' },
   xp: { title: 'XP and levels', body: 'Correct answers earn XP (more for expert), with a bonus when your very first answer to a question is right and a combo bonus for answers in a row. A daily streak raises XP by 10% for every 7 days, up to 50%. Levels need more XP each time, and your title changes every 5 levels.' },
   profile: { title: 'Me', body: 'Your resume summary and a mock interview built from it, so you can practise explaining your own experience.' },
 }
@@ -27,7 +28,7 @@ export interface HelpSection { id: string; icon: string; title: string; points: 
 
 export const HELP_SECTIONS: HelpSection[] = [
   { id: 'start', icon: '🚀', title: 'Getting started', points: [
-    'Sign in with Google. Your progress is saved against your account, not just this browser.',
+    IN_CLAUDE ? 'You are signed in through Claude. Your progress saves to this page\'s private store, so it follows you to the Claude app on your phone.' : 'Sign in with Google. Your progress is saved against your account, not just this browser.',
     'Start on Home: clear the daily quests, or press Daily Challenge for 5 mixed questions and a bonus.',
     'Follow a track from the first card to the last to learn in the book\'s order, easy to advanced.',
   ] },
@@ -71,6 +72,18 @@ export const HELP_SECTIONS: HelpSection[] = [
     'Click a column title to sort by it. Click again to reverse. "Book order" restores the original order.',
     'Press the star on a question to bookmark it, then use the Bookmarks chip to see only those.',
   ] },
+  ...(IN_CLAUDE ? [
+  { id: 'sync', icon: '☁️', title: 'Saving and backup', points: [
+    'Your complete progress saves to this Claude page\'s private store after every change. Only you can see it.',
+    'Open Progress and look at Saved data to see the last save time and exactly what is stored.',
+    'Export saves a backup file, Copy puts it on the clipboard and Import brings one back. Your older Google Drive copies stay in the "Interview Quest" folder in Drive.',
+  ] },
+  { id: 'privacy', icon: '🔒', title: 'Chat, voice and privacy', points: [
+    'The 💬 Chat asks Claude directly. The first time, Claude asks you to allow it on this page.',
+    'Listen reads answers in a Claude voice. Change the voice and speed with the ⚙ button. If a Claude voice can\'t play, the browser voice takes over.',
+    'Progress, chat history and voice settings are not shared with anyone.',
+  ] },
+  ] : [
   { id: 'sync', icon: '☁️', title: 'Saving and backup', points: [
     'Sign in with Google and tick the Google Drive box once. The app creates an "Interview Quest" folder in your Drive and saves your complete progress there: nothing is trimmed, and every quiz session is kept. It can see only the files it created, never the rest of your Drive.',
     'A dated copy goes into a Backups folder once a day and is never deleted, so you can always go back.',
@@ -83,12 +96,18 @@ export const HELP_SECTIONS: HelpSection[] = [
     'Progress is kept in this browser and in your own Drive. It is not shared with anyone.',
     'Sign out from your name in the top right. Your saved progress stays so you can pick up again.',
   ] },
+  ]),
 ]
 
 export const FAQ: { q: string; a: string }[] = [
+  ...(IN_CLAUDE ? [
+  { q: 'Where is the Google sign-in?', a: 'Not needed here. As a Claude page you are already signed in through Claude, and progress saves to the page\'s private store.' },
+  { q: 'Chat or Listen says Claude is not available.', a: 'Open the page inside Claude (claude.ai or the Claude app) and allow chat and voice when Claude asks. If you said no before, open the page menu in Claude to allow them again.' },
+  ] : [
   { q: 'Why do I have to sign in?', a: 'Progress is kept per Google account so it follows you across devices and stays separate if someone else uses the same computer.' },
   { q: 'Google says the app is not verified. Is that safe?', a: 'The app is in testing mode, so Google shows that notice for every new app. Only accounts the owner added as test users can sign in. Press Continue.' },
   { q: 'My points are different on another device or address, or show 0.', a: 'Each address (localhost and the live site) keeps its own copy first. Sign in on both, tick the Google Drive box, and they merge from your Drive and keep the higher values. If it still differs, open Progress, check Saved data and press Retry saving to Drive.' },
+  ]),
   { q: 'The page showed an error after an update.', a: 'The site was updated while an old copy was open. Refresh the page (Ctrl+Shift+R). The app also reloads itself once after an update.' },
   { q: 'Why is Boss Round greyed out?', a: 'Boss rounds are for one track. Pick a track chip first.' },
   { q: 'Why does Fix My Mistakes say there is nothing to fix?', a: 'It lists questions whose last answer was wrong. Answer some quiz questions and come back.' },
@@ -99,8 +118,8 @@ export const FAQ: { q: string; a: string }[] = [
 export const ABOUT = {
   purpose: 'Interview Quest is a study game for advanced interviews in .NET 8, React, Angular, Azure, SQL Server and system design. It turns revision into short quizzes, flashcards and coding problems with XP, levels, streaks and badges, so you can see steady progress.',
   content: 'Questions, cards and programs are written as plain Markdown files in the project, in original wording. Cards follow the order of the study notes they were based on, from easy to advanced. Nothing is copied word for word from any book or PDF.',
-  stack: ['React 19 and TypeScript', 'Vite for building', 'three.js for the 3D background and celebrations', 'Mermaid for diagrams', 'Markdown for all content', 'Google Identity Services and the Drive API for sign-in and saving', 'GitHub Pages and GitHub Actions for hosting'],
-  privacy: 'The app has no backend. Progress lives in your browser and in an "Interview Quest" folder in your own Google Drive. Sign-in gives the app your name, email and picture, plus access to that one folder.',
+  stack: ['React 19 and TypeScript', 'Vite for building', 'three.js for the 3D background and celebrations', 'Mermaid for diagrams', 'Markdown for all content', ...(IN_CLAUDE ? ['A Claude page: Claude chat, Claude voices and a private store'] : ['Google Identity Services and the Drive API for sign-in and saving', 'GitHub Pages and GitHub Actions for hosting'])],
+  privacy: IN_CLAUDE ? 'Progress saves to this Claude page\'s private store, which only you can see. Chat and voice go through Claude.' : 'The app has no backend. Progress lives in your browser and in an "Interview Quest" folder in your own Google Drive. Sign-in gives the app your name, email and picture, plus access to that one folder.',
   issues: 'Found a wrong answer or a bug? Note the question text or the page and tell the project owner, or open an issue on the GitHub repository.',
   repo: 'https://github.com/shanmugamr021/interview-quest',
 }

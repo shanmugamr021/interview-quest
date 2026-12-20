@@ -40,3 +40,11 @@
 .azure-setup p { margin: 0; }
 .voice-tip { margin: 0; padding: 8px 10px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; }
 .voice-error { margin: 0; color: var(--bad); }
+
+/* The chat button must float over the page: the general button.primary rules (position: relative, full width on phones) beat .chat-fab otherwise. */
+button.chat-fab.primary { position: fixed; width: auto; }
+
+/* Claude page: Chat lives in the top bar instead of a floating corner button. */
+.chat-top { border-radius: 999px !important; padding: 6px 14px; min-height: 40px; font-weight: 600; background: var(--accent-soft); border-color: transparent; color: var(--text); white-space: nowrap; }
+.chat-top[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+.in-claude .chat-form { padding-right: 76px; }
