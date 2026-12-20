@@ -47,7 +47,7 @@ textarea{flex:1;resize:none;font:inherit;font-size:16px;background:var(--pan);co
 <button id="voice" aria-expanded="false" aria-label="Voice and speed">⚙ Voice</button>
 <button id="clear">Clear</button>
 </header>
-<div id="vs" role="group" aria-label="Voice settings"><span>Speed</span><span id="rates"></span><label>Voice <select id="vsel"><option value="">Device default</option></select></label></div>
+<div id="vs" role="group" aria-label="Voice settings"><span>Speed</span><span id="rates"></span><label>Voice <select id="vsel"><option value="">Best available</option></select></label><span id="vtip" style="display:none;flex-basis:100%;color:var(--mut)">This browser only has robotic voices. Open this page in Microsoft Edge for free natural voices (named "Online (Natural)", like Neerja or Prabhat).</span></div>
 <div id="focus"><div><b>About</b><span id="ftxt"></span><button id="fx" aria-label="Stop using this question">✕</button></div></div>
 <div id="log" aria-live="polite">
 <p class="hint">Ask anything about your interview topics: .NET, React, Azure, Angular, SQL Server, system design or DSA. When Interview Quest is open from here, I also see the question you're on, and the chat panel inside the app answers through this page.</p>
@@ -124,7 +124,7 @@ function listen(text, btn) {
   stopVoice()
   const parts = chunks(spoken(text)), g = gen
   playing = btn; btn.textContent = '⏹ Stop'
-  const v = voice.uri && synth.getVoices().find(x => x.voiceURI === voice.uri)
+  const v = (voice.uri && synth.getVoices().find(x => x.voiceURI === voice.uri)) || best()
   const say = i => {
     if (g !== gen) return
     if (i >= parts.length) { stopVoice(); return }
@@ -135,13 +135,19 @@ function listen(text, btn) {
   }
   setTimeout(() => say(0), 60)
 }
+const qual = v => /natural|neural|premium|enhanced|siri/i.test(v.name) ? 0 : (/google|online/i.test(v.name) || !v.localService) ? 1 : 2
+const lr = l => l === 'en-IN' ? 0 : /^en-(US|GB)/.test(l) ? 1 : l.startsWith('en') ? 2 : 5
+const ranked = () => (synth ? synth.getVoices() : []).slice().sort((a, b) => (lr(a.lang) >= 5 ? 100 : 0) + qual(a) * 10 + lr(a.lang) - ((lr(b.lang) >= 5 ? 100 : 0) + qual(b) * 10 + lr(b.lang)) || a.name.localeCompare(b.name))
+const best = () => ranked().find(v => v.lang.startsWith('en'))
 function voiceUI() {
   const r = $('rates'); r.textContent = ''
   for (const x of RATES) { const b = document.createElement('button'); b.textContent = x + '×'; if (x === voice.rate) b.className = 'p'; b.setAttribute('aria-pressed', x === voice.rate); b.onclick = () => { voice.rate = x; saveVoice(); voiceUI() }; r.append(b) }
-  const sel = $('vsel'), vs = synth ? synth.getVoices().slice().sort((a, b) => (a.lang.startsWith('en') ? 0 : 1) - (b.lang.startsWith('en') ? 0 : 1) || a.name.localeCompare(b.name)) : []
-  sel.length = 1
-  for (const x of vs) { const o = document.createElement('option'); o.value = x.voiceURI; o.textContent = `${x.name} (${x.lang})`; sel.append(o) }
+  const sel = $('vsel'), vs = ranked(), b = best()
+  sel.length = 1; sel.options[0].textContent = 'Best available' + (b ? ` (${b.name})` : '')
+  for (const x of vs) { const o = document.createElement('option'); o.value = x.voiceURI; o.textContent = `${['Natural', 'Good', 'Basic'][qual(x)]}: ${x.name} (${x.lang})`; sel.append(o) }
   sel.value = voice.uri
+  const en = vs.filter(x => x.lang.startsWith('en'))
+  $('vtip').style.display = en.length && en.every(x => qual(x) === 2) ? 'block' : 'none'
 }
 $('vsel').onchange = e => { voice.uri = e.target.value; saveVoice() }
 synth && synth.addEventListener && synth.addEventListener('voiceschanged', voiceUI)

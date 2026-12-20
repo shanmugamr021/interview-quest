@@ -33,7 +33,7 @@ To add questions, notes or a new track, see [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
 
 ## Read aloud and chat
 
-- **Listen:** every place that shows an answer (Learn, Flashcards, Review, Play, results, Tracks and Notes cards, Interview, Programs) has a 🔊 Listen bar with pause, skip, stop, speed and voice. Books can read the page you are on. It uses the browser's own speech (`src/features/voice/`), so it is free and needs no key.
+- **Listen:** every place that shows an answer (Learn, Flashcards, Review, Play, results, Tracks and Notes cards, Interview, Programs) has a 🔊 Listen bar with pause, skip, stop, speed and voice. Books can read the page you are on. It uses the browser's own speech (`src/features/voice/`) and picks its most natural voice by itself (Microsoft Edge has free "Online (Natural)" voices). Optional: Azure neural voices with your own Speech key, which is saved only in your browser, never in this repo.
 - **Chat:** the 💬 Chat button opens Interview Quest's own chat panel (`src/features/chat/`), kept apart from any other app. Answers come from the "Interview Quest chat" page in Claude (`claude-page/index.html`, https://claude.ai/artifact/CvHU5tsG7aV7FK33cJGqea): open that page and press **Open Interview Quest**, and the two tabs link with `postMessage`. The app trusts only that page's frame origin. The page also works on its own, on a phone too.
 
 ## Privacy
