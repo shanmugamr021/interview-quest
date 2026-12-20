@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { openPdf } from './pdfjs'
 import { PdfPage } from './PdfPage'
 import { PdfToolbar } from './PdfToolbar'
+import { PageListen } from './PageListen'
 
 const ZOOMS = [1, 1.25, 1.5, 2]
 const pageKey = (id: string) => `iq-book-page:${id}`
@@ -71,7 +72,7 @@ export function PdfViewer({ id, url, full, onFull, extra }: { id: string; url: s
   return (
     <div className="pdf-viewer">
       <PdfToolbar page={page} pages={doc?.numPages ?? 0} onGo={goTo} zoom={zoom} zooms={ZOOMS.length}
-        onZoom={d => setZoom(z => Math.min(ZOOMS.length - 1, Math.max(0, z + d)))} full={full} onFull={onFull} extra={extra} />
+        onZoom={d => setZoom(z => Math.min(ZOOMS.length - 1, Math.max(0, z + d)))} full={full} onFull={onFull} extra={<>{extra}<PageListen id={id} doc={doc} page={page} /></>} />
       <div ref={el => { scroller.current = el; setRoot(el) }} className="pdf-scroll" onScroll={onScroll}>
         {error && <p className="card center">{error}</p>}
         {!doc && !error && <p className="card center muted">Opening book…</p>}

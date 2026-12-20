@@ -3,6 +3,8 @@ import { Markdown } from '../../components/Markdown'
 import type { Question as Program } from '../../content/questions'
 import { markKnown, XP, useProgress } from '../../game/store'
 import { SourceTags } from '../../components/ui/Tags'
+import { ReadAloud } from '../voice/ReadAloud'
+import { spoken } from '../voice/spoken'
 
 const COLOR = { easy: 'tag ok', medium: 'tag', hard: 'tag expert' } as const
 
@@ -22,6 +24,8 @@ export function ProgramCard({ p, open, onToggle }: { p: Program; open: boolean; 
       </button>
       {open && (
         <div className="stack">
+          <ReadAloud id={`program-${p.id}-${show ? 's' : 'q'}`} q={p} label={show ? 'Listen with solution' : 'Listen'}
+            text={() => `Problem. ${spoken(p.question)}. ${spoken(p.statement ?? '')}${show ? ` Solution. ${spoken(p.solution ?? '')}` : ''}`} />
           <Markdown>{p.statement ?? ''}</Markdown>
           <button className={show ? '' : 'primary'} aria-expanded={show} onClick={() => setShow(v => !v)}>{show ? '▾ Hide solution' : '▸ Show solution'}</button>
           {show && <Markdown>{p.solution ?? ''}</Markdown>}

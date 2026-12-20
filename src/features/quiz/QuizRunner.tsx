@@ -7,6 +7,8 @@ import type { QuizConfig } from './modes'
 import { OptionList } from './OptionList'
 import { QuizHeader } from './QuizHeader'
 import { useCountdown } from './useCountdown'
+import { ReadAloud } from '../voice/ReadAloud'
+import { questionSpeech, spoken } from '../voice/spoken'
 
 export interface QuizResult { score: number; total: number; xp: number; timedOut: boolean }
 
@@ -53,6 +55,9 @@ export function QuizRunner({ title, questions, timeLimitSec, lives, hideExplanat
         </div>
         <WhereBar q={q} links={answered} />
         <h2 className="q-text"><Markdown>{q.question}</Markdown></h2>
+        <ReadAloud key={`${q.id}-${answered}`} id={`quiz-${q.id}-${answered ? 'a' : 'q'}`} q={answered ? q : undefined} primary={answered}
+          label={answered ? 'Listen' : 'Listen to question'}
+          text={() => answered ? questionSpeech(q, !hideExplanationUntilEnd) : `Question. ${spoken(q.question)} ${q.options.map((o, i) => `Option ${i + 1}. ${spoken(o)}.`).join(' ')}`} />
         <OptionList q={q} chosen={chosen} onChoose={choose} />
         {answered && (
           <div className={`feedback ${chosen === q.answer ? 'ok' : 'bad'}`}>

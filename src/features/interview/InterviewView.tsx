@@ -8,6 +8,8 @@ import { isComplete, markKnown, toggleBookmark, useProgress } from '../../game/s
 import { CRAM_SHEETS, CRAM_SHEET_BY_TRACK, simpleExplanation, type CramTrackSheet } from '../../lib/cram'
 import { fmtTime } from '../../lib/time'
 import { useBackButton } from '../../lib/useBackButton'
+import { ReadAloud } from '../voice/ReadAloud'
+import { questionSpeech, spoken } from '../voice/spoken'
 
 type FilterMode = 'all' | 'todo' | 'starred'
 
@@ -150,6 +152,8 @@ function CramCard({ q, num, open, onToggle }: { q: Question; num: number; open: 
         <button className="icon-btn" aria-label="Bookmark" onClick={() => toggleBookmark(q.id)}>{starred ? '★' : '☆'}</button>
       </div>
       <p className="cram-summary">{simple}</p>
+      <ReadAloud id={`cram-${q.id}-${open ? 'full' : 'short'}`} q={q} label={open ? 'Listen to full' : 'Listen'}
+        text={() => open ? questionSpeech(q) : `Question. ${spoken(q.question)} In short. ${spoken(simple)}`} />
       <div className="cram-actions">
         <button className="link-btn small" onClick={onToggle}>{open ? '▾ Hide full' : '▸ Full details'}</button>
         {q.options.length === 0 && (

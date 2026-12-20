@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Quest chat</title>
+<meta name="claude:search" content="A study chat for an interview-prep app: ask Claude about .NET, React, Azure, Angular, SQL Server, system design and DSA questions and get short, interview-ready explanations. Answers can be read aloud with speed and voice choice. It can link to the Interview Quest app so the app's own chat panel gets answers too. Dark chat layout with purple accents, like a tutor or study buddy.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5ff,#0b0e1a);--pan:light-dark(#ffffff,#131830);--pan2:light-dark(#eceaff,#1c2242);--line:light-dark(#d9d6f5,#2a3160);--ink:light-dark(#151833,#eef1ff);--mut:light-dark(#5b6085,#9ba3cc);--acc:#7b6bff;--acc2:light-dark(#0a8fb8,#38d6ff);--on:#ffffff;--code:light-dark(#f0eefc,#080b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:3px solid var(--acc);background:var(--pan)}
+h1{font:800 22px/1.1 Figtree,system-ui,sans-serif;margin:0;margin-right:auto}h1 span{color:var(--acc)}
+.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--pan2);color:var(--mut)}.st.on{background:var(--acc);color:var(--on)}
+button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--pan2);color:var(--ink);padding:8px 14px;min-height:44px;border-radius:10px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--on)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+#focus{display:none;max-width:820px;width:100%;margin:10px auto 0;padding:0 16px}
+#focus div{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:center}
+#focus b{color:var(--acc)}#focus span{flex:1}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:820px;width:100%;margin:0 auto}
+.hint{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.m{max-width:92%;padding:10px 14px;border-radius:14px}
+.me{align-self:flex-end;background:var(--acc);color:var(--on);white-space:pre-wrap}
+.cl{align-self:flex-start;background:var(--pan);border:1px solid var(--line)}.cl.err{border-left:4px solid #e0a100}
+.cl p{margin:.4em 0}.cl ul{margin:.4em 0;padding-left:1.3em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.via{font-size:12px;color:var(--mut);margin-top:4px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}.tools button{min-height:36px;padding:4px 10px;font-size:14px}
+form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);max-width:820px;width:100%;margin:0 auto}
+textarea{flex:1;resize:none;font:inherit;font-size:16px;background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#vs{display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 16px;background:var(--pan);border-bottom:1px solid var(--line);font-size:14px}
+#vs select{font:inherit;font-size:16px;max-width:100%;padding:6px;border-radius:8px;background:var(--pan2);color:var(--ink);border:1px solid var(--line)}
+#note{font-size:13px;color:var(--mut);padding:0 16px 10px;max-width:820px;width:100%;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Interview Quest <span>chat</span></h1>
+<span id="st" class="st">App not open</span>
+<button id="open" class="p">Open Interview Quest</button>
+<button id="voice" aria-expanded="false" aria-label="Voice and speed">⚙ Voice</button>
+<button id="clear">Clear</button>
+</header>
+<div id="vs" role="group" aria-label="Voice settings"><span>Speed</span><span id="rates"></span><label>Voice <select id="vsel"><option value="">Device default</option></select></label></div>
+<div id="focus"><div><b>About</b><span id="ftxt"></span><button id="fx" aria-label="Stop using this question">✕</button></div></div>
+<div id="log" aria-live="polite">
+<p class="hint">Ask anything about your interview topics: .NET, React, Azure, Angular, SQL Server, system design or DSA. When Interview Quest is open from here, I also see the question you're on, and the chat panel inside the app answers through this page.</p>
+<div class="chips" id="chips"></div>
+</div>
+<form id="f"><label for="q" style="position:absolute;left:-9999px">Message</label><textarea id="q" rows="2" maxlength="4000" placeholder="Ask about a question or concept"></textarea><button id="go" class="p">Send</button></form>
+<p id="note">The first time, Claude asks you to allow it on this page. Keep this tab open while you use the chat inside Interview Quest.</p>
+<script>
+{
+const IQ = 'https://shanmugamr021.github.io'
+const IQ_URL = IQ + '/interview-quest/'
+const NAME = 'interview-quest-linked'
+const $ = id => document.getElementById(id)
+const log = $('log'), q = $('q'), go = $('go'), st = $('st')
+let sample = null, app = null, busy = false, focus = null, dropFocus = false
+const pending = new Map()
+claude.use('sample').then(s => { sample = s; if (!s) add('cl err', 'Claude is not available in this view. Open this page in Claude.') })
+
+let hist = []
+try { hist = JSON.parse(localStorage.getItem('iq-chat') || '[]') } catch {}
+const keep = () => { try { localStorage.setItem('iq-chat', JSON.stringify(hist.slice(-60))) } catch {} }
+
+/* ---------- small, safe Markdown: text nodes only ---------- */
+function inline(el, text) {
+  const re = /(`[^`]+`|\*\*[^*]+\*\*)/g
+  let last = 0, m
+  while ((m = re.exec(text))) {
+    if (m.index > last) el.append(text.slice(last, m.index))
+    const t = m[0]
+    const n = document.createElement(t[0] === '`' ? 'code' : 'strong')
+    n.textContent = t[0] === '`' ? t.slice(1, -1) : t.slice(2, -2)
+    el.append(n); last = m.index + t.length
+  }
+  if (last < text.length) el.append(text.slice(last))
+}
+function render(el, md) {
+  const lines = String(md).split('\n')
+  let i = 0, list = null, para = []
+  const flush = () => { if (para.length) { const p = document.createElement('p'); inline(p, para.join(' ')); el.append(p); para = [] } }
+  while (i < lines.length) {
+    const l = lines[i]
+    if (/^```/.test(l)) {
+      flush(); list = null
+      const code = []; i++
+      while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++])
+      const pre = document.createElement('pre'), c = document.createElement('code'); c.textContent = code.join('\n'); pre.append(c); el.append(pre); i++; continue
+    }
+    const li = /^\s*(?:[-*+]|\d+[.)])\s+(.*)$/.exec(l)
+    if (li) { flush(); if (!list) { list = document.createElement('ul'); el.append(list) } const x = document.createElement('li'); inline(x, li[1]); list.append(x); i++; continue }
+    list = null
+    if (!l.trim()) { flush(); i++; continue }
+    const h = /^#{1,6}\s+(.*)$/.exec(l)
+    if (h) { flush(); const p = document.createElement('p'), b = document.createElement('strong'); b.textContent = h[1]; p.append(b); el.append(p); i++; continue }
+    para.push(l); i++
+  }
+  flush()
+}
+
+/* ---------- read aloud ---------- */
+const synth = 'speechSynthesis' in window ? speechSynthesis : null
+const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2]
+let voice = { rate: 1, uri: '' }
+try { voice = { ...voice, ...JSON.parse(localStorage.getItem('iq-chat-voice') || '{}') } } catch {}
+const saveVoice = () => { try { localStorage.setItem('iq-chat-voice', JSON.stringify(voice)) } catch {} }
+let gen = 0, playing = null
+function spoken(md) {
+  return md.replace(/```[\s\S]*?```/g, ' (A code example is shown on screen.) ').replace(/`([^`]+)`/g, '$1').replace(/[*#_|>]/g, ' ').replace(/\n+/g, '. ').replace(/\s+/g, ' ').replace(/(\.\s*){2,}/g, '. ').trim()
+}
+function chunks(t) { const out = []; let cur = ''; for (const p of t.match(/[^.!?;:]+[.!?;:]*\s*/g) || []) { if ((cur + p).length > 220 && cur) { out.push(cur); cur = '' } cur += p } if (cur.trim()) out.push(cur); return out }
+function stopVoice() { gen++; synth && synth.cancel(); if (playing) playing.textContent = '🔊 Listen'; playing = null }
+function listen(text, btn) {
+  if (!synth) return
+  if (playing === btn) { stopVoice(); return }
+  stopVoice()
+  const parts = chunks(spoken(text)), g = gen
+  playing = btn; btn.textContent = '⏹ Stop'
+  const v = voice.uri && synth.getVoices().find(x => x.voiceURI === voice.uri)
+  const say = i => {
+    if (g !== gen) return
+    if (i >= parts.length) { stopVoice(); return }
+    const u = new SpeechSynthesisUtterance(parts[i]); u.rate = voice.rate
+    if (v) { u.voice = v; u.lang = v.lang } else u.lang = 'en-IN'
+    u.onend = () => say(i + 1); u.onerror = () => { if (g === gen) stopVoice() }
+    synth.speak(u)
+  }
+  setTimeout(() => say(0), 60)
+}
+function voiceUI() {
+  const r = $('rates'); r.textContent = ''
+  for (const x of RATES) { const b = document.createElement('button'); b.textContent = x + '×'; if (x === voice.rate) b.className = 'p'; b.setAttribute('aria-pressed', x === voice.rate); b.onclick = () => { voice.rate = x; saveVoice(); voiceUI() }; r.append(b) }
+  const sel = $('vsel'), vs = synth ? synth.getVoices().slice().sort((a, b) => (a.lang.startsWith('en') ? 0 : 1) - (b.lang.startsWith('en') ? 0 : 1) || a.name.localeCompare(b.name)) : []
+  sel.length = 1
+  for (const x of vs) { const o = document.createElement('option'); o.value = x.voiceURI; o.textContent = `${x.name} (${x.lang})`; sel.append(o) }
+  sel.value = voice.uri
+}
+$('vsel').onchange = e => { voice.uri = e.target.value; saveVoice() }
+synth && synth.addEventListener && synth.addEventListener('voiceschanged', voiceUI)
+$('voice').onclick = () => { const s = $('vs'), open = s.style.display !== 'flex'; s.style.display = open ? 'flex' : 'none'; $('voice').setAttribute('aria-expanded', open); if (open) voiceUI() }
+if (!synth) $('voice').style.display = 'none'
+
+/* ---------- log ---------- */
+function add(cls, text, via) {
+  const d = document.createElement('div'); d.className = 'm ' + cls
+  if (cls === 'cl') render(d, text); else d.textContent = text
+  if (via) { const s = document.createElement('div'); s.className = 'via'; s.textContent = via; d.append(s) }
+  if (cls === 'cl') {
+    const t = document.createElement('div'); t.className = 'tools'
+    if (synth) { const b = document.createElement('button'); b.textContent = '🔊 Listen'; b.onclick = () => listen(text, b); t.append(b) }
+    const c = document.createElement('button'); c.textContent = 'Copy'
+    c.onclick = () => navigator.clipboard.writeText(text).then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1500) }, () => { c.textContent = 'Copy failed' })
+    t.append(c); d.append(t)
+  }
+  log.append(d); log.scrollTop = log.scrollHeight; return d
+}
+for (const h of hist) add(h.who === 'me' ? 'me' : 'cl', h.text, h.via)
+
+const SUGGEST = ['Explain this question simply', 'Give me a real-world example', 'How would I answer this in an interview?', 'Quiz me with 3 questions on this topic']
+for (const s of SUGGEST) { const b = document.createElement('button'); b.textContent = s; b.onclick = () => { q.value = s; $('f').requestSubmit() }; $('chips').append(b) }
+
+/* ---------- link with Interview Quest ---------- */
+const linked = () => app && !app.closed
+function setLinked(w) { app = w; st.textContent = w ? 'Interview Quest linked' : 'App not open'; st.className = 'st' + (w ? ' on' : '') }
+function askApp(format, extra, ms) {
+  return new Promise(res => {
+    if (!linked()) return res(null)
+    const requestId = Math.random().toString(36).slice(2)
+    const t = setTimeout(() => { pending.delete(requestId); res(null) }, ms)
+    pending.set(requestId, v => { clearTimeout(t); res(v) })
+    try { app.postMessage({ format, requestId, ...extra }, IQ) } catch { clearTimeout(t); res(null) }
+  })
+}
+function showFocus(f) {
+  focus = f && typeof f.question === 'string' ? f : null
+  $('focus').style.display = focus && !dropFocus ? 'block' : 'none'
+  if (focus) $('ftxt').textContent = String(focus.question).replace(/`/g, '').slice(0, 160)
+}
+$('fx').onclick = () => { dropFocus = true; showFocus(focus) }
+setInterval(async () => { if (!linked()) { if (app) setLinked(null); return } const d = await askApp('iq-context', {}, 1000); if (d) { if (d.focus?.id !== focus?.id) dropFocus = false; showFocus(d.focus) } }, 3000)
+
+addEventListener('message', e => {
+  if (e.origin !== IQ || !e.source) return
+  const d = e.data || {}
+  const reply = m => { try { e.source.postMessage(m, IQ) } catch {} }
+  if (d.format === 'iq-hello') { reply({ format: 'iq-claude-ready', ok: !!sample }); return }
+  if (d.format === 'iq-ack') { setLinked(e.source); return }
+  if (d.format === 'iq-context-data' && pending.has(d.requestId)) { pending.get(d.requestId)(d); pending.delete(d.requestId); return }
+  if (d.format === 'iq-ask' && Array.isArray(d.messages)) {
+    if (!linked()) setLinked(e.source)
+    if (!sample) { reply({ format: 'iq-answer', requestId: d.requestId, error: 'Claude is not available on the chat page. Open it in Claude.' }); return }
+    const msgs = clean(d.messages)
+    const lastQ = msgs.filter(m => m.role === 'user').pop()
+    sample(build(msgs, d.focus), { modelTier: 'default', cache: false }).then(r => {
+      const text = (r.text || '').trim() || 'Sorry, I had no answer. Ask again.'
+      reply({ format: 'iq-answer', requestId: d.requestId, text })
+      if (lastQ) { hist.push({ who: 'me', text: lastQ.content, via: 'Asked in Interview Quest' }, { who: 'cl', text }); keep(); add('me', lastQ.content, 'Asked in Interview Quest'); add('cl', text) }
+    }, err => reply({ format: 'iq-answer', requestId: d.requestId, error: errText(err) }))
+  }
+})
+
+$('open').onclick = () => {
+  if (linked()) { try { app.focus() } catch {} return }
+  let w = null
+  try { w = window.open('', NAME) } catch {}
+  if (!w) { add('cl err', 'Your browser blocked the new tab. Allow pop-ups for this page, then press Open Interview Quest again.'); return }
+  // An Interview Quest tab opened earlier answers this; a new blank tab doesn't, so load the app in it.
+  try { w.postMessage({ format: 'iq-claude-ready', ok: !!sample }, IQ) } catch {}
+  setTimeout(() => { if (!linked()) { try { w.location.href = IQ_URL } catch { window.open(IQ_URL, NAME) } } }, 1200)
+}
+$('clear').onclick = () => { hist = []; keep(); stopVoice(); log.querySelectorAll('.m').forEach(x => x.remove()) }
+
+/* ---------- asking Claude ---------- */
+const errText = e => {
+  const c = e && e.code
+  if (c === 'not_granted' || c === 'sampling_disabled') return 'Claude was not allowed on this page. Allow it, then try again.'
+  if (c === 'rate_limited') return 'Claude is busy or your usage limit is reached. Try again a little later.'
+  return 'Claude stopped. Send it again.'
+}
+function clean(list) {
+  const out = []
+  for (const m of list.slice(-14)) {
+    if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string' || !m.content.trim()) continue
+    const c = m.content.slice(0, 6000)
+    if (out.length && out[out.length - 1].role === m.role) out[out.length - 1].content += '\n\n' + c
+    else out.push({ role: m.role, content: c })
+  }
+  while (out.length && out[0].role !== 'user') out.shift()
+  return out
+}
+function build(msgs, f) {
+  const s = v => String(v ?? '').slice(0, 3500)
+  const ctx = f && typeof f.question === 'string' ? `\n\nThe question open in the app right now (use it when he says "this"):\nTrack: ${s(f.track)}  Topic: ${s(f.topic)}\nQuestion: ${s(f.question)}${f.answer ? `\nCorrect answer: ${s(f.answer)}` : ''}${f.explanation ? `\nApp's explanation: ${s(f.explanation)}` : ''}` : ''
+  const rules = `You are the study chat inside Interview Quest, Shan's interview-prep app. He is a senior full-stack developer preparing for .NET 8 / C#, React, Azure, Angular, SQL Server, system design and DSA interviews.
+How to answer:
+- Start with the direct answer, in plain friendly English. Short paragraphs or a short list.
+- Use a small code sample in a fenced block (C#, TypeScript or SQL) only when it really helps.
+- When it fits, end with "In the interview:" and two or three sentences he could say.
+- Keep it under about 250 words unless he asks for depth. If he asks you to quiz him, ask one question at a time and wait.
+- Answers are often read aloud, so avoid tables and long symbol-heavy lines.
+- Be accurate. If you are not sure about an API or a version detail, say so. Never invent APIs.${ctx}`
+  const out = msgs.map(m => ({ ...m }))
+  out[0].content = rules + '\n\n---\n\n' + out[0].content
+  return out
+}
+
+$('f').onsubmit = async e => {
+  e.preventDefault()
+  const text = q.value.trim()
+  if (!text || busy) return
+  if (!sample) { add('cl err', 'Claude is not available in this view. Open this page in Claude.'); return }
+  busy = true; go.disabled = true; q.value = ''
+  add('me', text)
+  const wait = add('m', 'Thinking…'); wait.className = 'm cl'
+  hist.push({ who: 'me', text })
+  try {
+    const ctx = await askApp('iq-context', {}, 1000)
+    if (ctx) showFocus(ctx.focus)
+    const msgs = clean(hist.map(h => ({ role: h.who === 'me' ? 'user' : 'assistant', content: h.text })))
+    const r = await sample(build(msgs, dropFocus ? null : focus), { modelTier: 'default', cache: false })
+    wait.remove()
+    const answer = (r.text || '').trim() || 'Sorry, I had no answer. Ask again.'
+    hist.push({ who: 'cl', text: answer }); keep(); add('cl', answer)
+  } catch (err) { wait.remove(); add('cl err', errText(err)); keep() }
+  finally { busy = false; go.disabled = false; q.focus() }
+}
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('f').requestSubmit() } })
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

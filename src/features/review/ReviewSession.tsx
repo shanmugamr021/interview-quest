@@ -7,6 +7,8 @@ import type { Question } from '../../content/questions'
 import { recordReview, today, XP } from '../../game/store'
 import { afterReview, intervalFor, type ReviewState } from '../../lib/srs'
 import { useUserSettings } from '../../lib/settings'
+import { ReadAloud } from '../voice/ReadAloud'
+import { questionSpeech } from '../voice/spoken'
 
 interface Item { q: Question; r: ReviewState }
 export interface RoundStats { remembered: number; forgot: number }
@@ -41,6 +43,7 @@ export function ReviewSession({ items, onDone }: { items: Item[]; onDone: (stats
         <TrackTag q={cur.q} withTopic />
         <WhereBar q={cur.q} links={isShown} />
         <h2><Markdown>{cur.q.question}</Markdown></h2>
+        <ReadAloud key={`${cur.q.id}-${isShown}`} id={`review-${cur.q.id}-${isShown ? 'a' : 'q'}`} q={cur.q} primary label={isShown ? 'Listen' : 'Listen to question'} text={() => questionSpeech(cur.q, isShown)} />
         {!isShown ? (
           <>
             <p className="muted">Try to recall the answer first, then check.</p>
