@@ -8,6 +8,7 @@ import './styles/portfolio.css'
 import './styles/voice-chat.css'
 import App from './app/App'
 import './claude/claudeStore'
+import './claude/driveBridge'
 import { IN_CLAUDE } from './claude/runtime'
 
 // Claude draws its own round button in the bottom-right corner of the page: keep our controls clear of it.

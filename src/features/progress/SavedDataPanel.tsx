@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { HelpTip } from '../../components/ui/HelpTip'
 import { QUESTION_BY_ID } from '../../content/questions'
-import { folderUrl, resumeSync, useSyncState } from '../../game/driveSync'
+import { folderUrl, resumeSync, syncWithClaude, useSyncState } from '../../game/driveSync'
 import { levelInfo, overallCompletion, useProgress } from '../../game/store'
 import { kindOf } from '../../lib/kind'
 import { IN_CLAUDE } from '../../claude/runtime'
 import { useSaveState } from '../../claude/claudeStore'
+import { syncNow, useBridge } from '../../claude/driveBridge'
 
 /** Where progress is saved (Google Drive status) and a list of exactly what is stored. */
 export function SavedDataPanel() {
   const p = useProgress()
   const sync = useSyncState()
   const saved = useSaveState()
+  const bridge = useBridge()
+  const when = (t: number | null) => t ? new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'not yet'
   const [busy, setBusy] = useState(false)
   const lvl = levelInfo(p.xp)
   const overall = overallCompletion(p)
@@ -46,7 +49,11 @@ export function SavedDataPanel() {
               ? `✅ Saved to your private Claude store${saved.lastAt ? ` · last saved ${new Date(saved.lastAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}. It follows you to the Claude app on your phone.`
               : saved.error || 'Loading your saved progress…'}
           </p>
-          <p className="small muted">Only you can see it. Your old Google Drive copies stay in the "Interview Quest" folder in Drive.</p>
+          <p className="small muted">Only you can see it.</p>
+          <h3>Google Drive sync</h3>
+          <p className="small">Keeps this page and the GitHub Pages app in step through the "Interview Quest" folder in your Drive. Last read from Drive: <b>{when(bridge.lastPull)}</b> · last saved to Drive: <b>{when(bridge.lastPush)}</b></p>
+          {bridge.error ? <p className="small" style={{ color: 'var(--bad)' }}>{bridge.error}</p> : bridge.note && <p className="small muted">{bridge.note}</p>}
+          <button className="primary" disabled={bridge.busy} onClick={() => void syncNow()}>{bridge.busy ? 'Syncing…' : 'Sync now'}</button>
         </>
       ) : (<>
       <p className={sync.syncing ? 'sync-ok' : 'sync-warn'}>
@@ -56,6 +63,8 @@ export function SavedDataPanel() {
       </p>
       {sync.error && <p className="small" style={{ color: 'var(--bad)' }}>{sync.error}</p>}
       {!sync.syncing && <button className="primary" disabled={busy} onClick={retry}>{busy ? 'Waiting for Google…' : 'Retry saving to Drive'}</button>}
+      <p className="small">Claude page: {sync.claudeAt ? `merged ${sync.claudeFile} at ${new Date(sync.claudeAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'not merged yet in this visit'}.</p>
+      <button disabled={sync.connecting} onClick={() => { syncWithClaude().catch(() => { /* shown above */ }) }}>{sync.connecting ? 'Waiting for Google…' : 'Sync with Claude page'}</button>
       {sync.folderId && (
         <>
           <p className="small"><a href={folderUrl(sync.folderId)} target="_blank" rel="noreferrer">Open the "Interview Quest" folder in Google Drive ↗</a></p>

@@ -1,7 +1,7 @@
 // Saves the full progress record to a visible "Interview Quest" folder in the user's Google Drive.
 // Scope is drive.file: the app can only see files and folders it created. Browser only: Drive REST with the sign-in token.
 import { useSyncExternalStore } from 'react'
-import { clearToken, currentToken, requestToken, type TokenMode } from '../auth/googleToken'
+import { canReadClaudeCopies, clearToken, currentToken, requestToken, type TokenMode } from '../auth/googleToken'
 import { mergeProgress, onProgressChange, progressSnapshot } from './store'
 import { IN_CLAUDE } from '../claude/runtime'
 
@@ -12,14 +12,14 @@ const PROGRESS_FILE = 'progress.json'
 const APP_PROP = { app: 'interview-quest' }
 
 export interface DriveFileInfo { name: string; modified: string; size: number }
-export interface SyncState { syncing: boolean; connecting: boolean; lastAt: number | null; error: string; folderId: string; files: DriveFileInfo[] }
+export interface SyncState { claudeAt: number | null; claudeFile: string; syncing: boolean; connecting: boolean; lastAt: number | null; error: string; folderId: string; files: DriveFileInfo[] }
 
 let stop: (() => void) | null = null
 let timer: ReturnType<typeof setTimeout> | undefined
 let folderId = ''
 let backupsId = ''
 let backedUpDay = ''
-let state: SyncState = { syncing: false, connecting: false, lastAt: null, error: '', folderId: '', files: [] }
+let state: SyncState = { claudeAt: null, claudeFile: '', syncing: false, connecting: false, lastAt: null, error: '', folderId: '', files: [] }
 const listeners = new Set<() => void>()
 const set = (patch: Partial<SyncState>) => { state = { ...state, ...patch }; listeners.forEach(l => l()) }
 
@@ -89,6 +89,30 @@ async function pull() {
   if (found[0]) mergeProgress(await (await authed(`/drive/v3/files/${found[0].id}?alt=media`)).text())
 }
 
+/** Merge the newest copy the Claude page saved in the same folder (needs the read permission from "Sync with Claude page"). */
+async function pullClaude() {
+  if (!canReadClaudeCopies()) return
+  const files = await list(`name contains 'progress-from-claude' and '${folderId}' in parents and trashed=false`, 'files(id,name,modifiedTime)')
+  const newest = files.sort((a, b) => (b.modifiedTime ?? '').localeCompare(a.modifiedTime ?? ''))[0]
+  if (!newest) return
+  mergeProgress(await (await authed(`/drive/v3/files/${newest.id}?alt=media`)).text())
+  set({ claudeAt: Date.now(), claudeFile: newest.name })
+}
+
+/** Button: ask once for permission to read the Claude page's copies, merge the newest, then save. Must follow a click. */
+export async function syncWithClaude() {
+  set({ connecting: true, error: '' })
+  try {
+    await requestToken('quiet', { read: true })
+    if (!folderId) await startSync()
+    else { await pull(); await pullClaude(); await push() }
+    set({ connecting: false })
+  } catch (e) {
+    set({ connecting: false, error: (e as Error).message })
+    throw e
+  }
+}
+
 const flush = () => { clearTimeout(timer); timer = undefined; push().catch(e => set({ error: (e as Error).message })) }
 const onHide = () => { if (document.visibilityState === 'hidden' && timer) flush() }
 
@@ -100,6 +124,7 @@ export async function startSync() {
     backupsId = await ensureFolder('Backups', folderId)
     set({ folderId })
     await pull()
+    await pullClaude().catch(() => { /* reading the Claude page's copy is optional */ })
     await push()
     stop?.()
     stop = onProgressChange(() => { clearTimeout(timer); timer = setTimeout(flush, 1500) })

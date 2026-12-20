@@ -16,6 +16,9 @@ const set = (p: Partial<SaveState>) => { state = { ...state, ...p }; listeners.f
 export const useSaveState = () => useSyncExternalStore(cb => { listeners.add(cb); return () => { listeners.delete(cb) } }, () => state)
 
 let ref: DocRef | null = null
+let markLoaded: () => void = () => {}
+/** Resolves once the saved progress has been read (or couldn't be). */
+export const progressLoaded = new Promise<void>(r => { markLoaded = r })
 let timer: ReturnType<typeof setTimeout> | undefined
 let writing = false
 let again = false
@@ -36,6 +39,10 @@ async function push() {
 }
 
 async function start() {
+  try { await load() } finally { markLoaded() }
+}
+
+async function load() {
   const [db, user] = await Promise.all([capability<Db>('db'), capability<User>('user')])
   if (!db || !user) { set({ error: 'Saving to Claude is not available in this view. Progress stays in this browser.' }); return }
   try {
