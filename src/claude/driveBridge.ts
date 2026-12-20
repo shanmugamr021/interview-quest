@@ -15,8 +15,8 @@ type Result = { payload?: unknown; content?: { type?: string; text?: string; res
 type Mcp = { callTool: (server: string, tool: string, input: Record<string, unknown>) => Promise<Result> }
 type DFile = { id: string; title?: string; name?: string; modifiedTime?: string; mimeType?: string }
 
-export interface BridgeState { available: boolean; busy: boolean; lastPull: number | null; lastPush: number | null; error: string; note: string }
-let state: BridgeState = { available: false, busy: false, lastPull: null, lastPush: null, error: '', note: '' }
+export interface BridgeState { cleaned: number; available: boolean; busy: boolean; lastPull: number | null; lastPush: number | null; error: string; note: string }
+let state: BridgeState = { cleaned: 0, available: false, busy: false, lastPull: null, lastPush: null, error: '', note: '' }
 const listeners = new Set<() => void>()
 const set = (p: Partial<BridgeState>) => { state = { ...state, ...p }; listeners.forEach(l => l()) }
 export const useBridge = () => useSyncExternalStore(cb => { listeners.add(cb); return () => { listeners.delete(cb) } }, () => state)
@@ -89,6 +89,28 @@ export async function pushToDrive(force = false) {
   lastPushedBody = body
   dirty = false
   set({ lastPush: Date.now() })
+  await cleanOldCopies().catch(() => { /* cleanup is optional */ })
+}
+
+const KEEP_NEWEST = 7
+const KEEP_DAYS = 14
+
+/**
+ * Old sync copies made by this page go to Drive's trash (recoverable for 30 days).
+ * Only "progress-from-claude-…" files in the Interview Quest folder: never progress.json, the Backups folder or anything else.
+ * Keeps the newest 7, and every copy from the last 14 days.
+ */
+async function cleanOldCopies() {
+  const files = filesOf(await call('search_files', { query: `parentId = '${folderId}' and title contains 'progress-from-claude-' and trashed = false`, excludeContentSnippets: true, pageSize: 100 }))
+    .filter(f => /^progress-from-claude-[\dT-]+\.json$/.test(f.title ?? f.name ?? ''))
+    .sort((a, b) => (b.modifiedTime ?? '').localeCompare(a.modifiedTime ?? ''))
+  const cutoff = new Date(Date.now() - KEEP_DAYS * 86400000).toISOString()
+  const old = files.slice(KEEP_NEWEST).filter(f => (f.modifiedTime ?? '') && (f.modifiedTime ?? '') < cutoff)
+  let n = 0
+  for (const f of old) {
+    try { await call('trash_file', { fileId: f.id }); n++ } catch { /* leave it for next time */ }
+  }
+  if (n) set({ cleaned: state.cleaned + n })
 }
 
 /** Sync now: read the GitHub app's copy, merge, then save ours. */

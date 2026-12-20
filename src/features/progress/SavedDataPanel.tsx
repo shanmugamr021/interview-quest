@@ -52,6 +52,7 @@ export function SavedDataPanel() {
           <p className="small muted">Only you can see it.</p>
           <h3>Google Drive sync</h3>
           <p className="small">Keeps this page and the GitHub Pages app in step through the "Interview Quest" folder in your Drive. Last read from Drive: <b>{when(bridge.lastPull)}</b> · last saved to Drive: <b>{when(bridge.lastPush)}</b></p>
+          <p className="small muted">Old sync copies from this page are moved to Drive's trash after 14 days (the newest 7 always stay). progress.json and the Backups folder are never touched.{bridge.cleaned ? ` Cleaned this visit: ${bridge.cleaned}.` : ''}</p>
           {bridge.error ? <p className="small" style={{ color: 'var(--bad)' }}>{bridge.error}</p> : bridge.note && <p className="small muted">{bridge.note}</p>}
           <button className="primary" disabled={bridge.busy} onClick={() => void syncNow()}>{bridge.busy ? 'Syncing…' : 'Sync now'}</button>
         </>
