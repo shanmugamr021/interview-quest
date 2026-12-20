@@ -35,3 +35,8 @@
   .chat-panel { width: 100vw; height: 100dvh; border-left: 0; }
   .chat-fab { right: 12px; bottom: 12px; }
 }
+.voice-panel input { font: inherit; font-size: 16px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); max-width: 100%; }
+.azure-setup { display: grid; gap: 8px; }
+.azure-setup p { margin: 0; }
+.voice-tip { margin: 0; padding: 8px 10px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; }
+.voice-error { margin: 0; color: var(--bad); }
