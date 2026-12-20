@@ -4,6 +4,7 @@ import { addMsg, clearChat, setFocus, setOpen, useChatFocus, useChatMsgs, useCha
 import { CHAT_PAGE_URL, askClaude, pastePrompt, useLinked } from './claudeLink'
 import { ChatMessages } from './ChatMessages'
 import { plain } from '../../lib/text'
+import { IN_CLAUDE } from '../../claude/runtime'
 
 /** Interview Quest's own chat window: a button at the bottom right that opens a side panel (full screen on phones). */
 export function ChatPanel() {
@@ -27,7 +28,7 @@ export function ChatPanel() {
   async function send(raw = text) {
     const t = raw.trim()
     if (!t || busy) return
-    if (!linked) { setText(t); setHint(true); return }
+    if (!linked) { setText(t); setHint(true); if (IN_CLAUDE) toast('Claude is still connecting. Send again in a moment.'); return }
     setHint(false); setText(''); setBusy(true)
     const about = focus ? plain(focus.question).slice(0, 120) : undefined
     addMsg({ role: 'user', text: t, at: Date.now(), about })
@@ -50,7 +51,7 @@ export function ChatPanel() {
     <aside className="chat-panel" role="dialog" aria-label="Interview Quest chat">
       <header className="chat-head">
         <strong className="grow">💬 Interview chat</strong>
-        <span className={`chat-link${linked ? ' on' : ''}`}>{linked ? 'Claude linked' : 'Not linked'}</span>
+        {!IN_CLAUDE && <span className={`chat-link${linked ? ' on' : ''}`}>{linked ? 'Claude linked' : 'Not linked'}</span>}
         <button className="small" onClick={() => { if (msgs.length) clearChat() }} disabled={!msgs.length}>Clear</button>
         <button className="small" aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
       </header>
@@ -61,7 +62,8 @@ export function ChatPanel() {
         </div>
       )}
       <ChatMessages msgs={msgs} busy={busy} onPick={t => void send(t)} />
-      {(hint || !linked) && (
+      {IN_CLAUDE && !linked && <div className="chat-hint small"><p>Connecting to Claude… If Claude asks to allow chat on this page, say yes.</p></div>}
+      {!IN_CLAUDE && (hint || !linked) && (
         <div className="chat-hint small">
           {hint && <p><b>Not sent yet.</b></p>}
           <p>Answers come from your <a href={CHAT_PAGE_URL} target="_blank" rel="noopener">Interview Quest chat page in Claude</a>. Open it and press <b>Open Interview Quest</b> there, and this panel links up.</p>

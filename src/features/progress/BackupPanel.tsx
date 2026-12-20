@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { exportProgress, importProgress, resetProgress } from '../../game/store'
+import { exportProgress, importProgress, progressSnapshot, resetProgress } from '../../game/store'
+import { IN_CLAUDE } from '../../claude/runtime'
 
 /** Export / import / reset: a manual safety net next to automatic Drive saving. */
 export function BackupPanel() {
@@ -19,7 +20,8 @@ export function BackupPanel() {
       <h2>Backup</h2>
       <p className="muted">A manual backup file, in case you ever need one. Import merges it with your current progress.</p>
       <div className="btns">
-        <button className="primary" onClick={exportProgress}>⬇ Export progress</button>
+        <button className="primary" onClick={() => { exportProgress().then(() => setMsg(IN_CLAUDE ? 'Saved ✔' : ''), e => setMsg((e as Error).message)) }}>⬇ Export progress</button>
+        {IN_CLAUDE && <button onClick={() => { navigator.clipboard.writeText(progressSnapshot()).then(() => setMsg('Copied ✔ Paste it into a file to keep it.'), () => setMsg('Copy did not work here.')) }}>Copy progress</button>}
         <button onClick={() => fileRef.current?.click()}>⬆ Import progress</button>
         <input ref={fileRef} type="file" accept="application/json" hidden onChange={onFile} />
         {!confirming ? (

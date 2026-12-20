@@ -1,21 +1,28 @@
 import { useSyncExternalStore } from 'react'
 import { azureAudio, type AzureConfig } from './azureTts'
 import { bestVoice } from './voices'
+import { IN_CLAUDE, getTts, type Tts } from '../../claude/runtime'
 
 /**
  * Read-aloud engine. Default: the browser's own speech (free, no key), auto-picking its most natural voice.
  * Optional: Azure neural voice with Shan's own key, kept in this browser only.
  * Text is spoken in short chunks so Pause, Back and Forward work the same on phones and computers.
  */
-export interface VoiceSettings { rate: number; voiceURI: string; engine: 'browser' | 'azure'; azure: AzureConfig }
+export type ClaudeVoice = '' | 'buttery' | 'airy' | 'glassy' | 'rounded'
+export interface VoiceSettings { rate: number; voiceURI: string; engine: 'browser' | 'azure' | 'claude'; azure: AzureConfig; claudeVoice: ClaudeVoice }
 export interface SpeechState { id: string | null; status: 'idle' | 'playing' | 'paused'; index: number; total: number; error: string }
 
 const KEY = 'iq-voice-v1'
 export const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2]
-const DEFAULTS: VoiceSettings = { rate: 1, voiceURI: '', engine: 'browser', azure: { key: '', region: 'centralindia', voice: 'en-IN-NeerjaNeural' } }
+const DEFAULTS: VoiceSettings = { rate: 1, voiceURI: '', engine: IN_CLAUDE ? 'claude' : 'browser', claudeVoice: '', azure: { key: '', region: 'centralindia', voice: 'en-IN-NeerjaNeural' } }
 const synth: SpeechSynthesis | null = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null
 const azureOn = () => settings.engine === 'azure' && !!settings.azure.key.trim()
-export const speechSupported = () => !!synth || azureOn()
+// Claude voice: only in the Claude page build. Falls back to the browser voice if Claude can't speak here.
+let tts: Tts | null = null
+if (IN_CLAUDE) void getTts().then(t => { tts = t; emit() })
+const claudeOn = () => IN_CLAUDE && settings.engine === 'claude' && !!tts
+export const claudeVoiceAvailable = () => !!tts
+export const speechSupported = () => !!synth || azureOn() || claudeOn()
 
 let settings: VoiceSettings = load()
 let state: SpeechState = { id: null, status: 'idle', index: 0, total: 0, error: '' }
@@ -37,6 +44,7 @@ synth?.addEventListener?.('voiceschanged', emit)
 export const autoVoice = () => bestVoice(voices())
 
 function halt() {
+  try { if (claudeSpeaking) { claudeSpeaking = false; tts?.stop() } } catch { /* ignore */ }
   synth?.cancel()
   if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); audio = null }
 }
@@ -45,6 +53,7 @@ function play(g: number, i: number) {
   if (g !== gen) return
   if (i >= chunks.length) { set({ id: null, status: 'idle', index: 0 }); return }
   set({ index: i, status: 'playing' })
+  if (claudeOn() && !fallback) return playClaude(g, i)
   if (azureOn() && !fallback) return playAzure(g, i)
   if (!synth) return set({ id: null, status: 'idle' })
   const u = new SpeechSynthesisUtterance(chunks[i])
@@ -54,6 +63,22 @@ function play(g: number, i: number) {
   u.onend = () => play(g, i + 1)
   u.onerror = e => { if (g === gen && e.error !== 'interrupted' && e.error !== 'canceled') set({ id: null, status: 'idle' }) }
   synth.speak(u)
+}
+
+let claudeSpeaking = false
+function playClaude(g: number, i: number) {
+  claudeSpeaking = true
+  const rate = Math.min(1.5, Math.max(0.7, settings.rate))
+  tts!.speak(chunks[i], { rate, ...(settings.claudeVoice ? { voice: settings.claudeVoice } : {}) }).then(() => {
+    if (g === gen) { claudeSpeaking = false; play(g, i + 1) }
+  }, (e: { code?: string }) => {
+    if (g !== gen) return
+    claudeSpeaking = false
+    if (e?.code === 'viewer_stopped') { set({ id: null, status: 'idle', index: 0 }); return }
+    fallback = true
+    set({ error: `Claude voice stopped (${e?.code ?? 'error'}), using the browser voice for now.` })
+    play(g, i)
+  })
 }
 
 function playAzure(g: number, i: number) {
@@ -83,7 +108,7 @@ function startAt(i: number) {
 
 /** Starts reading `text` under `id`; any other reading stops. */
 export function speak(id: string, text: string) {
-  chunks = splitChunks(text)
+  chunks = splitChunks(text, claudeOn() ? 600 : 220)
   if (!chunks.length) return
   fallback = false
   set({ id, total: chunks.length, index: 0, status: 'playing', error: '' })

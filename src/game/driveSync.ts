@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import { clearToken, currentToken, requestToken, type TokenMode } from '../auth/googleToken'
 import { mergeProgress, onProgressChange, progressSnapshot } from './store'
+import { IN_CLAUDE } from '../claude/runtime'
 
 const API = 'https://www.googleapis.com'
 const FOLDER_NAME = 'Interview Quest'
@@ -93,6 +94,7 @@ const onHide = () => { if (document.visibilityState === 'hidden' && timer) flush
 
 /** Merge the Drive copy, save ours, then keep saving after each change. Needs a valid token (call after sign-in). */
 export async function startSync() {
+  if (IN_CLAUDE) return // the Claude page saves to its own store (src/claude/claudeStore.ts)
   try {
     folderId = await ensureFolder(FOLDER_NAME)
     backupsId = await ensureFolder('Backups', folderId)
@@ -119,6 +121,7 @@ const TOKEN_MODE: Record<ResumeMode, TokenMode> = { auto: 'none', reconnect: 'qu
 
 let inflight: Promise<void> | null = null
 export function resumeSync(mode: ResumeMode = 'reconnect'): Promise<void> {
+  if (IN_CLAUDE) return Promise.resolve()
   inflight ??= doResume(mode).finally(() => { inflight = null })
   return inflight
 }

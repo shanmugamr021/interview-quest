@@ -1,6 +1,6 @@
 /* Portfolio language: warm paper, black ink, amber highlights, bold display type, gentle motion. */
 :root { --r: 12px; --pill: 999px; --lift: 0 14px 34px -16px rgb(23 20 15 / 0.28); }
-:root[data-theme='aurora'], :root[data-theme='gold'], :root[data-theme='neon'], :root[data-theme='emerald'], :root[data-theme='crimson'] { --lift: 0 14px 34px -16px rgb(0 0 0 / 0.6); }
+:root[data-iq-theme='aurora'], :root[data-iq-theme='gold'], :root[data-iq-theme='neon'], :root[data-iq-theme='emerald'], :root[data-iq-theme='crimson'] { --lift: 0 14px 34px -16px rgb(0 0 0 / 0.6); }
 body { font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
 h1, h2, h3 { font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
 h1 { font-size: clamp(34px, 6.2vw, 56px); line-height: 1.04; margin: 0 0 14px; }
@@ -13,7 +13,7 @@ h2 { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.15; }
 /* eyebrow with a leading rule, like the portfolio */
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent-2); font-weight: 700; }
 .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--accent); }
-:root[data-theme='ink'] .eyebrow { color: #8a6500; }
+:root[data-iq-theme='ink'] .eyebrow { color: #8a6500; }
 
 /* scroll progress and section counter */
 .scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; }
@@ -82,7 +82,7 @@ input, select, textarea { border-radius: var(--r) !important; }
 .main > * > *, .main > .stack > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
 .main > * > *:nth-child(2) { animation-delay: .06s; } .main > * > *:nth-child(3) { animation-delay: .12s; } .main > * > *:nth-child(4) { animation-delay: .18s; } .main > * > *:nth-child(n+5) { animation-delay: .24s; }
 @media (prefers-reduced-motion: reduce) { .main * { animation: none !important; transition: none !important; } }
-:root[data-theme='ink'] a, :root[data-theme='ink'] .link-btn { color: var(--text); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+:root[data-iq-theme='ink'] a, :root[data-iq-theme='ink'] .link-btn { color: var(--text); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 @media (max-width: 640px) { .topbar .nav button { padding: 8px 11px !important; font-size: 13px; } .topbar .nav { justify-content: space-between; } }
 
 /* ---- layout fixes from the full check ---- */

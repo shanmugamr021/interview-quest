@@ -7,6 +7,7 @@ import './styles/editorial.css'
 import './styles/portfolio.css'
 import './styles/voice-chat.css'
 import App from './app/App'
+import './claude/claudeStore'
 
 // After a new deploy, a tab (or a cached index.html) may ask for old chunk names that no longer exist.
 // Reload once to pick up the new build instead of crashing; the session flag stops a reload loop.

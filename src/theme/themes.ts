@@ -23,7 +23,7 @@ export function savedTheme(): ThemeId {
 
 /** Applies a theme to the page and remembers it. Components read colours from CSS tokens, so nothing else changes. */
 export function applyTheme(id: ThemeId) {
-  document.documentElement.dataset.theme = id
+  document.documentElement.dataset.iqTheme = id
   try { localStorage.setItem(KEY, id) } catch { /* storage blocked */ }
   window.dispatchEvent(new CustomEvent('iq-theme', { detail: id }))
 }

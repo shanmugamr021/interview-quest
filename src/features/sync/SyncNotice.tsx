@@ -1,8 +1,14 @@
 import { useState } from 'react'
 import { resumeSync, useSyncState } from '../../game/driveSync'
+import { IN_CLAUDE } from '../../claude/runtime'
+import { ClaudeSavePill } from '../../claude/ClaudeSavePill'
 
 /** Small button in the top bar while saving to Google Drive is paused (for example after a page reload). One tap reconnects. */
 export function SyncPill() {
+  return IN_CLAUDE ? <ClaudeSavePill /> : <DriveSyncPill />
+}
+
+function DriveSyncPill() {
   const s = useSyncState()
   if (s.syncing) return null
   return (
@@ -17,6 +23,7 @@ export function SyncPill() {
 export function SyncError() {
   const s = useSyncState()
   const [closed, setClosed] = useState('')
+  if (IN_CLAUDE) return null
   if (s.syncing || !s.error || closed === s.error) return null
   return (
     <div className="sync-notice" role="alert">

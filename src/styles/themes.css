@@ -1,6 +1,6 @@
 /* Colour themes. Each theme sets the same tokens; components never use raw colours.
-   The active theme is the data-theme attribute on <html> (see src/theme/). */
-:root, :root[data-theme='aurora'] {
+   The active theme is the data-iq-theme attribute on <html> (see src/theme/). */
+:root, :root[data-iq-theme='aurora'] {
   color-scheme: dark;
   --bg: #0b0e1a; --surface: #131830; --surface-2: #1c2242; --border: #2a3160;
   --text: #eef1ff; --muted: #9ba3cc;
@@ -10,7 +10,7 @@
   --code-bg: #080b16; --code-text: #e6e9ff;
   --bg-art: radial-gradient(900px 500px at 12% -10%, #3b2f9a55, transparent 60%), radial-gradient(800px 500px at 100% 0%, #0e7fa655, transparent 55%);
 }
-:root[data-theme='gold'] {
+:root[data-iq-theme='gold'] {
   color-scheme: dark;
   --bg: #0c0a07; --surface: #17130c; --surface-2: #231c10; --border: #3a2f18;
   --text: #f6ecd6; --muted: #b3a283;
@@ -20,7 +20,7 @@
   --code-bg: #070502; --code-text: #f3e9cf;
   --bg-art: radial-gradient(900px 520px at 85% -10%, #7a560f55, transparent 60%), radial-gradient(700px 500px at 0% 100%, #5a2a0a44, transparent 60%);
 }
-:root[data-theme='neon'] {
+:root[data-iq-theme='neon'] {
   color-scheme: dark;
   --bg: #07060f; --surface: #110d24; --surface-2: #1a1438; --border: #34246b;
   --text: #f1ecff; --muted: #a79bd6;
@@ -30,7 +30,7 @@
   --code-bg: #05040c; --code-text: #e8e2ff;
   --bg-art: radial-gradient(800px 500px at 0% 0%, #8b5cf644, transparent 60%), radial-gradient(800px 500px at 100% 100%, #ff2bd633, transparent 60%), radial-gradient(600px 400px at 90% 0%, #19d8f033, transparent 60%);
 }
-:root[data-theme='emerald'] {
+:root[data-iq-theme='emerald'] {
   color-scheme: dark;
   --bg: #06100d; --surface: #0c1c17; --surface-2: #132a23; --border: #1f4136;
   --text: #e8fbf3; --muted: #8fb8a8;
@@ -40,7 +40,7 @@
   --code-bg: #040a08; --code-text: #e1f7ee;
   --bg-art: radial-gradient(900px 520px at 10% -10%, #0b7a5a55, transparent 60%), radial-gradient(700px 500px at 100% 100%, #0a4d6a44, transparent 60%);
 }
-:root[data-theme='crimson'] {
+:root[data-iq-theme='crimson'] {
   color-scheme: dark;
   --bg: #0d0709; --surface: #1a0e12; --surface-2: #28151b; --border: #4a2431;
   --text: #fbeef1; --muted: #c09aa6;
@@ -50,7 +50,7 @@
   --code-bg: #080406; --code-text: #f8e6ea;
   --bg-art: radial-gradient(900px 520px at 90% -10%, #8a1a3a55, transparent 60%), radial-gradient(700px 500px at 0% 100%, #5a1a0a44, transparent 60%);
 }
-:root[data-theme='frost'] {
+:root[data-iq-theme='frost'] {
   color-scheme: light;
   --bg: #eef3fb; --surface: #ffffff; --surface-2: #e6edf9; --border: #cfdaee;
   --text: #0f1b33; --muted: #566683;
@@ -62,7 +62,7 @@
   --bg-art: radial-gradient(900px 500px at 10% -10%, #9bbcff66, transparent 60%), radial-gradient(800px 500px at 100% 0%, #c9b6ff55, transparent 55%);
 }
 
-:root[data-theme='ink'] {
+:root[data-iq-theme='ink'] {
   color-scheme: light;
   --bg: #fdfbf7; --surface: #ffffff; --surface-2: #f6f0e4; --border: #e6dcc6;
   --text: #17140f; --muted: #6b6458;

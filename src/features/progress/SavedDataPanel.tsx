@@ -4,11 +4,14 @@ import { QUESTION_BY_ID } from '../../content/questions'
 import { folderUrl, resumeSync, useSyncState } from '../../game/driveSync'
 import { levelInfo, overallCompletion, useProgress } from '../../game/store'
 import { kindOf } from '../../lib/kind'
+import { IN_CLAUDE } from '../../claude/runtime'
+import { useSaveState } from '../../claude/claudeStore'
 
 /** Where progress is saved (Google Drive status) and a list of exactly what is stored. */
 export function SavedDataPanel() {
   const p = useProgress()
   const sync = useSyncState()
+  const saved = useSaveState()
   const [busy, setBusy] = useState(false)
   const lvl = levelInfo(p.xp)
   const overall = overallCompletion(p)
@@ -36,6 +39,16 @@ export function SavedDataPanel() {
   return (
     <section className="card">
       <h2>Saved data <HelpTip id="sync" /></h2>
+      {IN_CLAUDE ? (
+        <>
+          <p className={saved.ready && !saved.error ? 'sync-ok' : 'sync-warn'}>
+            {saved.ready && !saved.error
+              ? `✅ Saved to your private Claude store${saved.lastAt ? ` · last saved ${new Date(saved.lastAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}. It follows you to the Claude app on your phone.`
+              : saved.error || 'Loading your saved progress…'}
+          </p>
+          <p className="small muted">Only you can see it. Your old Google Drive copies stay in the "Interview Quest" folder in Drive.</p>
+        </>
+      ) : (<>
       <p className={sync.syncing ? 'sync-ok' : 'sync-warn'}>
         {sync.syncing
           ? `✅ Saved to Google Drive${sync.lastAt ? ` · last synced ${new Date(sync.lastAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}`
@@ -53,6 +66,7 @@ export function SavedDataPanel() {
           </ul>
         </>
       )}
+      </>)}
       <h3>What is saved</h3>
       <dl className="saved-list">
         {rows.map(([k, v]) => <div key={k}><dt className="muted">{k}</dt><dd>{v}</dd></div>)}

@@ -36,6 +36,10 @@ To add questions, notes or a new track, see [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
 - **Listen:** every place that shows an answer (Learn, Flashcards, Review, Play, results, Tracks and Notes cards, Interview, Programs) has a 🔊 Listen bar with pause, skip, stop, speed and voice. Books can read the page you are on. It uses the browser's own speech (`src/features/voice/`) and picks its most natural voice by itself (Microsoft Edge has free "Online (Natural)" voices). Optional: Azure neural voices with your own Speech key, which is saved only in your browser, never in this repo.
 - **Chat:** the 💬 Chat button opens Interview Quest's own chat panel (`src/features/chat/`), kept apart from any other app. Answers come from the "Interview Quest chat" page in Claude (`claude-page/index.html`, https://claude.ai/artifact/CvHU5tsG7aV7FK33cJGqea): open that page and press **Open Interview Quest**, and the two tabs link with `postMessage`. The app trusts only that page's frame origin. The page also works on its own, on a phone too.
 
+## Claude page version
+
+`npm run build:claude` builds Interview Quest as a Claude page (artifact): no Google sign-in, progress saved in the page's private Claude store, the 💬 Chat asks Claude directly, and read-aloud uses a Claude voice (browser and Azure voices stay as options). The code for it lives in `src/claude/`; the GitHub Pages build is unchanged. The deployed code before this move is kept on the branch `backup/pre-claude-page-2026-12-20-branch`.
+
 ## Privacy
 
 Live site: https://shanmugamr021.github.io/interview-quest/ (GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`).

@@ -305,7 +305,14 @@ function withBadges(p: Progress): Progress {
 }
 
 // ---------- Backup ----------
-export function exportProgress() {
+export async function exportProgress() {
+  if (import.meta.env.VITE_TARGET === 'claude') {
+    const { capability } = await import('../claude/runtime')
+    const dl = await capability<{ save: (f: { filename: string; data: string }) => Promise<unknown> }>('downloads')
+    if (!dl) throw new Error('Saving a file is not available here. Use Copy instead.')
+    await dl.save({ filename: `interview-quest-progress-${today()}.json`, data: JSON.stringify(state, null, 2) })
+    return
+  }
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)

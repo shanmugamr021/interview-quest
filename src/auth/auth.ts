@@ -4,6 +4,7 @@ import { startSync, stopSync } from '../game/driveSync'
 import { adoptUser } from '../game/profiles'
 import { reloadForProfile } from '../game/store'
 import { fetchProfile, requestToken } from './googleToken'
+import { IN_CLAUDE } from '../claude/runtime'
 
 export interface User { sub: string; name: string; email: string; picture?: string }
 
@@ -35,10 +36,11 @@ function readUser(): User | null {
   } catch { return null }
 }
 
-let user: User | null = readUser()
+// As a Claude page you are already signed in to Claude: no Google sign-in, progress saves to the page's private store.
+let user: User | null = IN_CLAUDE ? { sub: 'claude-page', name: 'Shan', email: '' } : readUser()
 if (user) {
   adoptUser(user.sub, user.name)
-  keepSignedIn(user) // every visit extends the sign-in, so you are only asked again after months away
+  if (!IN_CLAUDE) keepSignedIn(user) // every visit extends the sign-in, so you are only asked again after months away
 }
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach(l => l())
