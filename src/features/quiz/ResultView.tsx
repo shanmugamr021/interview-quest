@@ -5,6 +5,8 @@ import { Markdown } from '../../components/Markdown'
 import { useProgress } from '../../game/store'
 import { plain } from '../../lib/text'
 import type { FinishedQuiz } from './QuizContext'
+import { ReadAloud } from '../voice/ReadAloud'
+import { questionSpeech } from '../voice/spoken'
 
 const WinBurst = lazySafe(() => import('../three/WinBurst'))
 
@@ -34,6 +36,7 @@ export function ResultView({ result, onAgain, onDone }: { result: FinishedQuiz; 
           {result.quiz.questions.slice(0, result.total).map(q => (
             <details key={q.id} className="card">
               <summary>{p.questions[q.id]?.lastResult === 'correct' ? '✅' : '❌'} {plain(q.question)}</summary>
+              <ReadAloud id={`result-${q.id}`} q={q} text={() => questionSpeech(q)} />
               <AnswerBox q={q} />
               <Markdown>{q.explanation}</Markdown>
             </details>

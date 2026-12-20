@@ -6,6 +6,7 @@ import { UserSwitcher } from '../features/profile/UserSwitcher'
 import { useProgress } from '../game/store'
 import { ScrollProgress, SectionCounter } from '../components/ui/ScrollMarks'
 import { GROUPS, NAV, type View } from './views'
+import { ChatPanel } from '../features/chat/ChatPanel'
 
 /** Top bar (streak, level, XP) + navigation + page container. */
 export function Shell({ view, onNavigate, children }: { view: View; onNavigate: (v: View) => void; children: ReactNode }) {
@@ -47,6 +48,7 @@ export function Shell({ view, onNavigate, children }: { view: View; onNavigate: 
         <button className="link-btn" onClick={() => onNavigate('help')}>Help</button> ·
         <button className="link-btn" onClick={() => onNavigate('about')}>About</button>
       </footer>
+      <ChatPanel />
     </div>
   )
 }

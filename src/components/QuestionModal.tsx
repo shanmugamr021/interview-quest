@@ -8,6 +8,8 @@ import { SwipeCard } from './ui/SwipeCard'
 import { TiltCard } from './ui/TiltCard'
 import { SourceTags, TrackTag } from './ui/Tags'
 import { WhereBar } from './ui/WhereBar'
+import { ReadAloud } from '../features/voice/ReadAloud'
+import { questionSpeech } from '../features/voice/spoken'
 
 interface Nav { index: number; total: number; onStep: (delta: 1 | -1) => void }
 
@@ -44,6 +46,7 @@ export function QuestionModal({ q, onClose, nav }: { q: Question; onClose: () =>
               <div className="elite-body">
                 <WhereBar q={q} />
                 <h2><Markdown>{q.question}</Markdown></h2>
+                <ReadAloud id={`modal-${q.id}`} q={q} primary text={() => questionSpeech(q)} />
                 {q.options.length > 0 && <AnswerBox q={q} />}
                 <Markdown>{q.explanation}</Markdown>
               </div>

@@ -31,6 +31,11 @@ Progress is saved in the browser's localStorage. Use **Progress → Export** for
 
 To add questions, notes or a new track, see [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
 
+## Read aloud and chat
+
+- **Listen:** every place that shows an answer (Learn, Flashcards, Review, Play, results, Tracks and Notes cards, Interview, Programs) has a 🔊 Listen bar with pause, skip, stop, speed and voice. Books can read the page you are on. It uses the browser's own speech (`src/features/voice/`), so it is free and needs no key.
+- **Chat:** the 💬 Chat button opens Interview Quest's own chat panel (`src/features/chat/`), kept apart from any other app. Answers come from the "Interview Quest chat" page in Claude (`claude-page/index.html`, https://claude.ai/artifact/CvHU5tsG7aV7FK33cJGqea): open that page and press **Open Interview Quest**, and the two tabs link with `postMessage`. The app trusts only that page's frame origin. The page also works on its own, on a phone too.
+
 ## Privacy
 
 Live site: https://shanmugamr021.github.io/interview-quest/ (GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`).
