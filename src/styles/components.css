@@ -83,9 +83,23 @@ button.danger-btn { border-color: var(--bad); color: var(--bad); }
 
 .md { line-height: 1.6; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
 .md table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; display: block; overflow-x: auto; }
+.md .md-table { margin: 12px 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.md .md-table table { display: table; margin: 0; border-style: hidden; overflow-wrap: normal; }
 .md th, .md td, .table th, .table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+.md .md-table th, .md .md-table td { padding: 8px 12px; vertical-align: top; }
+.md .md-table td:first-child { font-weight: 600; }
+.md .md-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
 .md th, .table th { background: var(--surface-2); }
-.code { background: var(--code-bg); color: var(--code-text); padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.5; position: relative; }
+.code { background: var(--code-bg); color: var(--code-text); padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.55; position: relative; margin: 12px 0; tab-size: 4; overflow-wrap: normal; }
+.code code { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace; white-space: pre; display: block; }
+.code .tk-kw { color: var(--hl-kw); }
+.code .tk-str { color: var(--hl-str); }
+.code .tk-com { color: var(--hl-com); font-style: italic; }
+.code .tk-num { color: var(--hl-num); }
+.code .tk-type { color: var(--hl-type); }
+.code .tk-fn { color: var(--hl-fn); }
+.code .tk-tag { color: var(--hl-tag); }
+.code .tk-attr { color: var(--hl-attr); }
 .code[data-lang] { padding-top: 26px; }
 .code[data-lang]::after { content: attr(data-lang); position: absolute; top: 6px; right: 10px; font-size: 11px; opacity: .5; }
 code.inline { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: .9em; }

@@ -102,8 +102,8 @@ export function simpleExplanation(q: Question): string {
     return (tail || stmt).slice(0, 200)
   }
 
-  const lines = q.explanation.split('\n').map(l => l.trim()).filter(Boolean)
-  const simpleLine = lines.find(l => l.includes('In simple words:'))
+  const lines = q.explanation.replace(/```[\s\S]*?```/g, '').split('\n').map(l => l.trim()).filter(Boolean)
+  const simpleLine = lines.find(l => l.includes('In simple words:') && !/In simple words:\**\s*$/.test(l))
   const coreLine = lines.find(l =>
     !l.startsWith('```') &&
     !l.startsWith('🗣️') &&
@@ -112,7 +112,8 @@ export function simpleExplanation(q: Question): string {
     !l.startsWith('🎤') &&
     !l.startsWith('❓') &&
     !/^Compare them side by side:?$/i.test(l) &&
-    !l.startsWith('_**'),
+    !l.startsWith('_**') &&
+    !l.startsWith('|'),
   )
   // Prefer crisp direct definition first; fall back to "In simple words:" when definition was a table header
   const candidate = coreLine && !coreLine.startsWith('**')

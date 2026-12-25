@@ -2,9 +2,9 @@ import type { Question } from '../../content/types'
 
 /** Markdown turned into text that sounds right read aloud: code and diagrams are named, not read symbol by symbol. */
 export function spoken(md: string): string {
-  return md
+  return tablesAsSentences(md
     .replace(/```mermaid[\s\S]*?```/g, ' (A diagram is shown on screen.) ')
-    .replace(/```[\s\S]*?```/g, ' (A code example is shown on screen.) ')
+    .replace(/```[\s\S]*?```/g, ' (A code example is shown on screen.) '))
     .replace(/^\s*\|?\s*:?-{2,}.*$/gm, '') // table separator rows
     .replace(/\|/g, ', ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
@@ -21,8 +21,23 @@ export function spoken(md: string): string {
     .replace(/\n{2,}/g, '. ')
     .replace(/\n/g, ' ')
     .replace(/\s*\.\s*\.(\s*\.)*/g, '. ')
+    .replace(/([:;,])\s*\.(?=\s)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+/** A Markdown table read as "Scope: function, block." per row instead of cell by cell. */
+function tablesAsSentences(md: string): string {
+  return md.replace(/(?:^[ \t]*\|.*\|[ \t]*$\n?)+/gm, block => {
+    const rows = block.trim().split('\n')
+      .filter(r => !/^\s*\|?\s*:?-{2,}/.test(r))
+      .map(r => r.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim()))
+    if (!rows.length) return ''
+    const [head, ...body] = rows
+    const cols = head.filter(Boolean)
+    const intro = cols.length ? `${cols.join(', ')}. ` : ''
+    return `\n\n${intro}${body.map(r => r[0] ? `${r[0]}: ${r.slice(1).filter(Boolean).join(', ')}.` : `${r.filter(Boolean).join(', ')}.`).join(' ')}\n\n`
+  })
 }
 
 /** What to read for a question card: the question, then (once shown) the answer and its explanation. */
